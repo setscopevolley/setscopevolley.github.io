@@ -487,11 +487,29 @@ table.dist td.mx{background:#FBE7EA;box-shadow:inset 0 -3px 0 var(--red)}
 table.t tr.tot td{background:var(--gbg);font-weight:700;border-top:2px solid var(--navy)}
 .sv2{display:grid;grid-template-columns:1fr 240px;gap:14px;align-items:start}
 /* menü */
-.sheetbg{align-items:flex-end!important;padding:0!important}
-.sheet{background:#fff;width:100%;max-width:520px;border-radius:14px 14px 0 0;padding:8px 0 calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px rgba(0,0,0,.25)}
-.sheet .shw{padding:12px 20px 10px;border-bottom:1px solid var(--line);color:var(--navy);font-size:15px}
-.sheet a,.sheet button{display:flex;align-items:center;gap:14px;width:100%;padding:14px 20px;border:0;background:none;font:inherit;font-size:16px;color:var(--navy);text-decoration:none;text-align:left;cursor:pointer;font-weight:700}
-.sheet a:hover,.sheet button:hover{background:var(--gbg)}
+.sheetbg{align-items:flex-end!important;padding:0!important;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.sheet{background:#fff;width:100%;max-width:520px;border-radius:22px 22px 0 0;overflow:hidden;padding:0 0 calc(12px + env(safe-area-inset-bottom));box-shadow:0 -14px 40px rgba(9,15,30,.38);font-family:"Inter","Segoe UI",-apple-system,BlinkMacSystemFont,sans-serif}
+.sheet .shw{display:flex;align-items:center;gap:11px;padding:16px 20px;background:linear-gradient(108deg,#0D1425 0%,#16213B 68%,#451026 100%);color:#fff;font-size:15px}
+.sheet .shw-in{display:flex;flex-direction:column;gap:2px;min-width:0}
+.sheet .shw-in b{color:#fff;font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sheet .shw-in small{color:#94A3B8;font-size:11.5px}
+.sheet .shw .role{margin-left:auto;flex:none}
+.sheet .sh-list{padding:8px 12px 4px;display:flex;flex-direction:column;gap:4px}
+.sheet a,.sheet button{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border:0;background:none;border-radius:12px;font:inherit;font-size:15px;color:#0F172A;text-decoration:none;text-align:left;cursor:pointer;font-weight:600;transition:background .15s}
+.sheet a .sh-ic,.sheet button .sh-ic{width:34px;height:34px;border-radius:10px;background:#F1F5F9;color:#334155;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.sheet a .sh-ic .ic,.sheet button .sh-ic .ic{width:18px;height:18px}
+.sheet a:hover,.sheet button:hover{background:#F8FAFC}
+.sheet .sh-bdg{margin-left:auto;background:#FEF2F4;border:1px solid #F9CFD7;color:#C8102E;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:99px}
+.sheet .sh-sep{height:1px;background:#EDF1F7;margin:6px 12px}
+.sheet button.sh-out{color:#C8102E}
+.sheet button.sh-out .sh-ic{background:#FEF2F4;color:#D91636}
+@media (max-width:1120px){
+  .top-in{padding:10px 14px;gap:8px 10px}
+  .brand-t small{display:none}
+  .nav a{padding:6px 9px;font-size:13px;gap:5px}
+  .nav a .ic{width:15px;height:15px}
+  .who-u{padding:3px 9px 3px 4px}
+}
 @media (max-width:900px){
   .phd{grid-template-columns:1fr}
   .fc{max-width:340px;width:100%;margin:0 auto;min-height:330px}
@@ -499,13 +517,14 @@ table.t tr.tot td{background:var(--gbg);font-weight:700;border-top:2px solid var
 }
 @media (max-width:760px){
   .top{padding-top:env(safe-area-inset-top)}
-  .top .nav,.top-pw,.top-out,.who .role{display:none}
+  .top .nav,.top-pw,.top-out{display:none}
   .top-in{padding:10px 14px;flex-wrap:nowrap;justify-content:space-between;gap:10px}
   .brand{margin-right:0}
   .brand svg{width:28px;height:28px}
   .brand-t b{font-size:14.5px}
   .brand-t small{display:none}
-  .who-u{padding:3px}
+  .who-u{padding:4px 9px 4px 4px;cursor:pointer}
+  .who-u:active{transform:scale(.97)}
   .wrap{padding:14px 12px 18px}
   .hero-add{padding:18px 16px;border-radius:16px;margin-bottom:14px}
   .hero-add .ha-glow{display:block;right:-10px;top:-10px;width:170px;height:140px;transform:none;opacity:.75}
@@ -522,17 +541,21 @@ table.t tr.tot td{background:var(--gbg);font-weight:700;border-top:2px solid var
   .hero-add .ha-cta{width:100%;height:46px;justify-content:center;font-size:15px}
   .hm-card{padding:16px 14px 18px;border-radius:18px}
   .hm-hd{flex-direction:column;align-items:stretch;gap:12px;padding-bottom:14px;margin-bottom:16px}
-  .hm-chips{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
+  .hm-chips{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;background:#F1F5F9;border:1px solid #E2E8F0;border-radius:12px;padding:4px;gap:4px}
   .hm-chips::-webkit-scrollbar{display:none}
-  .hm-chips .chip{flex:0 0 auto;white-space:nowrap;padding:7px 12px}
-  .bn{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid #E2E8F0;box-shadow:0 -6px 20px rgba(15,23,42,.08);padding-bottom:env(safe-area-inset-bottom);font-family:"Inter","Segoe UI",-apple-system,BlinkMacSystemFont,sans-serif}
-  .bn a,.bn button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px 6px;color:#64748B;text-decoration:none;font:inherit;font-size:11px;font-weight:600;border:0;background:none;cursor:pointer;position:relative}
-  .bn .on{color:#D91636;font-weight:700}
-  .bn .on::before{content:"";position:absolute;top:0;left:24%;right:24%;height:3px;background:#D91636;border-radius:0 0 3px 3px}
-  .bn .badge{position:absolute;top:3px;left:55%;background:#E11D48;color:#fff;border-radius:9px;padding:0 5px;font-size:10px;line-height:15px}
-  body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
-  #bkbar{bottom:calc(74px + env(safe-area-inset-bottom))}
-  #toast{bottom:calc(78px + env(safe-area-inset-bottom))}
+  .hm-chips .chip{flex:0 0 auto;white-space:nowrap;padding:7px 12px;border-radius:9px;border-color:transparent;background:transparent;font-size:12.5px}
+  .hm-chips .chip.on{background:#0F172A;border-color:#0F172A;color:#fff}
+  .bn{display:flex;align-items:stretch;gap:4px;position:fixed;left:0;right:0;bottom:0;z-index:40;background:linear-gradient(90deg,rgba(13,20,37,.97) 0%,rgba(20,30,54,.97) 55%,rgba(26,23,45,.97) 100%);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.1);box-shadow:0 -8px 26px rgba(9,15,30,.32);padding:6px 8px calc(6px + env(safe-area-inset-bottom));font-family:"Inter","Segoe UI",-apple-system,BlinkMacSystemFont,sans-serif}
+  .bn::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1.5px;background:linear-gradient(90deg,transparent 0%,rgba(217,22,54,.65) 20%,rgba(255,255,255,.15) 60%,transparent 100%);pointer-events:none}
+  .bn a,.bn button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:48px;padding:5px 2px;border-radius:12px;border:1px solid transparent;color:#94A3B8;text-decoration:none;font:inherit;font-size:10.5px;font-weight:600;background:none;cursor:pointer;position:relative;transition:background .15s,color .15s,border-color .15s}
+  .bn a .ic,.bn button .ic{width:20px;height:20px;stroke-width:1.85}
+  .bn .on{background:rgba(217,22,54,.22);border-color:rgba(225,29,72,.48);color:#fff;font-weight:700}
+  .bn .on .ic{color:#FF4D6D}
+  .bn .on::before{display:none}
+  .bn .badge{position:absolute;top:3px;left:54%;background:#E11D48;color:#fff;border:1.5px solid #0E1526;border-radius:99px;padding:0 5px;font-size:9.5px;font-weight:700;line-height:15px}
+  body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+  #bkbar{bottom:calc(80px + env(safe-area-inset-bottom))}
+  #toast{bottom:calc(84px + env(safe-area-inset-bottom))}
   .mlist2{grid-template-columns:1fr 1fr;gap:12px}
   .mc2 .rs{font-size:14.5px;padding:3px 9px}
   .mc2 .tt{font-size:14px}
@@ -2243,7 +2266,7 @@ function shell(active, body) {
   const nm = ME.p.full_name || ME.user.email;
   app.innerHTML = '<div class="top"><div class="top-in"><div class="brand" data-act="home">' + TVF_LOGO + '<span class="brand-t"><b>TVF MAÇ VİDEO</b><small>SPOR LİSESİ ANALİZ</small></span></div><div class="nav">' +
     it.map(x => '<a href="' + x[1] + '" class="' + (active === x[0] ? 'on' : '') + '">' + ic(x[0]) + x[2] + badge(x[0]) + '</a>').join('') + '</div>' +
-    '<div class="who"><span class="who-u"><span class="who-av">' + esc(initialsOf(nm)) + '</span><span class="nm"><b>' + esc(nm) + '</b></span>' + (isAdmin() ? '<span class="role">YÖNETİCİ</span>' : isCoach() ? '<span class="role">ANTRENÖR</span>' : '') + '</span>' +
+    '<div class="who"><span class="who-u" data-act="menu" role="button" tabindex="0" aria-label="Menüyü aç"><span class="who-av">' + esc(initialsOf(nm)) + '</span><span class="nm"><b>' + esc(nm) + '</b></span>' + (isAdmin() ? '<span class="role">YÖNETİCİ</span>' : isCoach() ? '<span class="role">ANTRENÖR</span>' : '') + '</span>' +
     '<button class="top-pw" data-act="mypw">' + LGI.lock + 'Şifre</button><button class="top-out" data-act="logout">Çıkış</button></div></div></div><div class="wrap" id="main">' + body + '</div>' +
     '<nav class="bn">' + bot.map(k => { const x = it.find(y => y[0] === k); return '<a href="' + x[1] + '" class="' + (active === k ? 'on' : '') + '">' + ic(k) + '<span>' + SHORT[k] + '</span>' + badge(k) + '</a>'; }).join('') +
     '<button data-act="menu" class="' + (['grp', 'pl', 'act'].indexOf(active) >= 0 && bot.indexOf(active) < 0 ? 'on' : '') + '">' + ic('menu') + '<span>Menü</span>' + (isAdmin() && pendingCount ? '<span class="badge">' + pendingCount + '</span>' : '') + '</button></nav>';
@@ -2255,13 +2278,19 @@ window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); DEFER 
 function openMenu() {
   closeDlg();
   const items = [];
-  if (isCoach()) { items.push(['#gruplar', 'Gruplar', 'grp']); if (isAdmin()) items.push(['#oyuncular', 'Oyuncular' + (pendingCount ? '  (' + pendingCount + ' onay bekliyor)' : ''), 'pl']); items.push(['#aktivite', 'Aktivite', 'act']); }
-  else items.push(['#profil', 'Profilim', 'prof']);
+  if (isCoach()) {
+    items.push(['#gruplar', 'Gruplar', 'grp', '']);
+    if (isAdmin()) items.push(['#oyuncular', 'Oyuncular', 'pl', pendingCount ? pendingCount + ' onay bekliyor' : '']);
+    items.push(['#aktivite', 'Aktivite', 'act', '']);
+  } else items.push(['#profil', 'Profilim', 'prof', '']);
+  const nm = ME.p.full_name || ME.user.email;
   const d = document.createElement('div'); d.id = 'dlg'; d.className = 'sheetbg';
-  d.innerHTML = '<div class="sheet" role="dialog" aria-modal="true"><div class="shw"><b>' + esc(ME.p.full_name || ME.user.email) + '</b>' + (isAdmin() ? ' <span class="role">YÖNETİCİ</span>' : isCoach() ? ' <span class="role">ANTRENÖR</span>' : '') + '</div>' +
-    items.map(x => '<a href="' + x[0] + '" data-close="1">' + ic(x[2]) + esc(x[1]) + '</a>').join('') +
-    (standalone() ? '' : '<button data-act="install">' + ic('dl') + 'Uygulamayı telefona yükle</button>') +
-    '<button data-act="mypw">' + ic('key') + 'Şifremi değiştir</button><button data-act="logout">' + ic('out') + 'Çıkış</button></div>';
+  d.innerHTML = '<div class="sheet" role="dialog" aria-modal="true"><div class="shw"><span class="who-av">' + esc(initialsOf(nm)) + '</span><span class="shw-in"><b>' + esc(nm) + '</b><small>' + esc(ME.user.email || '') + '</small></span>' + (isAdmin() ? '<span class="role">YÖNETİCİ</span>' : isCoach() ? '<span class="role">ANTRENÖR</span>' : '') + '</div><div class="sh-list">' +
+    items.map(x => '<a href="' + x[0] + '" data-close="1"><span class="sh-ic">' + ic(x[2]) + '</span><span>' + esc(x[1]) + '</span>' + (x[3] ? '<span class="sh-bdg">' + esc(x[3]) + '</span>' : '') + '</a>').join('') +
+    '<div class="sh-sep"></div>' +
+    (standalone() ? '' : '<button data-act="install"><span class="sh-ic">' + ic('dl') + '</span><span>Uygulamayı telefona yükle</span></button>') +
+    '<button data-act="mypw"><span class="sh-ic">' + ic('key') + '</span><span>Şifremi değiştir</span></button>' +
+    '<button class="sh-out" data-act="logout"><span class="sh-ic">' + ic('out') + '</span><span>Çıkış</span></button></div></div>';
   document.body.appendChild(d);
 }
 async function installApp() {
