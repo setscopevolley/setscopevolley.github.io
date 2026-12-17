@@ -2330,7 +2330,7 @@ function shell(active, body) {
   const it = navItems(), bot = isCoach() ? ['home', 'odev', 'an', 'act'] : ['home', 'odev', 'prof'];
   const SHORT = { home: 'Maçlar', odev: 'Ödevler', an: 'Analiz', act: 'Aktivite', prof: 'Profil' };
   const nm = ME.p.full_name || ME.user.email;
-  app.innerHTML = '<div class="top"><div class="top-in"><div class="brand" data-act="home">' + TVF_LOGO + '<span class="brand-t"><b>TVF ANALYSIS</b><small>SPOR LİSESİ</small></span></div><div class="nav">' +
+  app.innerHTML = '<div class="top"><div class="top-in"><div class="brand" data-act="home">' + TVF_LOGO + '<span class="brand-t"><b>TVF ANALYSIS</b></span></div><div class="nav">' +
     it.map(x => '<a href="' + x[1] + '" class="' + (active === x[0] ? 'on' : '') + '">' + ic(x[0]) + x[2] + badge(x[0]) + '</a>').join('') + '</div>' +
     '<div class="who"><span class="who-u" data-act="menu" role="button" tabindex="0" aria-label="Menüyü aç"><span class="who-av">' + esc(initialsOf(nm)) + '</span><span class="nm"><b>' + esc(nm) + '</b></span>' + (isAdmin() ? '<span class="role">YÖNETİCİ</span>' : isCoach() ? '<span class="role">ANTRENÖR</span>' : '') + '</span>' +
     '<button class="top-pw" data-act="mypw">' + LGI.lock + 'Şifre</button><button class="top-out" data-act="logout">Çıkış</button></div></div></div><div class="wrap" id="main">' + body + '</div>' +
