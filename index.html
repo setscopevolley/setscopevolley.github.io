@@ -2155,8 +2155,49 @@ function renderProfile() {
 }
 
 /* ---------- analiz (sadece yönetici ve antrenör) ---------- */
-let AN = { g: '', off: {}, opp: '', ph: 'all', q: 'all' };
+let AN = { g: '', t: [], off: {}, opp: '', ph: 'all', q: 'all' };
 const ANT = [['sezon', 'Sezon raporu'], ['karsilama', 'Karşılama analizi'], ['rakip', 'Rakip analizi']];
+function buildAnalizTeamBar(list) {
+  const map = {};
+  list.forEach(m => {
+    matchTeams(m).forEach(([k, name]) => {
+      if (!map[k]) map[k] = { key: k, name, count: 0 };
+      map[k].count++;
+    });
+  });
+  AN.t = (AN.t || []).filter(k => map[k]);
+  const teams = Object.values(map).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, 'tr'));
+  if (!teams.length) return '';
+  return '<div class="tm-bar noprint" role="group" aria-label="Analiz takım filtresi" style="margin-bottom:12px">' +
+    '<span class="tm-lbl">TAKIM' + (AN.t.length ? '<em>' + AN.t.length + ' seçili</em>' : '') + '</span>' +
+    '<div class="tm-chips">' +
+      '<button type="button" class="tchip' + (!AN.t.length ? ' on' : '') + '" data-ant="">Tümü<small>' + list.length + '</small></button>' +
+      teams.map(t => '<button type="button" class="tchip' + (AN.t.indexOf(t.key) >= 0 ? ' sel' : '') + '" data-ant="' + esc(t.key) + '">' + esc(t.name) + '<small>' + t.count + '</small></button>').join('') +
+    '</div></div>';
+}
+function analizSide(r, m) {
+  if (AN.t && AN.t.length === 1) {
+    const k = AN.t[0], kh = teamKey(r.T['*'].name), ka = teamKey(r.T.a.name);
+    const mh = kh === k || kh.indexOf(k) >= 0 || k.indexOf(kh) >= 0;
+    const ma = ka === k || ka.indexOf(k) >= 0 || k.indexOf(ka) >= 0;
+    if (mh && !ma) return '*';
+    if (ma && !mh) return 'a';
+  }
+  return m.team_name === r.T.a.name ? 'a' : '*';
+}
+function analizTeamName(sel) {
+  if (AN.t && AN.t.length === 1) {
+    const c = {};
+    sel.forEach(x => {
+      let r; try { r = repOf(x.m.id, x.text); } catch (e) { return; }
+      const nm = r.T[analizSide(r, x.m)].name;
+      c[nm] = (c[nm] || 0) + 1;
+    });
+    const best = Object.keys(c).sort((a, b) => c[b] - c[a])[0];
+    if (best) return best;
+  }
+  return mostTeam(sel.map(x => x.m));
+}
 async function viewAnaliz(tab) {
   if (!ANT.some(t => t[0] === tab)) tab = 'sezon';
   shell('an', '<div class="empty">Yükleniyor…</div>');
@@ -2164,14 +2205,16 @@ async function viewAnaliz(tab) {
   const { data: ms, error } = await selectMatches();
   if (error) { $('main').innerHTML = '<div class="card">Hata: ' + esc(errTR(error)) + '</div>'; return; }
   if (AN.g && !GR.some(g => g.id === AN.g)) AN.g = '';
-  const pool = (ms || []).filter(m => !AN.g || m.group_id === AN.g);
+  const poolGrp = (ms || []).filter(m => !AN.g || m.group_id === AN.g);
+  const teamBar = buildAnalizTeamBar(poolGrp);
+  const pool = AN.t.length ? poolGrp.filter(m => matchTeams(m).some(([k]) => AN.t.indexOf(k) >= 0)) : poolGrp;
   let T = {};
   try { T = await getDvws(pool.map(m => m.id)); } catch (e) { $('main').innerHTML = '<div class="card">Hata: ' + esc(errTR(e)) + '</div>'; return; }
   const P_ = pool.filter(m => T[m.id]).map(m => { try { return { m, d: pdOf(m.id, T[m.id]), text: T[m.id] }; } catch (e) { return null; } }).filter(Boolean);
   const head = miniHero('TVF ANALYSIS · İSTATİSTİK', 'Analiz', 'Sezon raporu · servis karşılama · rakip analizi') + '<div class="mt">' + ANT.map(t => '<a href="#analiz/' + t[0] + '" class="' + (t[0] === tab ? 'on' : '') + '">' + t[1] + '</a>').join('') + '</div>' +
-    (GR.length ? '<div class="chips" style="margin-bottom:10px"><span class="chip' + (!AN.g ? ' on' : '') + '" data-ang="">Tüm gruplar</span>' + GR.map(g => '<span class="chip' + (AN.g === g.id ? ' on' : '') + '" data-ang="' + g.id + '">' + esc(g.name) + '</span>').join('') + '</div>' : '');
-  if (!P_.length) { $('main').innerHTML = head + '<div class="card empty">Bu seçimde maç yok.</div>'; return; }
+    (GR.length ? '<div class="chips" style="margin-bottom:10px"><span class="chip' + (!AN.g ? ' on' : '') + '" data-ang="">Tüm gruplar</span>' + GR.map(g => '<span class="chip' + (AN.g === g.id ? ' on' : '') + '" data-ang="' + g.id + '">' + esc(g.name) + '</span>').join('') + '</div>' : '') + teamBar;
   AN.tab = tab; AN.P = P_;
+  if (!P_.length) { $('main').innerHTML = head + '<div class="card empty">Bu seçimde maç yok.</div>'; return; }
   if (tab === 'rakip') { $('main').innerHTML = head + '<div id="anb"></div>'; renderRakip(); return; }
   const sel = P_.filter(x => !AN.off[x.m.id]);
   const chips = '<div class="card anm"><div class="lbl" style="margin-bottom:6px">MAÇLAR  ' + sel.length + ' / ' + P_.length + '  <button class="lnk sp" data-anall="1">tümü</button><button class="lnk sp" data-annone="1">hiçbiri</button></div><div class="chips">' +
@@ -2179,7 +2222,7 @@ async function viewAnaliz(tab) {
   $('main').innerHTML = head + chips + '<div id="anb"></div>';
   if (!sel.length) { $('anb').innerHTML = '<div class="card empty">Maç seç.</div>'; return; }
   if (tab === 'sezon') $('anb').innerHTML = seasonHTML(sel);
-  else kaMount($('anb'), sel.map(x => x.m), mostTeam(sel.map(x => x.m)));
+  else kaMount($('anb'), sel.map(x => x.m), analizTeamName(sel));
 }
 function mostTeam(ms) { const c = {}; ms.forEach(m => { c[m.team_name] = (c[m.team_name] || 0) + 1; }); return Object.keys(c).sort((a, b) => c[b] - c[a])[0] || ''; }
 
@@ -2204,7 +2247,7 @@ function seasonHTML(sel) {
   let W = 0, L = 0, sw = 0, sl = 0, ns = 0;
   sel.slice().sort((a, b) => (a.m.match_date || '').localeCompare(b.m.match_date || '')).forEach(x => {
     let r; try { r = repOf(x.m.id, x.text); } catch (e) { return; }
-    const s = x.m.team_name === r.T.a.name ? 'a' : '*', o = s === '*' ? 'a' : '*', n = r.sets.length;
+    const s = analizSide(r, x.m), o = s === '*' ? 'a' : '*', n = r.sets.length;
     names[r.T[s].name] = (names[r.T[s].name] || 0) + 1; ns += n;
     r.R[s].forEach(p => {
       const sp = setsPlayed(p, n), st = r.P[s][p.f]; if (!sp && !st) return;
@@ -2474,7 +2517,7 @@ document.addEventListener('click', async e => {
   const a = t.closest('[data-act]');
   if (a) {
     const act = a.getAttribute('data-act');
-    if (act === 'logout') { closeDlg(); stopTracking(); stopClip(); history.replaceState(null, '', location.pathname); [MC, RC, PD].forEach(o => { for (const k in o) delete o[k]; }); HOME_DATA = null; HT = []; idbClear(); ODEV_N = 0; BASKET = []; try { localStorage.removeItem('mv_last'); } catch (x) {} if ($('bkbar')) $('bkbar').remove(); await sb.auth.signOut(); return; }
+    if (act === 'logout') { closeDlg(); stopTracking(); stopClip(); history.replaceState(null, '', location.pathname); [MC, RC, PD].forEach(o => { for (const k in o) delete o[k]; }); HOME_DATA = null; HT = []; AN.t = []; idbClear(); ODEV_N = 0; BASKET = []; try { localStorage.removeItem('mv_last'); } catch (x) {} if ($('bkbar')) $('bkbar').remove(); await sb.auth.signOut(); return; }
     if (act === 'menu') { openMenu(); return; }
     if (act === 'install') { installApp(); return; }
     if (act === 'share') { shareClip(); return; }
@@ -2538,6 +2581,7 @@ document.addEventListener('click', async e => {
   const hf = t.closest('[data-hf]'); if (hf) { HF = hf.getAttribute('data-hf'); renderHome(); return; }
   const ht = t.closest('[data-ht]'); if (ht) { const k = ht.getAttribute('data-ht'); if (!k) HT = []; else { const i = HT.indexOf(k); if (i >= 0) HT.splice(i, 1); else HT.push(k); } renderHome(); return; }
   const ang = t.closest('[data-ang]'); if (ang) { AN.g = ang.getAttribute('data-ang'); viewAnaliz(AN.tab); return; }
+  const ant = t.closest('[data-ant]'); if (ant) { const k = ant.getAttribute('data-ant'); if (!k) AN.t = []; else { const i = AN.t.indexOf(k); if (i >= 0) AN.t.splice(i, 1); else AN.t.push(k); } viewAnaliz(AN.tab); return; }
   if (t.closest('[data-anall]') || t.closest('[data-annone]')) { const on = !!t.closest('[data-anall]'); (AN.P || []).forEach(x => { if (on) delete AN.off[x.m.id]; else AN.off[x.m.id] = true; }); viewAnaliz(AN.tab); return; }
   const anph = t.closest('[data-anph]'); if (anph) { AN.ph = anph.getAttribute('data-anph'); renderRakip(); return; }
   const anq = t.closest('[data-anq]'); if (anq) { AN.q = anq.getAttribute('data-anq'); renderRakip(); return; }
