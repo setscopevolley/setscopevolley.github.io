@@ -2235,7 +2235,7 @@ function mostTeam(ms) { const c = {}; ms.forEach(m => { c[m.team_name] = (c[m.te
 
 /* karşılama analizi: ayrı sayfa (analiz.html) çerçeve içinde */
 function kaMount(el, ms, team) {
-  el.innerHTML = '<div class="kaw"><iframe id="kaf" title="Servis karşılama analizi" src="analiz.html?gomulu=1"></iframe></div>';
+  el.innerHTML = '<div class="kaw"><iframe id="kaf" title="Servis karşılama analizi" src="analiz.html?gomulu=1&v=3"></iframe></div>';
   const fr = $('kaf');
   fr.onload = async () => {
     try {

@@ -337,7 +337,7 @@ var KEY = 'karsilama_analiz_v2';
 try { localStorage.removeItem('karsilama_analiz_v1'); } catch (e) {}
 var EMB = /[?&]gomulu=1/.test(location.search);
 if (EMB) document.documentElement.className = 'emb';
-var S = { matches: [], team: null, off: {}, view: 'T', court: 'T', chide: {} };
+var S = { matches: [], team: null, off: {}, view: 'T', court: 'T', cmode: 'ozet', chide: {} };
 var POSC = '#C8102E', EFFC = '#2F6FB0';                 // grafik çizgileri (renk körlüğü kontrolünden geçti)
 var STC = { g: '#15803D', y: '#B45309', r: '#C8102E' };    // POS rozet renkleri
 var STB = { g: '#E8F5EC', y: '#FEF3C7', r: '#FBE7EA' };
@@ -576,8 +576,11 @@ function hrnd(i, k) {
 var CID = 0;
 function courtSVG(sub, key) {
   var id = 'cm' + (CID++);
+  var mode = S.cmode || 'ozet';
   var hide = S.chide || {};
-  var vis = sub.filter(function (r) { return ZPOS[r[5]] && !hide[recBand(r[3])]; });
+  var vis = mode === 'tekil'
+    ? sub.filter(function (r) { return ZPOS[r[5]] && !hide[recBand(r[3])]; })
+    : sub.filter(function (r) { return ZPOS[r[5]]; });
   var nz = sub.filter(function (r) { return !ZPOS[r[5]]; }).length;
   var glowX = key === '1' ? 95 : key === '6' ? 240 : 385;
 
@@ -585,7 +588,11 @@ function courtSVG(sub, key) {
     '<linearGradient id="' + id + 't" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#EFE0C6"/><stop offset="35%" stop-color="#F6EBDA"/><stop offset="50%" stop-color="#F9F1E4"/><stop offset="65%" stop-color="#F6EBDA"/><stop offset="100%" stop-color="#EEDEC2"/></linearGradient>' +
     '<radialGradient id="' + id + 'gl"><stop offset="0%" stop-color="#FF3B66" stop-opacity=".55"/><stop offset="100%" stop-color="#FF3B66" stop-opacity="0"/></radialGradient>' +
     ['g', 'n', 'o', 'r'].map(function (b) {
-      return '<marker id="' + id + b + '" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="' + OCOL[b] + '"/></marker>';
+      return '<marker id="' + id + b + '" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="' + OCOL[b] + '"/></marker>';
+    }).join('') +
+    ['g', 'y', 'r'].map(function (b) {
+      var col = b === 'g' ? '#16A34A' : b === 'y' ? '#D97706' : '#DC2626';
+      return '<marker id="' + id + 'z' + b + '" viewBox="0 0 12 12" refX="8.5" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,1 L11,6 L0,11 z" fill="' + col + '"/></marker>';
     }).join('') + '</defs>';
 
   // Serbest alan dış çerçevesi
@@ -598,47 +605,70 @@ function courtSVG(sub, key) {
       '<text x="' + cx + '" y="32.5" text-anchor="middle" font-size="13" font-weight="700" fill="' + (on ? '#fff' : '#64748B') + '">' + g + '</text>';
   });
 
-  // İç voleybol sahası (X: 30..450, Y: 52..712 -> 420 x 660, file Y = 382)
-  var X0 = 30, Y0 = 52, CW = 420, CH = 660, NY = Y0 + CH / 2;
+  // İç voleybol sahası (X: 30..450, Y: 52..712 -> 420 x 660, file Y = 330)
+  var X0 = 30, Y0 = 52, CW = 420, CH = 660;
   s += '<g transform="translate(' + X0 + ',' + Y0 + ')">';
   s += '<rect x="0" y="0" width="' + CW + '" height="' + CH + '" rx="4" fill="url(#' + id + 't)"/>';
-  // 3m ön bölge sıcak tonu
   s += '<rect x="0" y="220" width="' + CW + '" height="220" fill="rgba(217,119,6,.08)"/>';
-  // Alt bölge kesikli çizgileri
   s += '<path d="M140 0V660M280 0V660M0 110H420M0 550H420" stroke="rgba(30,41,59,.24)" stroke-width="1" stroke-dasharray="5 5"/>';
-  // Beyaz 3m çizgileri ve saha dış çizgisi
   s += '<path d="M0 220H420M0 440H420" stroke="#fff" stroke-width="2.6"/>' +
     '<rect x="0" y="0" width="' + CW + '" height="' + CH + '" fill="none" stroke="#fff" stroke-width="3.4"/>';
-  // Üst yarı bölge numaraları (rakip saha: 1 6 5 / 9 8 7 / 2 3 4)
   [['1',10,18],['6',150,18],['5',290,18],['9',10,128],['8',150,128],['7',290,128],['2',10,238],['3',150,238],['4',290,238]].forEach(function (z) {
-    s += '<text x="' + z[1] + '" y="' + z[2] + '" font-size="14" font-weight="700" fill="rgba(30,41,59,.25)">' + z[0] + '</text>';
+    s += '<text x="' + z[1] + '" y="' + z[2] + '" font-size="14" font-weight="700" fill="rgba(30,41,59,.24)">' + z[0] + '</text>';
   });
-  // Alt yarı bölge numaraları (bizim saha: 4 3 2 / 7 8 9 / 5 6 1)
   [['4',10,352],['3',150,352],['2',290,352],['7',10,462],['8',150,462],['9',290,462],['5',10,572],['6',150,572],['1',290,572]].forEach(function (z) {
-    s += '<text x="' + z[1] + '" y="' + z[2] + '" font-size="16" font-weight="700" fill="rgba(30,41,59,.42)">' + z[0] + '</text>';
+    s += '<text x="' + z[1] + '" y="' + z[2] + '" font-size="16" font-weight="700" fill="rgba(30,41,59,.44)">' + z[0] + '</text>';
   });
 
-  // Servis yörünge okları (her servis için gerçekçi yay + hedef noktası)
-  var thin = vis.length > 90 ? 1.35 : vis.length > 45 ? 1.65 : 2.05;
-  var baseOp = vis.length > 90 ? 0.62 : 0.78;
-  // Önce normal oklar, en üstte hata/as okları çizilsin
-  var ord = { g: 0, n: 1, o: 2, r: 3 };
-  vis.slice().sort(function (a, b) { return ord[recBand(a[3])] - ord[recBand(b[3])]; }).forEach(function (r, idx) {
-    var b = recBand(r[3]), zp = ZPOS[r[5]];
-    var seed = idx * 31 + (r[7] || 1) * 7 + (r[8] || 0) * 13 + (r[9] || 0) * 17 + (r[1] || 0) * 5;
-    var u1 = hrnd(seed, 1), u2 = hrnd(seed, 2), u3 = hrnd(seed, 3);
-    var sx = SX[key] + (u1 - 0.5) * 18, sy = -6;
-    var ex = zp[0] * 140 + 22 + u2 * 96;
-    var ey = 330 + zp[1] * 110 + 18 + u3 * 74;
-    var mx = (sx + ex) / 2 + (sx - ex) * 0.05;
-    var my = (sy + ey) / 2 - 14;
-    var col = OCOL[b], op = b === 'r' ? 0.94 : b === 'o' ? 0.88 : baseOp;
-    var sw = b === 'r' ? thin + 0.45 : thin;
-    var tip = 'Bölge ' + key + ' → Bölge ' + r[5] + '  •  ' + (r[2] === 'Q' ? 'Jump' : 'Float') + '  •  Sonuç: ' + (EVL[r[3]] || r[3]) + (r[7] ? '  •  ' + r[7] + '. set (' + r[8] + '–' + r[9] + ')' : '');
-    s += '<g><title>' + esc(tip) + '</title>' +
-      '<path d="M' + sx.toFixed(1) + ',' + sy.toFixed(1) + ' Q' + mx.toFixed(1) + ',' + my.toFixed(1) + ' ' + ex.toFixed(1) + ',' + ey.toFixed(1) + '" fill="none" stroke="' + col + '" stroke-width="' + sw.toFixed(2) + '" stroke-linecap="round" opacity="' + op + '" marker-end="url(#' + id + b + ')"/>' +
-      '<circle cx="' + ex.toFixed(1) + '" cy="' + ey.toFixed(1) + '" r="3.2" fill="' + col + '" stroke="#fff" stroke-width="1.1" opacity="' + Math.min(1, op + 0.14) + '"/></g>';
-  });
+  var badges = '';
+  if (mode === 'ozet') {
+    var cells = {}, maxc = 0;
+    vis.forEach(function (r) {
+      var c = cells[r[5]] = cells[r[5]] || { n: 0, p: 0, a: 0 };
+      c.n++; if (isPos(r)) c.p++; if (r[3] === '=') c.a++;
+      if (c.n > maxc) maxc = c.n;
+    });
+    Object.keys(cells).sort(function (a, b) { return cells[a].n - cells[b].n; }).forEach(function (z) {
+      var c = cells[z], zp = ZPOS[z];
+      var cx = zp[0] * 140 + 70, cy = 330 + zp[1] * 110 + 55;
+      var ratio = c.p / c.n, b = band(ratio);
+      var col = b === 'g' ? '#16A34A' : b === 'y' ? '#D97706' : '#DC2626';
+      var bg = b === 'g' ? '#ECFDF5' : b === 'y' ? '#FFFBEB' : '#FEF2F4';
+      var bdCol = b === 'g' ? '#86EFAC' : b === 'y' ? '#FCD34D' : '#FDA4AF';
+      var sw = 3 + (maxc ? 7 * (c.n / maxc) : 0);
+      var sx = SX[key], sy = -6, ex = cx, ey = cy - 30;
+      var mx = (sx + ex) / 2 + (sx - ex) * 0.06, my = (sy + ey) / 2 - 16;
+      var tip = 'Bölge ' + key + ' → Bölge ' + z + ': ' + c.n + ' servis • POS ' + P(ratio) + (c.a ? ' • ' + c.a + ' as/hata' : '');
+      s += '<g><title>' + esc(tip) + '</title>' +
+        '<path d="M' + sx + ',' + sy + ' Q' + mx.toFixed(1) + ',' + my.toFixed(1) + ' ' + ex + ',' + ey + '" fill="none" stroke="#fff" stroke-width="' + (sw + 2.4).toFixed(1) + '" stroke-linecap="round" opacity=".55"/>' +
+        '<path d="M' + sx + ',' + sy + ' Q' + mx.toFixed(1) + ',' + my.toFixed(1) + ' ' + ex + ',' + ey + '" fill="none" stroke="' + col + '" stroke-width="' + sw.toFixed(1) + '" stroke-linecap="round" opacity=".92" marker-end="url(#' + id + 'z' + b + ')"/></g>';
+      badges += '<g><title>' + esc(tip) + '</title>' +
+        '<rect x="' + (cx - 46) + '" y="' + (cy - 22) + '" width="92" height="54" rx="12" fill="rgba(15,23,42,.9)" stroke="rgba(255,255,255,.28)" stroke-width="1.4"/>' +
+        '<text x="' + cx + '" y="' + (cy + 3) + '" text-anchor="middle" font-size="22" font-weight="800" fill="#fff">' + c.n + '</text>' +
+        '<rect x="' + (cx - 28) + '" y="' + (cy + 9) + '" width="56" height="18" rx="6" fill="' + bg + '" stroke="' + bdCol + '" stroke-width="1"/>' +
+        '<text x="' + cx + '" y="' + (cy + 21.5) + '" text-anchor="middle" font-size="11.5" font-weight="800" fill="' + col + '">' + P(ratio) + '</text></g>';
+    });
+  } else {
+    var thin = vis.length > 90 ? 1.25 : vis.length > 45 ? 1.6 : 2.05;
+    var baseOp = vis.length > 90 ? 0.52 : 0.78;
+    var ord = { g: 0, n: 1, o: 2, r: 3 };
+    vis.slice().sort(function (a, b) { return ord[recBand(a[3])] - ord[recBand(b[3])]; }).forEach(function (r, idx) {
+      var b = recBand(r[3]), zp = ZPOS[r[5]];
+      var seed = idx * 31 + (r[7] || 1) * 7 + (r[8] || 0) * 13 + (r[9] || 0) * 17 + (r[1] || 0) * 5;
+      var u1 = hrnd(seed, 1), u2 = hrnd(seed, 2), u3 = hrnd(seed, 3);
+      var sx = SX[key] + (u1 - 0.5) * 18, sy = -6;
+      var ex = zp[0] * 140 + 22 + u2 * 96;
+      var ey = 330 + zp[1] * 110 + 18 + u3 * 74;
+      var mx = (sx + ex) / 2 + (sx - ex) * 0.05;
+      var my = (sy + ey) / 2 - 14;
+      var col = OCOL[b], op = b === 'r' ? 0.94 : b === 'o' ? 0.86 : baseOp;
+      var sw = b === 'r' ? thin + 0.45 : thin;
+      var tip = 'Bölge ' + key + ' → Bölge ' + r[5] + '  •  ' + (r[2] === 'Q' ? 'Jump' : 'Float') + '  •  Sonuç: ' + (EVL[r[3]] || r[3]) + (r[7] ? '  •  ' + r[7] + '. set (' + r[8] + '–' + r[9] + ')' : '');
+      s += '<g><title>' + esc(tip) + '</title>' +
+        '<path d="M' + sx.toFixed(1) + ',' + sy.toFixed(1) + ' Q' + mx.toFixed(1) + ',' + my.toFixed(1) + ' ' + ex.toFixed(1) + ',' + ey.toFixed(1) + '" fill="none" stroke="' + col + '" stroke-width="' + sw.toFixed(2) + '" stroke-linecap="round" opacity="' + op + '" marker-end="url(#' + id + b + ')"/>' +
+        '<circle cx="' + ex.toFixed(1) + '" cy="' + ey.toFixed(1) + '" r="3.2" fill="' + col + '" stroke="#fff" stroke-width="1.1" opacity="' + Math.min(1, op + 0.14) + '"/></g>';
+    });
+  }
 
   // 3B File, antenler ve direkler (Y = 330)
   s += '<rect x="-14" y="333" width="448" height="7" fill="rgba(11,18,34,.28)"/>' +
@@ -647,20 +677,29 @@ function courtSVG(sub, key) {
     '<rect x="-2" y="320" width="4" height="20" fill="#D91636"/><rect x="418" y="320" width="4" height="20" fill="#D91636"/>' +
     '<circle cx="-16" cy="330" r="7" fill="#0F172A" stroke="#D91636" stroke-width="2.4"/>' +
     '<circle cx="436" cy="330" r="7" fill="#0F172A" stroke="#D91636" stroke-width="2.4"/>';
-  s += '</g>';
+  s += badges + '</g>';
 
   if (!vis.length) s += '<text x="240" y="545" text-anchor="middle" font-size="15" font-weight="700" fill="rgba(15,23,42,.48)">Bu filtrede servis yok</text>';
   if (nz) s += '<text x="240" y="726" text-anchor="middle" font-size="11" fill="#94A3B8">zonu kodlanmamış: ' + nz + '</text>';
   return s + '</svg>';
 }
 function courtSection(recs) {
-  var typ = S.court;
+  var typ = S.court, mode = S.cmode || 'ozet';
   var rs = recs.filter(function (r) { return typ === 'T' || (typ === 'J' ? r[2] === 'Q' : r[2] !== 'Q'); });
   var nAll = recs.length, nJ = recs.filter(function (r) { return r[2] === 'Q'; }).length, nF = nAll - nJ;
   var tot = rs.length, pos = rs.filter(isPos).length, err = rs.filter(function (r) { return r[3] === '='; }).length;
   var oc = { g: 0, n: 0, o: 0, r: 0 };
   rs.forEach(function (r) { oc[recBand(r[3])]++; });
   var hide = S.chide || {};
+
+  var leftCtrl = mode === 'tekil'
+    ? '<span class="ct-lbl">SONUÇ:</span>' + OLAB.map(function (x) {
+        return '<button type="button" class="ct-oc ' + x[0] + (hide[x[0]] ? ' off' : '') + '" data-cev="' + x[0] + '"><i></i>' + x[1] + ' <b>' + oc[x[0]] + '</b></button>';
+      }).join('')
+    : '<span class="ct-lbl">OK RENGİ:</span>' +
+      '<span class="ct-oc g" style="cursor:default"><i></i>POS ≥ %55</span>' +
+      '<span class="ct-oc o" style="cursor:default"><i></i>%40–54</span>' +
+      '<span class="ct-oc r" style="cursor:default"><i></i>&lt; %40</span>';
 
   var h = '<div class="ct-wrap">' +
     '<div class="ct-hero"><div class="ct-hero-l">' +
@@ -673,11 +712,12 @@ function courtSection(recs) {
       '<div class="ct-kpi r"><b>' + err + '</b><span>AS / HATA (=)</span></div>' +
       '<div class="ct-ball" aria-hidden="true"><img src="mikasa-3d.png" alt="" onerror="this.parentNode.style.display=\'none\'"></div>' +
     '</div></div>' +
-    '<div class="ct-bar noprint"><div class="ct-grp"><span class="ct-lbl">SONUÇ:</span>' +
-      OLAB.map(function (x) {
-        return '<button type="button" class="ct-oc ' + x[0] + (hide[x[0]] ? ' off' : '') + '" data-cev="' + x[0] + '"><i></i>' + x[1] + ' <b>' + oc[x[0]] + '</b></button>';
+    '<div class="ct-bar noprint"><div class="ct-grp">' + leftCtrl + '</div>' +
+    '<div class="ct-grp"><span class="ct-lbl">GÖRÜNÜM:</span><span class="seg" style="margin-right:8px">' +
+      [['ozet', 'Özet Oklar'], ['tekil', 'Tekil Oklar']].map(function (o) {
+        return '<button type="button" data-cmode="' + o[0] + '"' + (mode === o[0] ? ' class="on"' : '') + '>' + o[1] + '</button>';
       }).join('') +
-    '</div><div class="ct-grp"><span class="ct-lbl">SERVİS:</span><span class="seg">' +
+    '</span><span class="ct-lbl">SERVİS:</span><span class="seg">' +
       [['T', 'Tümü (' + nAll + ')'], ['J', 'Jump (' + nJ + ')'], ['F', 'Float (' + nF + ')']].map(function (o) {
         return '<button type="button" data-court="' + o[0] + '"' + (S.court === o[0] ? ' class="on"' : '') + '>' + o[1] + '</button>';
       }).join('') +
@@ -697,7 +737,7 @@ function courtSection(recs) {
       '<span class="ct-sh r">Bölge 1 · ' + (zt ? P(z1 / zt) : '–') + '</span></div></div></div>';
   });
 
-  return h + '</div></div><div class="note">Üstte rakibin servis attığı bölge (1 = 1+9 sol, 6 = orta, 5 = 5+7 sağ), altta bizim sahamız.   •   Ok renkleri: <b style="color:#16A34A">Pozitif (# +)</b>, <b style="color:#2563EB">Orta (!)</b>, <b style="color:#D97706">Kötü (− /)</b>, <b style="color:#DC2626">Hata / As (=)</b>.   •   Üstteki sonuç düğmelerine basarak istediğiniz okları gizleyip gösterebilirsiniz.</div>';
+  return h + '</div></div><div class="note">Üstte rakibin servis attığı bölge (1 = 1+9 sol, 6 = orta, 5 = 5+7 sağ), altta bizim sahamız.   •   <b>Özet Oklar:</b> çok maçta net okunurluk için bölge bazlı kalınlık + adet ve POS % rozeti.   •   <b>Tekil Oklar:</b> her servis topunu sonuç rengine göre ayrı ayrı gösterir.</div>';
 }
 
 /* ---------- maç maç gelişim ---------- */
@@ -921,6 +961,8 @@ document.addEventListener('click', function (e) {
   }
   var cb = t.closest('[data-court]');
   if (cb) { S.court = cb.getAttribute('data-court'); save(); render(); return; }
+  var cm = t.closest('[data-cmode]');
+  if (cm) { S.cmode = cm.getAttribute('data-cmode'); render(); return; }
   var cev = t.closest('[data-cev]');
   if (cev) { var k = cev.getAttribute('data-cev'); S.chide = S.chide || {}; if (S.chide[k]) delete S.chide[k]; else S.chide[k] = 1; render(); return; }
   var tr = t.closest('tr.pl');
