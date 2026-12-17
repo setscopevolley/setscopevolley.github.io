@@ -330,9 +330,32 @@ details.adv>div,details.adv>.two{margin-bottom:8px}
 .hero-add .ha-ring{position:absolute;width:228px;height:68px;border-radius:50%;border:2px solid rgba(255,59,102,.65);transform:rotate(-19deg);box-shadow:0 0 14px rgba(225,29,72,.55)}
 .hero-add .ha-ring.r2{width:202px;height:56px;border-width:1px;border-color:rgba(255,140,168,.5);box-shadow:none}
 .hero-add .ha-ref{position:absolute;bottom:2px;width:146px;height:22px;border-radius:50%;background:radial-gradient(ellipse,rgba(245,158,11,.38) 0%,rgba(217,22,54,.24) 52%,transparent 75%)}
-.hero-add .ha-ball{position:relative;width:124px;height:124px;object-fit:contain;filter:drop-shadow(0 8px 20px rgba(217,22,54,.42));animation:hafl 6s ease-in-out infinite}
+.hero-add .ha-ball{position:relative;width:136px;height:136px;object-fit:contain;filter:drop-shadow(0 8px 22px rgba(217,22,54,.45));animation:hafl 5.5s ease-in-out infinite}
+.hero-add .ha-orb{position:absolute;width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;color:#fff;animation:hafl 6.5s ease-in-out infinite}
+.hero-add .ha-orb svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hero-add .ha-orb.o1{left:-16px;top:6px;animation-delay:-1.4s}
+.hero-add .ha-orb.o2{right:-12px;bottom:8px;animation-delay:-3.2s}
+.hero-add .ha-kpis{display:flex;flex-wrap:wrap;gap:8px}
+.hero-add .ha-kpi{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:11px;padding:6px 13px;font-size:12.5px;color:#CBD5E1;font-weight:500;text-decoration:none}
+.hero-add .ha-kpi b{font-size:15.5px;font-weight:700;color:#fff}
+.hero-add .ha-kpi.g b{color:#4ADE80}
+.hero-add .ha-kpi.r b{color:#FDA4AF}
+.hero-add .ha-kpi i{width:7px;height:7px;border-radius:50%;background:#38BDF8;flex:none}
+.hero-add .ha-kpi.od{background:rgba(217,22,54,.24);border-color:rgba(255,77,109,.5);color:#FFE4E6;font-weight:600}
+.hero-add .ha-kpi.od i{background:#FF4D6D}
+.hero-add .ha-cta{text-decoration:none}
+.mini-hero{position:relative;border-radius:18px;overflow:hidden;margin-bottom:16px;padding:20px 26px;background:linear-gradient(108deg,#0B1222 0%,#131E36 56%,#491026 100%);color:#fff;box-shadow:0 16px 36px -16px rgba(11,18,34,.34),inset 0 0 0 1px rgba(255,255,255,.11);font-family:"Inter","Segoe UI",-apple-system,BlinkMacSystemFont,sans-serif}
+.mini-hero .mh-in{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-right:108px}
+.mini-hero .mh-k{display:inline-flex;align-items:center;gap:6px;background:rgba(217,22,54,.22);border:1px solid rgba(255,77,109,.44);color:#FDA4AF;font-size:10px;font-weight:700;letter-spacing:.07em;padding:2px 9px;border-radius:99px;margin-bottom:6px}
+.mini-hero h1{margin:0;color:#fff;font-size:22px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+.mini-hero p{margin:4px 0 0;color:#94A3B8;font-size:12.5px}
+.mini-hero .mh-st{position:absolute;right:24px;top:50%;transform:translateY(-50%);width:92px;height:92px;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.mini-hero .mh-st::before{content:"";position:absolute;inset:-14px;border-radius:50%;background:radial-gradient(circle,rgba(225,29,72,.38),transparent 70%)}
+.mini-hero .mh-st::after{content:"";position:absolute;width:118px;height:36px;border-radius:50%;border:1.6px solid rgba(255,66,108,.65);transform:rotate(-19deg);box-shadow:0 0 12px rgba(225,29,72,.5)}
+.mini-hero .mh-st img{position:relative;z-index:1;width:78px;height:78px;object-fit:contain;filter:drop-shadow(0 6px 16px rgba(11,18,34,.6));animation:hafl 5.5s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.mini-hero .mh-st img{animation:none}}
 @keyframes hafl{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-@media (prefers-reduced-motion:reduce){.hero-add .ha-ball{animation:none}}
+@media (prefers-reduced-motion:reduce){.hero-add .ha-ball,.hero-add .ha-orb{animation:none}}
 .hero-add .ha-in{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .hero-add .ha-left{max-width:740px}
 .hero-add .ha-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:7px}
@@ -543,15 +566,26 @@ table.t tr.tot td{background:var(--gbg);font-weight:700;border-top:2px solid var
   .hero-add .ha-glow{display:block;right:-10px;top:-10px;width:170px;height:140px;transform:none;opacity:.75}
   .hero-add .ha-stage{display:flex;right:10px;top:12px;width:82px;height:82px;transform:none;opacity:.96}
   .hero-add .ha-ball{width:68px;height:68px}
+  .hero-add .ha-orb{display:none}
   .hero-add .ha-ring{width:92px;height:28px;border-width:1.5px}
   .hero-add .ha-ring.r2,.hero-add .ha-ref{display:none}
   .hero-add .ha-in{flex-direction:column;align-items:stretch;gap:14px}
   .hero-add .ha-top{padding-right:76px;gap:6px;margin-bottom:6px}
   .hero-add .ha-sub{display:none}
-  .hero-add h2{font-size:21px;padding-right:76px;margin-bottom:11px}
+  .hero-add h2{font-size:20px;padding-right:82px;margin-bottom:10px}
+  .hero-add .ha-kpis{gap:6px}
+  .hero-add .ha-kpi{padding:5px 10px;font-size:11.5px;border-radius:9px}
+  .hero-add .ha-kpi b{font-size:13.5px}
   .hero-add .ha-steps{gap:6px}
   .hero-add .ha-st{font-size:12px;padding:5px 10px 5px 6px}
-  .hero-add .ha-cta{width:100%;height:46px;justify-content:center;font-size:15px}
+  .hero-add .ha-cta{width:100%;height:46px;justify-content:center;font-size:14.5px}
+  .mini-hero{padding:16px 16px;border-radius:16px;margin-bottom:12px}
+  .mini-hero .mh-in{padding-right:76px}
+  .mini-hero h1{font-size:18.5px}
+  .mini-hero p{font-size:12px}
+  .mini-hero .mh-st{right:12px;width:68px;height:68px}
+  .mini-hero .mh-st img{width:58px;height:58px}
+  .mini-hero .mh-st::after{width:84px;height:26px}
   .hm-card{padding:16px 14px 18px;border-radius:18px}
   .hm-hd{flex-direction:column;align-items:stretch;gap:12px;padding-bottom:14px;margin-bottom:16px}
   .hm-chips{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;background:#F1F5F9;border:1px solid #E2E8F0;border-radius:12px;padding:4px;gap:4px}
@@ -635,7 +669,7 @@ svg .hit:hover path:last-of-type{stroke-width:1.8;stroke-opacity:1}
   @page{size:A4 portrait;margin:6mm}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   body{background:#fff}
-  .top,.mh,.mt,.noprint,#toast,.bn,#bkbar,.chips,.anm,#tip,.hero-add{display:none!important}
+  .top,.mh,.mt,.noprint,#toast,.bn,#bkbar,.chips,.anm,#tip,.hero-add,.mini-hero{display:none!important}
   body{padding-bottom:0!important}
   .wrap{padding:0;max-width:none}
   .dvr{box-shadow:none;padding:0;font-size:9px}
@@ -907,9 +941,46 @@ function filterByTeams(list) {
   if (!HT.length) return list;
   return list.filter(m => matchTeams(m).some(([k]) => HT.indexOf(k) >= 0));
 }
+function miniHero(kicker, title, sub) {
+  return '<div class="mini-hero"><div class="mh-in"><div><span class="mh-k">' + esc(kicker) + '</span><h1>' + esc(title) + '</h1>' + (sub ? '<p>' + esc(sub) + '</p>' : '') + '</div></div>' +
+    '<div class="mh-st" aria-hidden="true"><img src="mikasa-3d.png" alt="" onerror="this.style.display=\'none\'"></div></div>';
+}
+function homeHero(msAll) {
+  const list = msAll || [];
+  const withVid = list.filter(m => m.youtube_id).length;
+  const tset = {}; list.forEach(m => matchTeams(m).forEach(([k]) => { tset[k] = 1; }));
+  const tcnt = Object.keys(tset).length;
+  const nm = (ME && ME.p && ME.p.full_name) || (ME && ME.user && ME.user.email) || '';
+  const grpPill = GR.length ? '<span class="ha-kpi"><i></i>' + esc(GR[0].name) + '</span>' : '';
+  const odevPill = !isCoach() && ODEV_N ? '<a class="ha-kpi od" href="#odev"><i></i>' + ODEV_N + ' Ödev</a>' : '';
+  const cta = isAdmin()
+    ? '<button class="ha-cta" data-act="pickdvw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>.dvw dosyası seç</button>'
+    : isCoach()
+      ? '<a class="ha-cta" href="#analiz">Sezon Analizi →</a>'
+      : (ODEV_N ? '<a class="ha-cta" href="#odev">Ödevlerimi İzle (' + ODEV_N + ') →</a>' : '<a class="ha-cta" href="#profil">Profilim &amp; İstatistikler →</a>');
+  return '<div class="hero-add">' +
+    '<div class="ha-bg" aria-hidden="true">' +
+      '<svg class="ha-lines" viewBox="0 0 1440 160" preserveAspectRatio="none"><line x1="720" y1="160" x2="960" y2="20" stroke="#fff" stroke-width="1.2"/><line x1="860" y1="160" x2="1100" y2="20" stroke="#fff" stroke-width="1.2"/><line x1="1010" y1="160" x2="1250" y2="20" stroke="#fff" stroke-width="1.2"/><line x1="680" y1="120" x2="1400" y2="120" stroke="#fff" stroke-width="1.2"/><line x1="750" y1="74" x2="1400" y2="74" stroke="#fff" stroke-width="1" stroke-dasharray="6 5"/></svg>' +
+      '<div class="ha-glow"></div>' +
+      '<div class="ha-stage"><div class="ha-ref"></div><div class="ha-ring"></div><div class="ha-ring r2"></div>' +
+        '<span class="ha-orb o1">' + LGI.play + '</span><span class="ha-orb o2">' + LGI.chart + '</span>' +
+        '<img class="ha-ball" src="mikasa-3d.png" alt="" onerror="this.style.display=\'none\'"></div>' +
+    '</div>' +
+    '<div class="ha-in"><div class="ha-left">' +
+      '<div class="ha-top"><span class="ha-pill"><i></i>TVF ANALYSIS · MAÇ &amp; VİDEO MERKEZİ</span><span class="ha-sub">Maç video · klip · istatistik raporu</span></div>' +
+      '<h2>Hoş geldin' + (nm ? ', ' + esc(nm) : '') + '</h2>' +
+      '<div class="ha-kpis">' +
+        '<span class="ha-kpi"><b>' + list.length + '</b> Maç</span>' +
+        '<span class="ha-kpi g"><b>' + withVid + '</b> Video</span>' +
+        (tcnt ? '<span class="ha-kpi r"><b>' + tcnt + '</b> Takım</span>' : '') +
+        grpPill + odevPill +
+      '</div></div>' + cta +
+    '</div></div>';
+}
 function renderHome() {
   if (!HOME_DATA) return viewHome();
   const { msAll, cnt } = HOME_DATA;
+  const hero = isAdmin() ? newMatchCard() : homeHero(msAll);
   if (isCoach()) {
     if (HF && HF !== '-' && !GR.some(g => g.id === HF)) HF = '';
     const msGrp = msAll.filter(m => !HF || (HF === '-' ? !m.group_id : m.group_id === HF));
@@ -918,7 +989,7 @@ function renderHome() {
       (isAdmin() ? '<span class="chip' + (HF === '-' ? ' on' : '') + '" data-hf="-">Grupsuz<small>' + msAll.filter(m => !m.group_id).length + '</small></span>' : '') + '</div>' : '';
     const teamBar = buildTeamBar(msGrp);
     const ms = filterByTeams(msGrp);
-    shell('home', (isAdmin() ? newMatchCard() : '') + '<div class="hm-card"><div class="hm-hd"><div class="hm-ti"><div class="hm-ti-row"><h2>Maçlar</h2><span class="hm-cnt">' + ms.length + ' maç</span></div><div class="hm-bar"></div></div>' + chips + '</div>' + teamBar + (ms.length ?
+    shell('home', hero + '<div class="hm-card"><div class="hm-hd"><div class="hm-ti"><div class="hm-ti-row"><h2>Maçlar</h2><span class="hm-cnt">' + ms.length + ' maç</span></div><div class="hm-bar"></div></div>' + chips + '</div>' + teamBar + (ms.length ?
       '<div class="mlist2">' + ms.map(m => matchCard(m, { foot: '<div class="ft"><span>' + (m.group_id ? esc(gName(m.group_id)) : '<i>grupsuz</i>') + ' · ' + cnt(m) + ' oyuncu</span>' +
         (isAdmin() ? '<a class="btn sm ghost" href="#mac/' + m.id + '/izin">İzinler</a>' : '') + '</div>' })).join('') + '</div>'
       : '<div class="empty">' + (HT.length ? 'Seçili takımlara ait maç bulunamadı. <button type="button" class="btn sm ghost" style="margin-left:8px" data-ht="">Tümü</button>' : (isAdmin() ? 'Henüz maç yok. Yukarıdan .dvw dosyası seçerek ilk maçı ekle.' : 'Sana atanmış grupta henüz maç yok.')) + '</div>') + '</div>');
@@ -928,11 +999,11 @@ function renderHome() {
     const secs = GR.map(g => [g.name, ms.filter(m => m.group_id === g.id)]).filter(x => x[1].length);
     const rest = ms.filter(m => !m.group_id || !GR.some(g => g.id === m.group_id));
     if (rest.length) secs.push([secs.length ? 'Diğer maçlar' : '', rest]);
-    shell('home', (ODEV_N ? '<a class="obanner" href="#odev"><b>' + ODEV_N + ' ödevin var</b><span>Antrenörünün gönderdiği klipleri izle ›</span></a>' : '') +
+    shell('home', hero +
       '<div class="hm-card"><div class="hm-hd"><div class="hm-ti"><div class="hm-ti-row"><h2>Maçlar</h2><span class="hm-cnt">' + ms.length + ' maç</span></div><div class="hm-bar"></div></div></div>' + teamBar +
       (ms.length ? secs.map((x, idx) => (x[0] ? '<h2 style="margin:' + (idx ? '22px' : '0') + ' 0 12px">' + esc(x[0]) + '<span>' + x[1].length + ' maç</span></h2>' : '') +
       '<div class="mlist2">' + x[1].map(m => matchCard(m)).join('') + '</div>').join('')
-      : '<div class="empty">' + (HT.length ? 'Seçili takımlara ait maç bulunamadı.' : 'Henüz sana açılmış maç yok. Antrenör maç paylaştığında burada görünecek.') + '</div>') + '</div>');
+      : '<div class="empty">' + (HT.length ? 'Seçili takımlara ait maç bulunamadı. <button type="button" class="btn sm ghost" style="margin-left:8px" data-ht="">Tümü</button>' : 'Henüz sana açılmış maç yok. Antrenör maç paylaştığında burada görünecek.') + '</div>') + '</div>');
   }
 }
 async function viewHome() {
@@ -959,22 +1030,7 @@ let HF = '';      // maç listesi grup filtresi
 let HT = [];      // maç listesi seçili takımlar ([] = Tümü)
 let AF = '';      // aktivite grup filtresi
 function newMatchCard() {
-  if (!NEW) return '<div class="hero-add">' +
-    '<div class="ha-bg" aria-hidden="true">' +
-      '<svg class="ha-lines" viewBox="0 0 1440 160" preserveAspectRatio="none"><line x1="720" y1="160" x2="960" y2="20" stroke="#fff" stroke-width="1.2"/><line x1="860" y1="160" x2="1100" y2="20" stroke="#fff" stroke-width="1.2"/><line x1="1010" y1="160" x2="1250" y2="20" stroke="#fff" stroke-width="1.2"/><line x1="680" y1="120" x2="1400" y2="120" stroke="#fff" stroke-width="1.2"/><line x1="750" y1="74" x2="1400" y2="74" stroke="#fff" stroke-width="1" stroke-dasharray="6 5"/></svg>' +
-      '<div class="ha-glow"></div>' +
-      '<div class="ha-stage"><div class="ha-ref"></div><div class="ha-ring"></div><div class="ha-ring r2"></div><img class="ha-ball" src="mikasa-3d.png" alt="" onerror="this.style.display=\'none\'"></div>' +
-    '</div>' +
-    '<div class="ha-in"><div class="ha-left">' +
-      '<div class="ha-top"><span class="ha-pill"><i></i>DATAVOLLEY İÇE AKTARIM</span><span class="ha-sub">Hızlı maç video &amp; rapor kurulumu</span></div>' +
-      '<h2>Yeni maç ekle</h2>' +
-      '<div class="ha-steps">' +
-        '<span class="ha-st"><b>1</b>DataVolley .dvw dosyasını seç</span>' +
-        '<span class="ha-st"><b>2</b>Bizim takımı ve YouTube linkini kontrol et</span>' +
-        '<span class="ha-st"><b>3</b>Kaydet</span>' +
-      '</div></div>' +
-      '<button class="ha-cta" data-act="pickdvw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>.dvw dosyası seç</button>' +
-    '</div></div>';
+  if (!NEW) return homeHero(HOME_DATA ? HOME_DATA.msAll : []);
   const d = NEW.d, our = NEW.team;
   let h = '<div class="card hero-draft"><h2>Yeni maç ekle</h2>';
   h += '<div class="mut" style="margin-bottom:6px">' + esc(NEW.file) + '  •  ' + esc(fdate(d.date)) + '  •  ' + d.acts.length + ' kayıt</div>' +
@@ -1037,7 +1093,7 @@ async function viewPlayers() {
     (gm || []).forEach(x => { (UG[x.user_id] = UG[x.user_id] || []).push(gName(x.group_id)); });
     (gc || []).forEach(x => { (UG[x.user_id] = UG[x.user_id] || []).push(gName(x.group_id) + ' (antrenör)'); });
   }
-  shell('pl', '<div class="card"><h2>Onay bekleyenler<span>' + pend.length + '</span></h2>' + (pend.length ? '<div class="scroll"><table class="t"><tr><th>Ad soyad</th><th>E-posta</th><th>Kayıt</th><th></th></tr>' +
+  shell('pl', miniHero('TVF ANALYSIS · YÖNETİM', 'Oyuncular', ok.length + ' onaylı kullanıcı · ' + pend.length + ' onay bekleyen') + '<div class="card"><h2>Onay bekleyenler<span>' + pend.length + '</span></h2>' + (pend.length ? '<div class="scroll"><table class="t"><tr><th>Ad soyad</th><th>E-posta</th><th>Kayıt</th><th></th></tr>' +
     pend.map(p => '<tr><td><b>' + esc(p.full_name) + '</b></td><td>' + esc(p.email) + '</td><td>' + esc(fdate((p.created_at || '').slice(0, 10))) + '</td>' +
       '<td style="text-align:right;white-space:nowrap"><button class="btn sm red" data-ap="' + p.id + '">Onayla</button> <button class="btn sm ghost" data-pw="' + p.id + '" data-pwn="' + esc(p.full_name || p.email) + '">Şifre ver</button> <button class="btn sm ghost" data-del="' + p.id + '">Reddet</button></td></tr>').join('') +
     '</table></div>' : '<div class="empty">Onay bekleyen yok. Oyuncular siteye girip "Kayıt ol" dediklerinde burada görünür.</div>') + '</div>' +
@@ -1101,7 +1157,7 @@ async function viewGroups() {
   if (!GR_OK) { $('main').innerHTML = NOGRP; return; }
   const [{ data: gm }, { data: ms }] = await Promise.all([sb.from('group_members').select('group_id,user_id'), selectMatches()]);
   const mc = {}, mm = {}; (gm || []).forEach(x => { mc[x.group_id] = (mc[x.group_id] || 0) + 1; }); (ms || []).forEach(x => { if (x.group_id) mm[x.group_id] = (mm[x.group_id] || 0) + 1; });
-  $('main').innerHTML = (isAdmin() ? '<div class="card"><h2>Yeni grup</h2><div class="row"><div><label class="f" for="gNew">GRUP ADI</label><input type="text" id="gNew" placeholder="ör. Milli Takım U19, TVF 1. Lig"></div>' +
+  $('main').innerHTML = miniHero('TVF ANALYSIS · TAKIMLAR', isAdmin() ? 'Gruplar' : 'Gruplarım', GR.length + ' aktif grup · oyuncu ve maç erişim yönetimi') + (isAdmin() ? '<div class="card"><h2>Yeni grup</h2><div class="row"><div><label class="f" for="gNew">GRUP ADI</label><input type="text" id="gNew" placeholder="ör. Milli Takım U19, TVF 1. Lig"></div>' +
     '<button class="btn red" data-act="newgroup">Oluştur</button></div><div class="mut" style="margin-top:8px">Bir oyuncu birden fazla grupta olabilir (ör. hem okul takımı hem milli takım). Maç bir gruba bağlanınca o grubun bütün üyeleri maçı otomatik görür.</div></div>' : '') +
     '<div class="card"><h2>' + (isAdmin() ? 'Gruplar' : 'Gruplarım') + '<span>' + GR.length + '</span></h2>' + (GR.length ? '<div class="scroll"><table class="t"><tr><th>Grup</th><th>Üye</th><th>Maç</th><th></th></tr>' +
       GR.map(g => '<tr class="click" data-go="#grup/' + g.id + '"><td><b>' + esc(g.name) + '</b></td><td>' + (mc[g.id] || 0) + '</td><td>' + (mm[g.id] || 0) + '</td><td style="text-align:right"><a class="btn sm" href="#grup/' + g.id + '">Üyeler</a></td></tr>').join('') + '</table></div>'
@@ -1681,7 +1737,7 @@ async function viewActivity() {
   const rows = (sm || []).filter(r => !AF || inG.has(r.user_id)).map(r => Object.assign({}, r, { p: P_[r.user_id] || {} }))
     .sort((a, b) => (b.last_seen || '').localeCompare(a.last_seen || '') || (a.p.full_name || '').localeCompare(b.p.full_name || ''));
   const tot = k => rows.reduce((a, r) => a + Number(r[k] || 0), 0);
-  shell('act', '<div class="card"><h2>Oyuncu aktivitesi<span>' + rows.length + ' oyuncu</span></h2>' + chips +
+  shell('act', miniHero('TVF ANALYSIS · TAKİP', 'Oyuncu Aktivitesi', rows.length + ' oyuncu · izleme süresi, klip ve maç katılım özeti') + '<div class="card"><h2>Oyuncu aktivitesi<span>' + rows.length + ' oyuncu</span></h2>' + chips +
     '<div class="kp"><div><b>' + rows.filter(r => r.last_seen && Date.now() - new Date(r.last_seen) < 7 * 864e5).length + '</b><span>SON 7 GÜNDE GİREN</span></div>' +
     '<div><b>' + fmtDur(tot('week_seconds')) + '</b><span>SON 7 GÜN TOPLAM SÜRE</span></div><div><b>' + tot('week_clips') + '</b><span>SON 7 GÜN İZLENEN KLİP</span></div></div></div>' +
     '<div class="card">' + (rows.length ? '<div class="scroll"><table class="t"><tr><th>Oyuncu</th><th>Son görülme</th><th>Son 7 gün</th><th>Toplam süre</th><th>Klip (7 gün)</th><th>Klip (toplam)</th><th>Kendi klibi</th><th>Açtığı maç</th><th>Rapor</th></tr>' +
@@ -1830,7 +1886,7 @@ async function viewOdevler() {
     const D = {}; (pr || []).filter(p => p.user_id === ME.p.id).forEach(p => { D[p.assignment_id] = (D[p.assignment_id] || 0) + 1; });
     const rows = as.map(a => ({ a, n: (a.items || []).length, d: Math.min(D[a.id] || 0, (a.items || []).length) })).sort((x, y) => ((x.d >= x.n) - (y.d >= y.n)) || y.a.created_at.localeCompare(x.a.created_at));
     ODEV_N = rows.filter(r => r.d < r.n).length; updOdevBadge();
-    $('main').innerHTML = '<h1 style="margin:4px 0 12px">Ödevlerim</h1>' + (rows.length ? '<div class="olist">' + rows.map(r => {
+    $('main').innerHTML = miniHero('TVF ANALYSIS · KLİP ÖDEVLERİ', 'Ödevlerim', rows.length + ' ödev · ' + ODEV_N + ' devam eden') + (rows.length ? '<div class="olist">' + rows.map(r => {
       const fin = r.n && r.d >= r.n;
       return '<div class="oc' + (fin ? ' fin' : '') + '" data-go="#odev/' + r.a.id + '"><div class="ot"><b>' + esc(r.a.title) + '</b>' + (fin ? '<span class="tag g">✓ tamamlandı</span>' : r.d ? '<span class="tag y">devam ediyor</span>' : '<span class="tag r">yeni</span>') + '</div>' +
         '<div class="mut">' + esc(gName(r.a.group_id)) + '  •  ' + fdt(r.a.created_at) + '  •  ' + r.n + ' klip</div>' + (r.a.note ? '<div class="on">' + esc(r.a.note) + '</div>' : '') +
@@ -1842,7 +1898,7 @@ async function viewOdevler() {
   const { data: gm } = gids.length ? await sb.from('group_members').select('group_id,user_id').in('group_id', gids) : { data: [] };
   const GMS = {}; (gm || []).forEach(x => { (GMS[x.group_id] = GMS[x.group_id] || []).push(x.user_id); });
   const PR = {}; (pr || []).forEach(p => { const k = p.assignment_id + '|' + p.user_id; PR[k] = (PR[k] || 0) + 1; });
-  $('main').innerHTML = '<div class="card"><h2>Ödevler<span>' + as.length + ' ödev</span></h2><div class="mut" style="margin-bottom:10px">Ödev vermek için bir maçın <b>Klipler</b> sekmesinde kliplerin yanındaki <b>+</b> düğmesine bas (farklı maçlardan da eklenebilir), sonra alttaki <b>Gönder</b>\'e bas.</div>' +
+  $('main').innerHTML = miniHero('TVF ANALYSIS · KLİP ÖDEVLERİ', 'Ödevler', as.length + ' gönderilen ödev · oyuncu ilerleme takibi') + '<div class="card"><h2>Ödevler<span>' + as.length + ' ödev</span></h2><div class="mut" style="margin-bottom:10px">Ödev vermek için bir maçın <b>Klipler</b> sekmesinde kliplerin yanındaki <b>+</b> düğmesine bas (farklı maçlardan da eklenebilir), sonra alttaki <b>Gönder</b>\'e bas.</div>' +
     (as.length ? '<div class="scroll"><table class="t"><tr><th>Ödev</th><th>Grup</th><th>Tarih</th><th>Klip</th><th>Kime</th><th>Bitiren</th><th>Başlayan</th></tr>' + as.map(a => {
       const tg = a.targets && a.targets.length ? a.targets : (GMS[a.group_id] || []), n = (a.items || []).length;
       const fin = tg.filter(u => (PR[a.id + '|' + u] || 0) >= n && n).length, st = tg.filter(u => PR[a.id + '|' + u]).length;
@@ -2112,7 +2168,7 @@ async function viewAnaliz(tab) {
   let T = {};
   try { T = await getDvws(pool.map(m => m.id)); } catch (e) { $('main').innerHTML = '<div class="card">Hata: ' + esc(errTR(e)) + '</div>'; return; }
   const P_ = pool.filter(m => T[m.id]).map(m => { try { return { m, d: pdOf(m.id, T[m.id]), text: T[m.id] }; } catch (e) { return null; } }).filter(Boolean);
-  const head = '<div class="mt">' + ANT.map(t => '<a href="#analiz/' + t[0] + '" class="' + (t[0] === tab ? 'on' : '') + '">' + t[1] + '</a>').join('') + '</div>' +
+  const head = miniHero('TVF ANALYSIS · İSTATİSTİK', 'Analiz', 'Sezon raporu · servis karşılama · rakip analizi') + '<div class="mt">' + ANT.map(t => '<a href="#analiz/' + t[0] + '" class="' + (t[0] === tab ? 'on' : '') + '">' + t[1] + '</a>').join('') + '</div>' +
     (GR.length ? '<div class="chips" style="margin-bottom:10px"><span class="chip' + (!AN.g ? ' on' : '') + '" data-ang="">Tüm gruplar</span>' + GR.map(g => '<span class="chip' + (AN.g === g.id ? ' on' : '') + '" data-ang="' + g.id + '">' + esc(g.name) + '</span>').join('') + '</div>' : '');
   if (!P_.length) { $('main').innerHTML = head + '<div class="card empty">Bu seçimde maç yok.</div>'; return; }
   AN.tab = tab; AN.P = P_;
