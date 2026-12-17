@@ -14,7 +14,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>TVF Maç Video</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--navy:#1C2230;--red:#C8102E;--pink:#F7CDD4;--gbg:#F2F4F7;--txt:#374151;--mut:#6B7280;--lt:#C9CED6;--dk:#374151;--line:#E4E7EC;--sel:#FBE7EA;--ok:#15803D}
 *{box-sizing:border-box;min-width:0}
@@ -24,10 +24,55 @@ button,input,select{font-family:inherit}
 body{min-height:100vh;display:flex;flex-direction:column}
 #app{flex:1 0 auto}
 .imza{text-align:center;padding:18px 10px 22px;color:var(--mut)}
-.imza small{display:block;font-size:10.5px;letter-spacing:.18em;font-weight:700}
-.imza b{display:inline-block;font:600 27px/1.1 "Dancing Script","Segoe Script","Snell Roundhand",cursive;color:var(--navy);padding:0 14px 2px;border-bottom:1.5px solid var(--red)}
+.imza small{display:block;font-size:9px;letter-spacing:.2em;font-weight:700;margin-bottom:1px}
+.imza b{display:inline-block;font:600 20px/1.1 "Dancing Script","Segoe Script","Snell Roundhand",cursive;color:var(--navy);padding:0 10px 1px;border-bottom:1.2px solid var(--red)}
+/* giriş ekranı */
+body.lgm{background-color:#EDF0F5;background-image:radial-gradient(circle at 22% 18%,rgba(255,255,255,.85),transparent 52%),linear-gradient(rgba(15,23,42,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(15,23,42,.045) 1px,transparent 1px);background-size:100% 100%,168px 168px,168px 168px;background-position:0 0,center center,center center}
+.lg{min-height:calc(100vh - 86px);display:flex;align-items:center;justify-content:center;padding:34px 18px 10px}
+.lgc{display:grid;grid-template-columns:1fr 1fr;width:min(940px,100%);min-height:506px;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 30px 68px -20px rgba(15,23,42,.24),0 4px 14px rgba(15,23,42,.05)}
+.lga{position:relative;background:#0E1526 url(giris-3d.jpg) center/cover no-repeat;min-height:506px;color:#fff;overflow:hidden}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.lgf{padding:46px 52px 44px;display:flex;flex-direction:column;justify-content:center;font-family:"Inter","Segoe UI",-apple-system,BlinkMacSystemFont,sans-serif}
+.lgs{display:flex;align-items:flex-end;gap:28px;border-bottom:1px solid #E5E9F0;margin:0 0 26px}
+.lgs button{position:relative;border:0;background:none;padding:0 2px 13px;margin-bottom:-1px;font:inherit;font-weight:700;font-size:18px;color:#64748B;cursor:pointer;transition:color .16s}
+.lgs button:hover{color:#1E293B}
+.lgs button.on{color:#0F172A}
+.lgs button.on::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:99px;background:#D91636}
+.lgf label.f{margin:18px 0 7px;font-size:12px;font-weight:600;letter-spacing:.06em;color:#64748B}
+.lgf #lf>label.f:first-of-type{margin-top:0}
+.ib{position:relative}
+.ib>svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:19px;height:19px;fill:none;stroke:#64748B;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.ib input[type]{height:48px;border:1.5px solid #D5DCE6;border-radius:10px;padding:0 46px 0 44px;font-size:15px;color:#0F172A;background:#fff;transition:border-color .16s,box-shadow .16s}
+.ib.np input[type]{padding-left:14px}
+.ib input[type]::placeholder{color:#94A3B8}
+.ib input[type]:focus{outline:none;border-color:#D91636;box-shadow:0 0 0 3.5px rgba(217,22,54,.12)}
+.ib .eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;background:none;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s}
+.ib .eye svg{width:20px;height:20px;fill:none;stroke:#64748B;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.ib .eye:hover{background:#F1F5F9}
+.lgb{display:block;width:100%;height:50px;margin-top:26px;border:0;border-radius:10px;background:linear-gradient(180deg,#E31C45 0%,#C40F34 100%);color:#fff;font:inherit;font-weight:600;font-size:16.5px;letter-spacing:.01em;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 10px 24px -6px rgba(217,22,54,.58);transition:filter .15s,transform .12s,box-shadow .15s}
+.lgb:hover{filter:brightness(1.04);transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.26),0 14px 28px -6px rgba(217,22,54,.64)}
+.lgb:active{transform:translateY(1px);filter:brightness(.98)}
+.lgb:disabled{opacity:.6;cursor:default;transform:none}
+.lgb.gh{background:#fff;color:#0F172A;border:1.5px solid #D5DCE6;box-shadow:none}
+.lgb.gh:hover{background:#F8FAFC;filter:none;box-shadow:none}
+.lnk.lgfg{display:inline-block;align-self:flex-start;margin:18px 0 0;color:#1E293B;text-decoration:none;font-size:14px;font-weight:500;transition:color .15s}
+.lnk.lgfg:hover{color:#D91636;text-decoration:underline}
+.lgf .err{margin-top:12px;font-size:13.5px;min-height:0}
+.lgf .err:empty{display:none}
+.lgf .fg{border-radius:8px;border-left:3.5px solid #D91636;background:#F8FAFC;color:#334155}
+.lgw{margin-top:12px;text-align:center}
+.lgw .t{font-size:17px;color:#0F172A;font-weight:700;line-height:1.45}
+.lgbs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:760px){
+  .lg{padding:14px 12px 6px;min-height:0;align-items:flex-start}
+  .lgc{grid-template-columns:1fr;border-radius:18px;min-height:0}
+  .lga{min-height:0;aspect-ratio:465/502;max-height:390px;background-position:center center;background-size:cover}
+  .lgf{padding:26px 22px 28px}
+  .lgs{margin-bottom:20px;gap:24px}
+  .lgs button{font-size:17px}
+}
 a{color:inherit}
-.top{background:var(--navy);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:10px 18px;position:sticky;top:0;z-index:5;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.top{background:var(--navy);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:10px 18px;position:sticky;top:0;z-index:40;box-shadow:0 2px 6px rgba(0,0,0,.25)}
 .brand{font-weight:700;letter-spacing:.05em;white-space:nowrap;cursor:pointer}
 .brand i{display:inline-block;width:10px;height:10px;background:var(--red);margin-right:8px}
 .nav{display:flex;gap:4px}
@@ -246,22 +291,12 @@ details.adv>div,details.adv>.two{margin-bottom:8px}
 .mc2 .nv{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;color:var(--lt);font-size:13px}
 .mc2 .rs{position:absolute;right:10px;bottom:8px;z-index:1;font-size:26px;font-weight:700;color:#fff;letter-spacing:.02em;text-shadow:0 1px 4px rgba(0,0,0,.5)}
 .mc2 .rs::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:4px}
-.mc2 .rs.w::before{background:#4ADE80}.mc2 .rs.l::before{background:#F87171}.mc2 .rs.n::before{background:#C9CED6}
-.mc2 .nw{position:absolute;right:10px;top:9px;z-index:1;background:var(--red);color:#fff;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:3px;letter-spacing:.05em}
-.nwc{display:inline-block;vertical-align:4px;margin-left:8px;background:var(--red);color:#fff;font-size:12.5px;font-weight:700;padding:2px 9px;border-radius:10px}
+.mc2 .rs.w::before{background:#4ADE80}.mc2 .rs.l::before{background:#F87171}
 .mc2 .bd{padding:10px 12px 12px;flex:1;display:flex;flex-direction:column;gap:6px}
 .mc2 .tt{font-weight:700;color:var(--navy);font-size:15.5px;line-height:1.25}
 .mc2 .ss{display:flex;gap:4px;flex-wrap:wrap}
 .mc2 .ss span{font-size:12px;font-weight:700;padding:1px 6px;border-radius:3px;background:var(--gbg);color:var(--mut)}
 .mc2 .ss span.w{background:#E8F5EC;color:#15803D}
-.tlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px}
-.tcard{display:flex;flex-direction:column;gap:3px;padding:12px 14px;border:1px solid var(--line);border-left:4px solid var(--red);border-radius:4px;background:#fff;color:var(--navy);text-decoration:none;transition:box-shadow .15s,transform .15s}
-.tcard:hover{box-shadow:0 4px 12px rgba(28,34,48,.15);transform:translateY(-1px)}
-.tcard b{font-size:15px;line-height:1.25}
-.tcard .n{font-size:26px;font-weight:700;line-height:1.1}
-.tcard .n small{font-size:13px;font-weight:600;color:var(--mut)}
-.tcard .mut{font-size:12.5px}
-.tres{font-weight:700}.tres.w{color:#15803D}.tres.l{color:#C8102E}
 .mc2 .ft{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:6px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mut)}
 .obanner{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;background:var(--navy);color:#fff;text-decoration:none;padding:12px 16px;border-left:5px solid var(--red);margin-bottom:14px;border-radius:4px}
 .obanner span{color:var(--lt);font-size:13.5px}
@@ -310,7 +345,7 @@ svg.court g:focus rect:first-of-type{stroke:#C8102E;stroke-width:3}
 .pb.sm{height:7px}
 .onote{background:#fff;border-left:4px solid var(--red);padding:10px 14px;margin-top:10px;box-shadow:0 1px 3px rgba(0,0,0,.08);font-size:14.5px}
 /* profil + oyuncu kartı */
-.phd{display:grid;grid-template-columns:270px 1fr;gap:14px;align-items:stretch;margin-bottom:14px}
+.phd{display:grid;grid-template-columns:300px 1fr;gap:14px;align-items:start;margin-bottom:14px}
 .phd .psum{margin:0}
 .fc{position:relative;overflow:hidden;border-radius:14px;color:#fff;padding:18px 18px 16px;background:linear-gradient(160deg,#2A3142 0%,#1C2230 55%,#141925 100%);box-shadow:0 8px 24px rgba(28,34,48,.35);min-height:360px;display:flex;flex-direction:column}
 .fc-bg{position:absolute;inset:0;background:linear-gradient(115deg,transparent 58%,rgba(200,16,46,.9) 58%,rgba(200,16,46,.9) 66%,transparent 66%),radial-gradient(circle at 85% 12%,rgba(255,255,255,.08),transparent 45%);pointer-events:none}
@@ -332,15 +367,11 @@ svg.court g:focus rect:first-of-type{stroke:#C8102E;stroke-width:3}
 .lcw .h,.hc .h{font-size:12.5px;font-weight:700;color:var(--navy);padding:2px 4px 4px;letter-spacing:.03em}
 .hc .h span{display:block;font-weight:400;color:var(--mut);letter-spacing:0}
 .hc svg.court{max-width:300px;margin:0 auto}
-.hc svg.arc{max-width:280px}
 .seg2.full button{padding:5px 4px;font-size:12px}
 svg.lc{display:block;width:100%;height:auto}
 .hcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
 .hc{border:1px solid var(--line);border-radius:4px;padding:6px 8px 8px}
 tr.click{cursor:pointer}
-table.t tr.click:hover td{background:#F3F5F8}
-table.t tr.sel td{background:#FBE7EA}
-#anAtk{scroll-margin-top:72px}
 table.dv tr.click:hover td{background:#F3F5F8}
 /* analiz */
 .anm .chip.mch{display:inline-flex;align-items:center;gap:4px}
@@ -354,14 +385,6 @@ table.t.ctr td:first-child,table.t.ctr th:first-child{text-align:left}
 table.t td.g{color:#15803D;background:#E8F5EC}table.t td.y{color:#B45309;background:#FEF3C7}table.t td.rr{color:#C8102E;background:#FBE7EA}
 table.dist td.dc b{display:block;font-size:15px;color:var(--navy)}
 table.dist td.dc small{color:var(--mut);font-size:11.5px}
-.scw{display:grid;grid-template-columns:minmax(230px,330px) 1fr;gap:14px;align-items:start}
-.scg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.sc{border:1px solid var(--line);border-radius:4px;padding:6px 8px 8px;background:#fff}
-.sc .h{font-size:13px;font-weight:700;color:var(--navy);padding:2px 2px 4px;letter-spacing:.03em}
-.sc .h span{font-weight:400;color:var(--mut);letter-spacing:0;margin-left:8px;font-size:12px}
-.sc.tot{border-color:var(--navy);border-width:2px}
-.scp{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:var(--navy);color:#fff;font-size:10px}
-@media (max-width:760px){ .scw{grid-template-columns:1fr} .scg{grid-template-columns:1fr 1fr} }
 table.dist td.mx{background:#FBE7EA;box-shadow:inset 0 -3px 0 var(--red)}
 table.t tr.tot td{background:var(--gbg);font-weight:700;border-top:2px solid var(--navy)}
 .sv2{display:grid;grid-template-columns:1fr 240px;gap:14px;align-items:start}
@@ -379,7 +402,7 @@ table.t tr.tot td{background:var(--gbg);font-weight:700;border-top:2px solid var
 @media (max-width:760px){
   .top .nav,.who .btn,.who .role{display:none}
   .top{padding-left:14px;padding-right:14px}
-  .bn{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;border-top:1px solid #D5D9E0;box-shadow:0 -2px 10px rgba(0,0,0,.08);padding-bottom:env(safe-area-inset-bottom)}
+  .bn{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid #D5D9E0;box-shadow:0 -2px 10px rgba(0,0,0,.08);padding-bottom:env(safe-area-inset-bottom)}
   .bn a,.bn button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px 6px;color:var(--mut);text-decoration:none;font:inherit;font-size:11px;font-weight:700;border:0;background:none;cursor:pointer;position:relative}
   .bn .on{color:var(--red)}
   .bn .on::before{content:"";position:absolute;top:0;left:25%;right:25%;height:3px;background:var(--red);border-radius:0 0 3px 3px}
@@ -395,6 +418,54 @@ table.t tr.tot td{background:var(--gbg);font-weight:700;border-top:2px solid var
 }
 @media (max-width:420px){ .mlist2{grid-template-columns:1fr} }
 @media (max-width:600px){ h2{flex-wrap:wrap;gap:2px 10px} h2 span{font-size:12px} .phd .kp{grid-template-columns:1fr 1fr} }
+/* ===== profil v3: 3B kart, özet, 3B saha ===== */
+.fcw{perspective:1100px;padding:6px 22px 18px 6px}
+.fc.fc3d{background:#151B29 url(oyuncu-karti.jpg) center/cover no-repeat;transform:rotateY(var(--ry,14deg)) rotateX(var(--rx,3deg));transform-origin:50% 50%;transition:transform .35s cubic-bezier(.2,.7,.2,1);
+  box-shadow:1px 1px 0 #121826,2px 2px 0 #10151F,3px 3px 0 #0F141D,4px 4px 0 #0D111A,5px 5px 0 #0C1018,6px 6px 0 #0A0E15,7px 7px 0 #090C13,26px 34px 44px -10px rgba(28,34,48,.5)}
+.fc.fc3d .fc-bg{background:linear-gradient(115deg,transparent 52%,rgba(200,16,46,.86) 52%,rgba(200,16,46,.86) 61%,transparent 61%),linear-gradient(180deg,rgba(255,255,255,.06),transparent 30%)}
+.fc.fc3d .fc-pos{display:inline-block;background:var(--red);color:#fff;border-radius:6px;padding:2px 10px;margin-top:8px;font-size:13px;letter-spacing:.1em;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
+.fc.fc3d .fc-lg{background:rgba(12,16,26,.62);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:4px 11px 4px 9px;font-size:13px}
+.fc.fc3d .fc-lg i{width:8px;height:8px;border-radius:50%;box-shadow:0 0 6px rgba(255,60,90,.9)}
+.fc.fc3d .fc-st div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
+.ph3{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 16px;border-bottom:1px solid var(--line);margin-bottom:14px;padding-bottom:10px}
+.ph3 h2{margin:0;padding-bottom:6px;font-size:20px;color:var(--navy);border-bottom:3px solid var(--red);margin-bottom:-12px}
+.ph3>span{color:var(--mut);font-size:13.5px}
+.ph3 .h3sw{margin-left:auto;align-self:center}
+.kp3{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.kp3>div{position:relative;background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 8px 12px;text-align:center;box-shadow:0 4px 10px -6px rgba(28,34,48,.25)}
+.kp3>div::before{content:"";position:absolute;top:-1px;left:22%;right:22%;height:4px;border-radius:0 0 3px 3px;background:var(--red)}
+.kp3 b{display:block;font-size:27px;line-height:1.1;color:var(--navy)}
+.kp3 span{display:block;margin-top:8px;font-size:10.5px;font-weight:700;letter-spacing:.06em;color:var(--mut)}
+table.cmp3{border-collapse:separate;border-spacing:0}
+table.cmp3 th{background:var(--navy);color:#fff;font-size:12px;letter-spacing:.06em;padding:9px 14px}
+table.cmp3 th:first-child{border-radius:8px 0 0 8px}table.cmp3 th:last-child{border-radius:0 8px 8px 0}
+table.cmp3 td{padding:9px 14px;border-bottom:1px solid var(--line)}
+@media (max-width:600px){ table.cmp3{width:100%} table.cmp3 th,table.cmp3 td{padding:8px 6px} table.cmp3 th{font-size:11px;letter-spacing:.02em} .cmp3 .st3{min-width:0;padding:3px 8px;font-size:11.5px;white-space:nowrap} }
+.st3{display:inline-block;min-width:118px;border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:700}
+.st3.g{background:#E3F6E9;color:#15803D}.st3.r{background:#FBE7EA;color:#C8102E}.st3.n{background:var(--gbg);color:var(--mut)}
+.h3card .seg2 button{padding:6px 12px}
+.hcs3{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
+.hc3{border:1px solid var(--line);border-radius:12px;padding:12px 14px 6px;background:linear-gradient(180deg,#fff,#F7F8FB);overflow:hidden}
+.hc3 .h{font-size:13px;font-weight:700;color:var(--navy);letter-spacing:.03em}
+.hc3 .h span{display:block;font-weight:400;color:var(--mut);letter-spacing:0;font-size:12.5px;margin-top:2px}
+.hc3 .seg2.full{margin:8px 0 0}
+.h3ft{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between;align-items:center;margin-top:10px;font-size:12.5px}
+.h3lg{display:inline-flex;align-items:center;gap:3px;color:var(--mut);font-size:12px;font-weight:700}
+.h3lg i{display:inline-block;width:18px;height:10px;border-radius:2px}
+.h3lg i:first-child{margin-left:4px}.h3lg i:last-child{margin-right:4px}
+/* 3B saha */
+.c2w{display:flex;justify-content:center;padding:6px 0 4px}
+svg.c2{width:100%;max-width:300px;height:auto;display:block;filter:drop-shadow(0 6px 10px rgba(28,34,48,.12))}
+svg .hit{cursor:pointer}
+svg .hit path:last-of-type{transition:stroke-width .12s}
+svg .hit:hover path:last-of-type{stroke-width:1.8;stroke-opacity:1}
+.hlg{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
+.hlg button{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 9px;font:inherit;font-size:12px;color:var(--txt);cursor:pointer}
+.hlg button i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.hlg button b{color:var(--navy)}
+.hlg button.off{opacity:.42;text-decoration:line-through}
+@media (max-width:1100px){ .kp3{grid-template-columns:repeat(3,1fr)} }
+@media (max-width:600px){ .ph3 h2{border-bottom:0;margin-bottom:0;padding-bottom:0} .ph3{border-bottom:2px solid var(--red)} .kp3{grid-template-columns:repeat(2,1fr)} .kp3 b{font-size:23px} .c3w{--s:180px;height:270px} .c3w.full{--s:150px;height:350px} .ph3 .h3sw{margin-left:0} .fcw{padding:6px 14px 16px} }
 @media print{
   @page{size:A4 portrait;margin:6mm}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -455,7 +526,7 @@ table.t tr.tot td{background:var(--gbg);font-weight:700;border-top:2px solid var
 <body>
 <div id="app"><div class="empty">Yükleniyor…</div></div>
 <footer class="imza"><small>CREATED BY</small><b>Melih Uysal</b></footer>
-<input type="file" id="fDvw" accept=".dvw" hidden><input type="file" id="fDvw2" accept=".dvw" hidden>
+<input type="file" id="fDvw" accept=".dvw" hidden>
 <div id="toast"></div>
 <div id="tip"></div>
 <script>
@@ -544,21 +615,38 @@ async function boot(session) {
     startTracking();
     BASKET = isCoach() ? lsGet('mv_basket_' + p.id, []) : [];
     await countOdev();
+    if (!location.hash) {   // telefon siteyi arka planda kapatıp yeniden açtıysa son sayfaya dön (20 dk içinde)
+      const L = lsGet('mv_last', null);
+      if (L && L.u === p.id && L.h && Date.now() - L.t < 20 * 60 * 1000) history.replaceState(null, '', location.pathname + location.search + '#' + L.h);
+    }
     route();
   } catch (e) { app.innerHTML = '<div class="wrap"><div class="card"><b>Hata:</b> ' + esc(errTR(e)) + '</div></div>'; }
   finally { booting = false; if (queued) { const q = queued; queued = null; boot(q.session); } }
 }
+const LGI = {
+  mail: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg>',
+  lock: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/><circle cx="12" cy="16" r="1.1" fill="#64748B" stroke="none"/></svg>',
+  user: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.2 4.4-6.2 8-6.2s7 2 8 6.2"/></svg>',
+  eye: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+  eyeOff: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A9.7 9.7 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6C3.7 8.4 2 12 2 12s3.6 7 10 7c1.8 0 3.4-.5 4.7-1.3M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>'
+};
+function loginShell(right) {
+  document.body.classList.add('lgm');
+  return '<div class="lg"><div class="lgc"><div class="lga" role="img" aria-label="TVF Spor Lisesi — Maç video, klip, rapor"><h1 class="sr">TVF SPOR LİSESİ</h1></div>' +
+    '<div class="lgf">' + right + '</div></div></div>';
+}
 function renderLogin(mode) {
   mode = mode || 'in';
-  app.innerHTML = '<div class="login"><div class="hd"><b>TVF SPOR LİSESİ</b><span>Maç video • klip • rapor</span></div><div class="bd">' +
-    '<div class="tabs"><button data-lm="in" class="' + (mode === 'in' ? 'on' : '') + '">Giriş</button><button data-lm="up" class="' + (mode === 'up' ? 'on' : '') + '">Kayıt ol</button></div>' +
-    '<form id="lf">' + (mode === 'up' ? '<label class="f" for="lName">AD SOYAD</label><input type="text" id="lName" autocomplete="name" required>' : '') +
-    '<label class="f" for="lMail">E-POSTA</label><input type="email" id="lMail" autocomplete="email" required>' +
-    '<label class="f" for="lPass">ŞİFRE' + (mode === 'up' ? ' (en az 6 karakter)' : '') + '</label><input type="password" id="lPass" autocomplete="' + (mode === 'up' ? 'new-password' : 'current-password') + '" required minlength="6">' +
-    '<div style="margin-top:16px"><button class="btn red" style="width:100%;padding:11px" type="submit">' + (mode === 'up' ? 'Kayıt ol' : 'Giriş yap') + '</button></div>' +
+  app.innerHTML = loginShell(
+    '<div class="lgs" role="tablist"><button type="button" role="tab" aria-selected="' + (mode === 'in') + '" data-lm="in" class="' + (mode === 'in' ? 'on' : '') + '">Giriş</button><button type="button" role="tab" aria-selected="' + (mode === 'up') + '" data-lm="up" class="' + (mode === 'up' ? 'on' : '') + '">Kayıt ol</button></div>' +
+    '<form id="lf">' + (mode === 'up' ? '<label class="f" for="lName">AD SOYAD</label><div class="ib">' + LGI.user + '<input type="text" id="lName" autocomplete="name" required placeholder="Adın ve soyadın"></div>' : '') +
+    '<label class="f" for="lMail">E-POSTA</label><div class="ib">' + LGI.mail + '<input type="email" id="lMail" autocomplete="email" required placeholder="ornek@mail.com"></div>' +
+    '<label class="f" for="lPass">ŞİFRE' + (mode === 'up' ? ' (en az 6 karakter)' : '') + '</label><div class="ib">' + LGI.lock + '<input type="password" id="lPass" autocomplete="' + (mode === 'up' ? 'new-password' : 'current-password') + '" required minlength="6">' +
+    '<button type="button" class="eye" data-act="eye" aria-label="Şifreyi göster" title="Şifreyi göster">' + LGI.eye + '</button></div>' +
+    '<button class="lgb" type="submit">' + (mode === 'up' ? 'Kayıt ol' : 'Giriş yap') + '</button>' +
     '<div class="err" id="lErr"></div></form>' +
-    (mode === 'in' ? '<button type="button" class="lnk" data-act="forgot">Şifremi unuttum</button><div class="fg" id="fg">Antrenörüne haber ver, sana yeni bir geçici şifre versin. O şifreyle girdikten sonra sağ üstteki <b>Şifre</b> düğmesinden kendi şifreni belirleyebilirsin.</div>' : '') +
-    (mode === 'up' ? '<div class="mut" style="margin-top:8px">Kayıttan sonra antrenörün hesabını onaylaması gerekir.</div>' : '') + '</div></div>';
+    (mode === 'in' ? '<button type="button" class="lnk lgfg" data-act="forgot">Şifremi unuttum</button><div class="fg" id="fg">Antrenörüne haber ver, sana yeni bir geçici şifre versin. O şifreyle girdikten sonra sağ üstteki <b>Şifre</b> düğmesinden kendi şifreni belirleyebilirsin.</div>' : '') +
+    (mode === 'up' ? '<div class="mut" style="margin-top:12px;text-align:center;font-size:13.5px">Kayıttan sonra antrenörün hesabını onaylaması gerekir.</div>' : ''));
   $('lf').onsubmit = async ev => {
     ev.preventDefault();
     const btn = ev.target.querySelector('button[type=submit]'); btn.disabled = true; $('lErr').textContent = '';
@@ -577,31 +665,11 @@ function renderLogin(mode) {
   };
 }
 function renderBlocked(text, wait) {
-  app.innerHTML = '<div class="login"><div class="hd"><b>TVF SPOR LİSESİ</b><span>Maç video • klip • rapor</span></div><div class="bd" style="padding-top:18px">' +
-    '<p style="font-size:16px;color:var(--navy);font-weight:700">' + esc(text) + '</p>' + (wait ? '<p class="mut">Onaydan sonra bu sayfayı yenile.</p>' : '') +
-    '<div class="row" style="margin-top:14px"><button class="btn ghost" data-act="reload">Yenile</button><button class="btn" data-act="logout">Çıkış</button></div></div></div>';
+  app.innerHTML = loginShell('<div class="lgw"><p class="t">' + esc(text) + '</p>' + (wait ? '<p class="mut">Onaydan sonra bu sayfayı yenile.</p>' : '') +
+    '<div class="lgbs"><button class="lgb" data-act="reload">Yenile</button><button class="lgb gh" data-act="logout">Çıkış</button></div></div>');
 }
 
 /* ---------- layout ---------- */
-/* YENİ etiketi (sporcu): son NEWDAYS günde eklenmiş ve sporcunun henüz açmadığı maç */
-const NEWDAYS = 30;
-let SEEN = null;
-const seenKey = () => 'mv_seen_' + (ME && ME.p ? ME.p.id : '');
-async function loadSeen() {
-  if (isCoach()) { SEEN = null; return; }
-  const s = new Set(lsGet(seenKey(), []));
-  try {
-    const { data, error } = await sb.from('activity').select('match_id').eq('user_id', ME.p.id).in('kind', ['match', 'report']).limit(5000);
-    if (!error) (data || []).forEach(a => { if (a.match_id) s.add(a.match_id); });
-  } catch (e) {}
-  SEEN = s;
-}
-function markSeen(id) {
-  if (isCoach() || !id) return;
-  if (SEEN) SEEN.add(id);
-  const a = lsGet(seenKey(), []); if (a.indexOf(id) < 0) { a.push(id); lsSet(seenKey(), a.slice(-500)); }
-}
-const isNew = m => !!SEEN && !isCoach() && !SEEN.has(m.id) && !!m.created_at && Date.now() - new Date(m.created_at).getTime() < NEWDAYS * 864e5;
 const isCoach = () => !!(ME && ME.p && (ME.p.role === 'coach' || ME.p.role === 'admin'));   // personel (yönetici + antrenör)
 const isAdmin = () => !!(ME && ME.p && ME.p.role === 'admin');
 let pendingCount = 0;
@@ -609,6 +677,7 @@ function route() {
   if (!ME || !ME.p || !ME.p.approved) return;
   stopClip(); closeDlg();
   const h = location.hash.replace(/^#\/?/, '');
+  lsSet('mv_last', { u: ME.p.id, h, t: Date.now() });
   const m = /^mac\/([\w-]+)(?:\/(\w+))?(?:\/([\w-]+))?/.exec(h);
   if (m) return viewMatch(m[1], m[2] || 'klip', m[3]);
   if (h === 'odev') return viewOdevler();
@@ -616,8 +685,6 @@ function route() {
   if (h === 'profil') return viewProfile(ME.p.id);
   const pf = /^profil\/([\w-]+)$/.exec(h); if (pf && (isCoach() || pf[1] === ME.p.id)) return viewProfile(pf[1]);
   const an = /^analiz(?:\/(\w+))?$/.exec(h); if (an && isCoach()) return viewAnaliz(an[1] || 'sezon');
-  if (h === 'takimlar') return viewTeams();
-  const tk = /^takim\/(.+)$/.exec(h); if (tk) { let k = tk[1]; try { k = decodeURIComponent(k); } catch (e) {} return viewTeam(k); }
   if (h === 'oyuncular' && isAdmin()) return viewPlayers();
   if (h === 'gruplar' && isCoach()) return viewGroups();
   const gp = /^grup\/([\w-]+)$/.exec(h);
@@ -638,7 +705,7 @@ async function viewHome() {
   shell('home', '<div class="empty">Yükleniyor…</div>');
   try {
     await loadPending();
-    await Promise.all([loadGroups(), loadSeen()]);
+    await loadGroups();
     const { data: msAll, error } = await selectMatches();
     if (error) throw error;
     await fillSets(msAll);
@@ -660,93 +727,13 @@ async function viewHome() {
       const secs = GR.map(g => [g.name, msAll.filter(m => m.group_id === g.id)]).filter(x => x[1].length);
       const rest = msAll.filter(m => !m.group_id || !GR.some(g => g.id === m.group_id));
       if (rest.length) secs.push([secs.length ? 'Diğer maçlar' : '', rest]);
-      const nNew = msAll.filter(isNew).length;
-      shell('home', '<h1 style="margin:4px 0 12px">Maçlarım' + (nNew ? '<span class="nwc">' + nNew + ' yeni</span>' : '') + '</h1>' + (ODEV_N ? '<a class="obanner" href="#odev"><b>' + ODEV_N + ' ödevin var</b><span>Antrenörünün gönderdiği klipleri izle ›</span></a>' : '') +
+      shell('home', '<h1 style="margin:4px 0 12px">Maçlarım</h1>' + (ODEV_N ? '<a class="obanner" href="#odev"><b>' + ODEV_N + ' ödevin var</b><span>Antrenörünün gönderdiği klipleri izle ›</span></a>' : '') +
         (msAll.length ? secs.map(x => (x[0] ? '<h2 style="margin-top:14px">' + esc(x[0]) + '<span>' + x[1].length + ' maç</span></h2>' : '') +
         '<div class="mlist2">' + x[1].map(m => matchCard(m)).join('') + '</div>').join('')
         : '<div class="card empty">Henüz sana açılmış maç yok. Antrenör maç paylaştığında burada görünecek.</div>'));
     }
   } catch (e) { $('main').innerHTML = '<div class="card">Hata: ' + esc(errTR(e)) + '</div>'; }
 }
-/* ---------- takımlar (antrenör) ---------- */
-let TF = '';   // takımlar sayfası grup filtresi
-const TGEN = /\b(SPOR|SK|KULUBU|KULUP|BELEDIYE|BELEDIYESI|BLD|LISESI|LIG|ERKEK|ERKEKLER|AKADEMI|AKADEMISI|GENCLIK)\b/g;
-const tKey = n => { const a = norm(n), b = a.replace(TGEN, ' ').replace(/\s+/g, ' ').trim(); return b || a; };   // aynı takımın farklı yazılışlarını birleştirir
-const tShow = n => String(n || '').replace(/\b\d{2,4}\s*[-\/]\s*\d{2,4}\b/g, ' ').replace(/\s+/g, ' ').trim() || n;   // sezon yılını (2026-2027) atar
-async function teamData() {
-  await Promise.all([loadGroups(), SEEN || isCoach() ? null : loadSeen()]);
-  const { data, error } = await selectMatches(); if (error) throw error;
-  const msAll = data || [];
-  if (TF && TF !== '-' && !GR.some(g => g.id === TF)) TF = '';
-  const ms = msAll.filter(m => !TF || (TF === '-' ? !m.group_id : m.group_id === TF));
-  let T = {}; try { T = await getDvws(ms.map(m => m.id)); } catch (e) {}
-  const TM = {};
-  ms.forEach(m => {
-    let sides = null, dv = false;
-    if (T[m.id]) try { const d = pdOf(m.id, T[m.id]); if (d.home && d.away && d.home.name && d.away.name) { sides = [{ name: d.home.name, sets: d.home.sets }, { name: d.away.name, sets: d.away.sets }]; dv = true; } } catch (e) {}
-    if (!sides) { const p = (m.title || '').split(/\s+[–—-]\s+/); if (p.length === 2 && p[0].trim() && p[1].trim()) sides = p.map(n => ({ name: n.trim() })); }
-    if (!sides) return;
-    sides.forEach((s, i) => {
-      const k = tKey(s.name); if (!k) return;
-      const o = sides[1 - i], q = TM[k] = TM[k] || { k, names: {}, ms: [], W: 0, L: 0, last: '', dv: false };
-      if (q.ms.some(x => x.m.id === m.id)) return;
-      q.names[s.name] = (q.names[s.name] || 0) + 1; if (dv) q.dv = true;
-      const res = s.sets != null && o.sets != null && s.sets !== o.sets ? (s.sets > o.sets ? 'W' : 'L') : '';
-      if (res) q[res]++;
-      q.ms.push({ m, opp: o.name, res, sc: s.sets != null && o.sets != null ? s.sets + '–' + o.sets : '', side: dv ? (i ? 'dep' : 'ev') : '' });
-      if ((m.match_date || '') > q.last) q.last = m.match_date || '';
-    });
-  });
-  Object.values(TM).forEach(q => { q.raw = Object.keys(q.names).sort((a, b) => q.names[b] - q.names[a])[0]; q.name = tShow(q.raw); });
-  return { msAll, ms, TM };
-}
-function tChips(msAll) {
-  if (!GR.length) return '';
-  return '<div class="chips" style="margin-bottom:12px"><span class="chip' + (!TF ? ' on' : '') + '" data-tf="">Tümü<small>' + msAll.length + '</small></span>' +
-    GR.map(g => '<span class="chip' + (TF === g.id ? ' on' : '') + '" data-tf="' + g.id + '">' + esc(g.name) + '<small>' + msAll.filter(m => m.group_id === g.id).length + '</small></span>').join('') +
-    (isAdmin() ? '<span class="chip' + (TF === '-' ? ' on' : '') + '" data-tf="-">Grupsuz<small>' + msAll.filter(m => !m.group_id).length + '</small></span>' : '') + '</div>';
-}
-const tRec = q => q.W + q.L ? '<span class="tres w">' + q.W + 'G</span> – <span class="tres l">' + q.L + 'M</span>' : '';
-async function viewTeams() {
-  shell('tm', '<div class="empty">Yükleniyor…</div>');
-  try {
-    const { msAll, ms, TM } = await teamData();
-    const L = Object.values(TM).sort((a, b) => b.ms.length - a.ms.length || a.name.localeCompare(b.name, 'tr'));
-    $('main').innerHTML = '<div class="card"><h2>Takımlar<span>' + L.length + ' takım  •  ' + ms.length + ' maç</span></h2>' + tChips(msAll) +
-      (L.length > 8 ? '<input type="text" id="tQ" placeholder="Takım ara…" autocomplete="off" style="margin-bottom:12px">' : '') +
-      (L.length ? '<div class="tlist">' + L.map(q => '<a class="tcard" href="#takim/' + encodeURIComponent(q.k) + '" data-tq="' + esc(q.k + ' ' + norm(q.raw)) + '"><b>' + esc(q.name) + '</b>' +
-        '<span class="n">' + q.ms.length + '<small> maç</small></span><span class="mut">' + (tRec(q) ? tRec(q) + '  •  ' : '') + 'son: ' + esc(fdate(q.last)) + '</span></a>').join('') + '</div>' +
-        (isCoach() ? '<div class="mut" style="margin-top:10px">Takım adları .dvw dosyasından alınır; aynı takımın farklı yazılışları (SPOR, BELEDİYE, ERKEKLER, sezon yılı vb.) tek takımda birleşir. G – M o takımın kendi sonucudur.</div>' : '')
-        : '<div class="empty">' + (isCoach() ? 'Bu seçimde maç yok.' : 'Sana açılmış maç yok.') + '</div>') + '</div>';
-  } catch (e) { $('main').innerHTML = '<div class="card">Hata: ' + esc(errTR(e)) + '</div>'; }
-}
-async function viewTeam(k) {
-  shell('tm', '<div class="empty">Yükleniyor…</div>');
-  try {
-    const { msAll, TM } = await teamData();
-    const q = TM[k], back = '<div style="margin:2px 0 10px"><a class="btn sm ghost" href="#takimlar">‹ Takımlar</a></div>';
-    if (!q) { $('main').innerHTML = back + '<div class="card">' + tChips(msAll) + '<div class="empty">Bu seçimde bu takımın maçı yok.</div></div>'; return; }
-    const list = q.ms.slice().sort((a, b) => (b.m.match_date || '').localeCompare(a.m.match_date || ''));
-    $('main').innerHTML = back + '<div class="card"><h2>' + esc(q.name) + '<span>' + q.ms.length + ' maç' + (tRec(q) ? '  •  ' + tRec(q) : '') + '</span></h2>' + tChips(msAll) +
-      (q.dv && isCoach() ? '<div style="margin:-2px 0 12px"><button class="btn sm ghost" data-trk="' + esc(q.k) + '">Rakip analizinde aç ›</button></div>' : '') +
-      '<div class="mlist2">' + list.map(x => matchCard(x.m, { foot: '<div class="ft"><span>' + (x.res ? '<b class="tres ' + (x.res === 'W' ? 'w' : 'l') + '">' + x.sc + (x.res === 'W' ? ' galibiyet' : ' mağlubiyet') + '</b>  •  ' : '') +
-        (x.m.group_id ? esc(gName(x.m.group_id)) : '<i>grupsuz</i>') + '</span>' + (x.side ? '<a class="btn sm ghost" href="#mac/' + x.m.id + '/klip/' + x.side + '">Klipleri</a>' : '') + '</div>' })).join('') + '</div></div>';
-  } catch (e) { $('main').innerHTML = '<div class="card">Hata: ' + esc(errTR(e)) + '</div>'; }
-}
-
-/* rakip maçı: içinde bizim takımın olmadığı maç (ör. Galatasaray – Düzce). team_name boş kaydedilir;
-   sezon raporuna, oyuncu profillerine ve "kendi kliplerim"e girmez, sadece Takımlar ve Rakip analizinde kullanılır */
-const OURRE = /TVF|T[ÜU]RK[İI]YE|TURKIYE|TURKEY/i;
-const isRakip = m => !!m && !m.team_name;
-const teamOpts = (d, our) => [d.home.name, d.away.name].map(n => '<option value="' + esc(n) + '"' + (n === our ? ' selected' : '') + '>' + esc(n) + '</option>').join('') +
-  '<option value=""' + (!our ? ' selected' : '') + '>— ikisi de değil (rakip maçı) —</option>';
-function teamPatch(d, team) {   // bizim takıma göre skor ve setler; rakip maçında ev sahibine göre
-  const away = !!team && team === d.away.name, me = away ? d.away : d.home, op = away ? d.home : d.away;
-  const p = { team_name: team || '', score: me.sets + '–' + op.sets };
-  if (SETS_OK) p.sets = setsStr(d, team || '');
-  return p;
-}
-
 let NEW = null;   // yeni maç taslağı
 let HF = '';      // maç listesi grup filtresi
 let AF = '';      // aktivite grup filtresi
@@ -756,7 +743,7 @@ function newMatchCard() {
     '<button class="btn red" data-act="pickdvw">.dvw dosyası seç</button></div></div>';
   const d = NEW.d, our = NEW.team;
   h += '<div class="mut" style="margin-bottom:6px">' + esc(NEW.file) + '  •  ' + esc(fdate(d.date)) + '  •  ' + d.acts.length + ' kayıt</div>' +
-    '<div class="row"><div><label class="f" for="nTeam">BİZİM TAKIM</label><select class="in" id="nTeam">' + teamOpts(d, our) + '</select></div>' +
+    '<div class="row"><div><label class="f" for="nTeam">BİZİM TAKIM</label><select class="in" id="nTeam">' + [d.home.name, d.away.name].map(n => '<option' + (n === our ? ' selected' : '') + '>' + esc(n) + '</option>').join('') + '</select></div>' +
     '<div><label class="f" for="nTitle">MAÇ ADI</label><input type="text" id="nTitle" value="' + esc(NEW.title) + '"></div></div>' +
     (GR_OK ? (() => { const lg = lsGet('mv_lastgroup', ''), sel = GR.some(g => g.id === lg) ? lg : '';
       if (!isAdmin() && !GR.length) return '<div class="err">Sana atanmış bir grup yok. Maç ekleyebilmek için yöneticinin seni bir gruba ataması gerekiyor.</div>';
@@ -775,7 +762,7 @@ async function pickDvw(file) {
   try {
     const text = decode(await file.arrayBuffer()), d = parseDV(text);
     const names = [d.home.name, d.away.name];
-    const our = names.find(n => OURRE.test(n)) || '';   // bizim takım yoksa rakip maçı
+    const our = names.find(n => /TVF/i.test(n)) || names[0];
     NEW = { file: file.name, text, d, team: our, title: defaultTitle(d, our) };
     $('main').firstElementChild.outerHTML = newMatchCard();
   } catch (e) { toast(file.name + ': ' + e.message); }
@@ -787,50 +774,18 @@ function ytId(s) {
 async function saveNew(btn) {
   const d = NEW.d, team = $('nTeam').value, yt = ytId($('nYt').value);
   if (yt === undefined) { toast('YouTube linki anlaşılamadı'); return; }
+  const me = team === d.home.name ? d.home : d.away, op = team === d.home.name ? d.away : d.home;
   btn.disabled = true;
   const gid = $('nGroup') ? $('nGroup').value : '';
-  const row = Object.assign({ match_date: d.date, title: $('nTitle').value.trim() || defaultTitle(d), youtube_id: yt || null, dvw: NEW.text }, teamPatch(d, team));
+  const row = { match_date: d.date, title: $('nTitle').value.trim() || defaultTitle(d), team_name: team, score: me.sets + '–' + op.sets, youtube_id: yt || null, dvw: NEW.text };
   if (gid) row.group_id = gid;
+  if (SETS_OK) row.sets = setsStr(d, team);
   const { data, error } = await sb.from('matches').insert(row).select('id').single();
   btn.disabled = false;
   if (error) { toast('Kaydedilemedi: ' + errTR(error)); return; }
   if ($('nGroup')) lsSet('mv_lastgroup', gid);
   NEW = null; toast(gid ? 'Maç eklendi. "' + gName(gid) + '" grubundaki oyuncular maçı görebilir.' : 'Maç eklendi. Şimdi hangi oyuncuların göreceğini seç.');
   location.hash = '#mac/' + data.id + '/izin';
-}
-
-/* ---------- .dvw değiştir (yönetici) ---------- */
-async function replaceDvw(M, file) {
-  let text, d;
-  try { text = decode(await file.arrayBuffer()); d = parseDV(text); } catch (e) { toast(file.name + ': ' + e.message); return; }
-  const r = M.row, od = M.d, names = [d.home.name, d.away.name];
-  const our = isRakip(r) ? '' : names.find(n => n === r.team_name) || names.find(n => tKey(n) === tKey(r.team_name)) || names.find(n => OURRE.test(n)) || '';
-  const custom = r.title !== defaultTitle(od, r.team_name);   // maç adı elle yazılmışsa korunur
-  const warn = [];
-  if (d.date && r.match_date && d.date !== r.match_date) warn.push('tarih farklı (' + fdate(r.match_date) + ' → ' + fdate(d.date) + ')');
-  if (d.home.sets + d.away.sets !== od.home.sets + od.away.sets) warn.push('set skoru farklı (' + od.home.sets + '–' + od.away.sets + ' → ' + d.home.sets + '–' + d.away.sets + ')');
-  dialog('.dvw dosyasını değiştir',
-    '<div class="mut" style="margin-bottom:10px">' + esc(file.name) + '  •  ' + d.acts.length + ' kayıt</div>' +
-    '<table class="t" style="margin-bottom:10px"><tr><th></th><th>Ev sahibi</th><th>Deplasman</th></tr>' +
-    '<tr><td class="mut">Şu an</td><td>' + esc(od.home.name) + '</td><td>' + esc(od.away.name) + '</td></tr>' +
-    '<tr><td class="mut">Yeni</td><td><b>' + esc(d.home.name) + '</b></td><td><b>' + esc(d.away.name) + '</b></td></tr></table>' +
-    (warn.length ? '<div class="err" style="margin-bottom:10px">Dikkat: ' + esc(warn.join(', ')) + '. Doğru dosya olduğundan emin ol.</div>' : '') +
-    '<label class="f" for="rTeam">BİZİM TAKIM</label><select class="in" id="rTeam">' + teamOpts(d, our) + '</select>' +
-    '<label class="f" for="rTitle" style="margin-top:10px;display:block">MAÇ ADI</label><input type="text" id="rTitle" value="' + esc(custom ? r.title : defaultTitle(d, our)) + '">',
-    async () => {
-      const team = $('rTeam').value;
-      const patch = Object.assign({ dvw: text, title: $('rTitle').value.trim() || defaultTitle(d, team), created_at: new Date().toISOString() }, teamPatch(d, team));
-      if (d.date) patch.match_date = d.date;
-      const { data, error } = await sb.from('matches').update(patch).eq('id', r.id).select('id,created_at');
-      if (error) return dErr('Kaydedilemedi: ' + errTR(error));
-      if (!data || !data.length) return dErr('Kaydedilemedi: bu maçı değiştirme yetkin yok.');
-      const c = { v: data[0].created_at || patch.created_at, t: text };
-      MVER[r.id] = c.v; DV[r.id] = c; idbPut(r.id, c);
-      delete MC[r.id]; delete RC[r.id]; delete PD[r.id];
-      toast('Yeni .dvw kaydedildi. Klipler ve rapor yeni dosyadan geliyor.');
-      setTimeout(route, 0);
-      return true;
-    }, 'Değiştir');
 }
 
 /* ---------- players (coach) ---------- */
@@ -878,12 +833,8 @@ async function selectMatches() {
   let r = await sb.from('matches').select(MBASE + (SETS_OK ? ',sets' : '')).order('match_date', { ascending: false });
   if (r.error && SETS_OK && /sets/.test(r.error.message || '')) { SETS_OK = false; r = await sb.from('matches').select(MBASE).order('match_date', { ascending: false }); }
   if (r.error && /group_id/.test(r.error.message || '')) r = await sb.from('matches').select('id,match_date,title,team_name,score,youtube_id,created_at').order('match_date', { ascending: false });
-  noteVer(r.data);
   return r;
 }
-/* .dvw sürümü: maçın created_at alanı. .dvw değiştirilince güncellenir, böylece herkesin tarayıcısındaki eski dosya yenilenir */
-const MVER = {};
-const noteVer = rows => (rows || []).forEach(r => { if (r && r.id) MVER[r.id] = r.created_at || ''; });
 /* .dvw önbelleği (tarayıcıda saklanır, maç her açılışta yeniden indirilmez) */
 const DV = {};
 let idbP = null;
@@ -896,22 +847,17 @@ async function idbPut(k, v) { const db = await idb(); if (!db) return; try { db.
 async function idbClear() { for (const k in DV) delete DV[k]; const db = await idb(); if (!db) return; try { db.transaction('dvw', 'readwrite').objectStore('dvw').clear(); } catch (e) {} }
 async function getDvws(ids) {
   const out = {}, miss = [];
-  for (const id of ids) {
-    const v = MVER[id] || '';
-    if (DV[id] && DV[id].v === v) { out[id] = DV[id].t; continue; }
-    const c = await idbGet(id);
-    if (c && typeof c === 'object' && c.v === v && c.t) { DV[id] = c; out[id] = c.t; } else miss.push(id);
-  }
+  for (const id of ids) { if (DV[id]) { out[id] = DV[id]; continue; } const v = await idbGet(id); if (v) out[id] = DV[id] = v; else miss.push(id); }
   for (let i = 0; i < miss.length; i += 12) {
-    const { data, error } = await sb.from('matches').select('id,dvw,created_at').in('id', miss.slice(i, i + 12));
+    const { data, error } = await sb.from('matches').select('id,dvw').in('id', miss.slice(i, i + 12));
     if (error) throw error;
-    (data || []).forEach(r => { if (r.dvw) { const c = { v: r.created_at || '', t: r.dvw }; MVER[r.id] = c.v; out[r.id] = r.dvw; DV[r.id] = c; idbPut(r.id, c); } });
+    (data || []).forEach(r => { if (r.dvw) { out[r.id] = DV[r.id] = r.dvw; idbPut(r.id, r.dvw); } });
   }
   return out;
 }
 const RC = {}, PD = {};   // rapor ve ayrıştırma önbelleği (maç id)
-const repOf = (id, text) => (RC[id] && RC[id].t === text) ? RC[id].r : (RC[id] = { t: text, r: dvReport(text) }).r;
-const pdOf = (id, text) => (PD[id] && PD[id].t === text) ? PD[id].d : (PD[id] = { t: text, d: parseDV(text) }).d;
+const repOf = (id, text) => RC[id] || (RC[id] = dvReport(text));
+const pdOf = (id, text) => PD[id] || (PD[id] = parseDV(text));
 function setsStr(d, team) { const away = team === d.away.name; return d.sets.map(x => { const q = x.split('-'); return away ? q[1] + '-' + q[0] : q[0] + '-' + q[1]; }).join(' '); }
 const NOGRP = '<div class="card">Gruplar için önce <b>gruplar.sql</b> dosyasının Supabase\'de çalıştırılması gerekiyor.</div>';
 async function viewGroups() {
@@ -937,8 +883,7 @@ async function viewGroup(id) {
   const G = {}; (gm || []).forEach(x => { G[x.user_id] = x; });
   const gms = (ms || []).filter(m => m.group_id === id);
   let roster = {};
-  const gm0 = gms.find(m => !isRakip(m));
-  if (gm0) { try { const M = await getMatch(gm0.id); roster = M.d.pl[M.side]; } catch (e) {} }
+  if (gms.length) { try { const M = await getMatch(gms[0].id); roster = M.d.pl[M.side]; } catch (e) {} }
   const players = (ps || []).filter(p => p.role === 'player');
   let coachCard = '';
   if (isAdmin()) {
@@ -978,13 +923,12 @@ async function getMatch(id) {
   if (error && SETS_OK && /sets/.test(error.message || '')) { SETS_OK = false; ({ data, error } = await sb.from('matches').select(MBASE + ',offset_sec').eq('id', id).maybeSingle()); }
   if (error) throw error;
   if (!data) throw new Error('Maç bulunamadı ya da bu maçı görme iznin yok.');
-  noteVer([data]);
   data.dvw = (await getDvws([id]))[id];
   if (!data.dvw) throw new Error('Maç dosyası okunamadı.');
   const d = pdOf(id, data.dvw);
   const side = data.team_name === d.home.name ? '*' : data.team_name === d.away.name ? 'a' : '*';
   let forma = 0;
-  if (!isCoach() && !isRakip(data)) {   // rakip maçında oyuncunun forması aranmaz (kendi klibi yok)
+  if (!isCoach()) {
     const { data: a } = await sb.from('match_access').select('forma').eq('match_id', id).eq('user_id', ME.p.id).maybeSingle(); forma = (a && a.forma) || 0;
     if (!forma && data.group_id) { const { data: g } = await sb.from('group_members').select('forma').eq('group_id', data.group_id).eq('user_id', ME.p.id).maybeSingle(); forma = (g && g.forma) || 0; }
   }
@@ -999,7 +943,7 @@ async function viewMatch(id, tab, arg) {
   $('main').innerHTML = '<div class="mh"><div><div class="t">' + esc(d.home.name) + '<em>' + d.home.sets + '–' + d.away.sets + '</em>' + esc(d.away.name) + '</div>' +
     '<div class="s">' + esc(fdate(r.match_date)) + '  •  ' + esc(r.title) + '</div></div><div class="sets">' + d.sets.map((s, i) => '<span>' + (i + 1) + '. set ' + esc(s.replace('-', '–')) + '</span>').join('') + '</div></div>' +
     '<div class="mt">' + tabs.map(t => '<a href="#mac/' + id + '/' + t[0] + '" class="' + (t[0] === tab ? 'on' : '') + '">' + t[1] + '</a>').join('') + '</div><div id="tb"></div>';
-  logAct(tab === 'rapor' ? 'report' : 'match', { match_id: id }); markSeen(id);
+  logAct(tab === 'rapor' ? 'report' : 'match', { match_id: id });
   if (tab === 'rapor') $('tb').innerHTML = reportHTML(M);
   else if (tab === 'izin') viewAccess(M);
   else if (tab === 'karsilama') kaMount($('tb'), [M.row], M.row.team_name);
@@ -1166,8 +1110,6 @@ async function viewAccess(M) {
   const opts = (sel) => '<option value="0">— forma seç —</option>' + Object.keys(roster).map(Number).sort((a, b) => a - b).map(f => '<option value="' + f + '"' + (f === sel ? ' selected' : '') + '>#' + f + '  ' + esc(roster[f]) + '</option>').join('');
   tb.innerHTML = '<div class="card"><h2>Video</h2><div class="row"><div><label class="f" for="aYt">YOUTUBE LİNKİ</label><input type="url" id="aYt" value="' + (M.row.youtube_id ? 'https://youtu.be/' + esc(M.row.youtube_id) : '') + '" placeholder="https://youtu.be/..."></div>' +
     '<button class="btn" data-act="saveyt">Kaydet</button></div><div class="mut" style="margin-top:6px">Video kaydırması (± saniye) Klipler sekmesinde ayarlanır ve herkes için kaydedilir. Şu an: ' + (M.row.offset_sec || 0).toFixed(1) + ' s</div></div>' +
-    '<div class="card"><h2>Bizim takım</h2><div class="row"><div><label class="f" for="aTeam">BU MAÇTA BİZİM TAKIM</label><select class="in" id="aTeam">' + teamOpts(M.d, M.row.team_name) + '</select></div></div>' +
-      '<div class="mut" style="margin-top:6px">Bizim oynamadığımız maçlarda (ör. iki rakibin maçı) <b>ikisi de değil</b> seç. O maç sezon raporuna ve oyuncu istatistiklerine girmez, sadece Takımlar ve Rakip analizinde kullanılır.</div></div>' +
     (GR_OK ? '<div class="card"><h2>Grup</h2><div class="row"><div><label class="f" for="aGroup">BU MAÇ HANGİ GRUBUN?</label><select class="in" id="aGroup">' + (isAdmin() ? '<option value="">— grup yok —</option>' : '') +
       GR.map(g => '<option value="' + g.id + '"' + (g.id === gid ? ' selected' : '') + '>' + esc(g.name) + '</option>').join('') + '</select></div></div>' +
       '<div class="mut" style="margin-top:6px">' + (gid ? 'Bu grubun ' + Object.keys(GMB).length + ' üyesi maçı otomatik görür. Gruba üye eklemek için <a href="#grup/' + gid + '">grup sayfasına</a> git.' : 'Grup seçersen o grubun bütün üyeleri maçı otomatik görür.') + '</div></div>' : '') +
@@ -1180,8 +1122,6 @@ async function viewAccess(M) {
         return '<tr><td><input type="checkbox" class="sw" data-acc="' + p.id + '"' + (a ? ' checked' : '') + '></td><td><b>' + esc(p.full_name) + '</b><div class="mut">' + esc(p.email) + '</div></td>' +
           '<td><select data-fo="' + p.id + '">' + opts(f) + '</select>' + (!a && f ? ' <span class="mut">tahmin</span>' : '') + '</td></tr>'; }).join('') + '</table></div>'
       : '<div class="empty">Onaylı oyuncu yok. Oyuncular kayıt olup sen "Oyuncular" sayfasından onayladığında burada listelenir.</div>') + '</div>' +
-    '<div class="card"><h2>.dvw dosyasını değiştir</h2><div class="row"><div class="mut">Takım adlarını ya da scout hatalarını DataVolley\'de düzelttiysen yeni .dvw dosyasını buradan yükle. Video, grup, izinler ve video kaydırması aynen kalır.<br>Şu anki dosya: <b>' + esc(M.d.home.name) + '</b> ' + M.d.home.sets + '–' + M.d.away.sets + ' <b>' + esc(M.d.away.name) + '</b></div>' +
-      '<button class="btn sm" data-act="repdvw">Yeni .dvw seç</button></div></div>' +
     '<div class="card"><h2>Maçı sil</h2><div class="row"><div class="mut">Maç, izinler ve rapor silinir. YouTube videosu silinmez.</div><button class="btn sm ghost" data-act="delmatch">Maçı sil</button></div></div>';
   tb.dataset.mid = M.row.id;
 }
@@ -1318,7 +1258,7 @@ function renderFilters() {
     '<div class="two"><div><div class="lbl" style="margin-bottom:4px">SONUÇ</div><div class="chips">' + EVO.map(e => '<span class="chip' + (f.ev.indexOf(e) >= 0 ? ' on' : '') + '" data-ev="' + esc(e) + '">' + EVL[e] + '<small>' + (evc[e] || 0) + '</small></span>').join('') + '</div></div>' +
     '<div><div class="lbl" style="margin-bottom:4px">SET</div><div class="chips">' + sets.map(s => '<span class="chip' + (f.sets.indexOf(s) >= 0 ? ' on' : '') + '" data-set="' + s + '">' + s + '</span>').join('') + '</div></div></div>' +
     '<details class="adv" id="adv"' + (PREF.adv || f.rot.length || f.ph.length || f.zs.length ? ' open' : '') + '><summary>Rotasyon • Skor • Sahadan seç' + (f.rot.length + f.ph.length + f.zs.length ? ' <b>(' + (f.rot.length + f.ph.length + f.zs.length) + ' seçili)</b>' : '') + '</summary>' +
-    '<div class="two"><div><div class="lbl" style="margin-bottom:4px" title="Pasörün bulunduğu bölge">ROTASYON</div><div class="chips">' + ROT_ORD.map(r => '<span class="chip' + (f.rot.indexOf(r) >= 0 ? ' on' : '') + '" data-rot="' + r + '">P' + r + '<small>' + (rc[r] || 0) + '</small></span>').join('') + '</div></div>' +
+    '<div class="two"><div><div class="lbl" style="margin-bottom:4px" title="Pasörün bulunduğu bölge">ROTASYON</div><div class="chips">' + [1, 6, 5, 4, 3, 2].map(r => '<span class="chip' + (f.rot.indexOf(r) >= 0 ? ' on' : '') + '" data-rot="' + r + '">P' + r + '<small>' + (rc[r] || 0) + '</small></span>').join('') + '</div></div>' +
     '<div><div class="lbl" style="margin-bottom:4px">SKOR</div><div class="chips">' + [0, 1, 2].map(q => '<span class="chip' + (f.ph.indexOf(q) >= 0 ? ' on' : '') + '" data-ph="' + q + '">' + (five ? PHL5 : PHL)[q] + '<small>' + (pc_[q] || 0) + '</small></span>').join('') + '</div></div></div>' + cz + '</details>';
 }
 function renderList() {
@@ -1419,6 +1359,13 @@ function showTip(el, x, y) {
   let l = x + 14; if (l + w > innerWidth - 8) l = x - w - 14; let tp = y + 14; if (tp + h > innerHeight - 8) tp = y - h - 14;
   t.style.left = Math.max(4, l) + 'px'; t.style.top = Math.max(4, tp) + 'px';
 }
+/* oyuncu kartı: fareyle hafif 3B eğilme */
+document.addEventListener('pointermove', e => {
+  const w = e.target.closest && e.target.closest('.fcw'); if (!w || e.pointerType === 'touch') return;
+  const r = w.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5, c = w.firstElementChild;
+  c.style.setProperty('--ry', (14 + x * 16).toFixed(1) + 'deg'); c.style.setProperty('--rx', (3 - y * 12).toFixed(1) + 'deg');
+});
+document.addEventListener('pointerout', e => { const w = e.target.closest && e.target.closest('.fcw'); if (w && !w.contains(e.relatedTarget)) { w.firstElementChild.style.removeProperty('--ry'); w.firstElementChild.style.removeProperty('--rx'); } });
 document.addEventListener('pointerover', e => { const el = e.target.closest && e.target.closest('[data-tip]'); if (el) showTip(el, e.clientX, e.clientY); else hideTip(); });
 document.addEventListener('pointermove', e => { const el = e.target.closest && e.target.closest('[data-tip]'); if (el && $('tip').style.display === 'block') showTip(el, e.clientX, e.clientY); });
 
@@ -1756,7 +1703,7 @@ async function playerSeason(uid) {
   const T = await getDvws(list.map(x => x.m.id));
   const rows = [], skipped = [], allActs = [];
   let role = 0, lib = false, dvName = '', forma = 0;
-  list.filter(x => !isRakip(x.m)).sort((a, b) => (a.m.match_date || '').localeCompare(b.m.match_date || '')).forEach(x => {
+  list.slice().sort((a, b) => (a.m.match_date || '').localeCompare(b.m.match_date || '')).forEach(x => {
     const text = T[x.m.id]; if (!text) return;
     let r, d; try { r = repOf(x.m.id, text); d = pdOf(x.m.id, text); } catch (e) { return; }
     const side = x.m.team_name === r.T.a.name ? 'a' : '*', o = side === '*' ? 'a' : '*';
@@ -1780,7 +1727,7 @@ function inferRole(acts) {
   if (nR < nA * 0.3 && z(['2', '1', '9']) >= 0.5) return 3;
   return 2;
 }
-let PROF = { az: 'all' };
+let PROF = { az: 'all', hide: { S: {}, A: {}, R: {} } };
 function cardStats(S, tot, sp, dg) {
   const mp = S.rows.length, role = S.lib ? 1 : S.role;
   const st = {
@@ -1794,9 +1741,9 @@ function cardStats(S, tot, sp, dg) {
 function playerCard(name, S, tot, sp, dg, grp) {
   const role = S.lib ? 1 : S.role, nm = (name || S.dvName || '').toLocaleUpperCase('tr-TR').split(' ').filter(Boolean);
   const last = nm.length > 1 ? nm.pop() : nm[0] || '', first = nm.length ? nm.join(' ') : '';
-  return '<div class="fc"><div class="fc-bg"></div><div class="fc-top"><div><div class="fc-no">' + (S.forma || '–') + '</div><div class="fc-pos">' + (ROLEK[role] || 'OYN') + '</div></div>' +
+  return '<div class="fcw"><div class="fc fc3d"><div class="fc-bg"></div><div class="fc-top"><div><div class="fc-no">' + (S.forma || '–') + '</div><div class="fc-pos">' + (ROLEK[role] || 'OYN') + '</div></div>' +
     '<div class="fc-lg"><i></i>TVF</div></div><div class="fc-nm"><small>' + esc(first) + '</small>' + esc(last) + '</div><div class="fc-role">' + esc(ROLE[role] || 'Oyuncu') + (grp ? '  •  ' + esc(grp) : '') + '</div>' +
-    '<div class="fc-st">' + cardStats(S, tot, sp, dg).map(x => '<div><b>' + x[1] + '</b><span>' + x[0] + '</span></div>').join('') + '</div></div>';
+    '<div class="fc-st">' + cardStats(S, tot, sp, dg).map(x => '<div><b>' + x[1] + '</b><span>' + x[0] + '</span></div>').join('') + '</div></div></div>';
 }
 function heatCourt(acts, kind, mode, label) {
   const cnt = {}; let mx = 0;
@@ -1807,70 +1754,57 @@ function heatCourt(acts, kind, mode, label) {
     return { big: c.n, lvl: lvlOf(c.n, mx), small: mode === 'S' ? (c.g ? c.g + ' as' : share) : mode === 'A' ? pct(c.g, c.n) + ' sayı' : pct(c.g, c.n) + ' poz',
       tip: 'Bölge ' + z + ': ' + c.n + (mode === 'S' ? ' servis • ' + c.g + ' as • ' + c.e + ' hata' : mode === 'A' ? ' atak • ' + c.g + ' sayı (' + pct(c.g, c.n) + ')' : ' karşılama • poz ' + pct(c.g, c.n)) + ' • payı ' + share }; }, { label });
 }
-/* pasör dağılımı sahası: ön sıra 4-3-2, arka sıra 5-Pipe-1; rot verilirse pasörün yeri işaretlenir */
-const ROT_ORD = [1, 6, 5, 4, 3, 2];   // voleybolda rotasyon sırası: pasör 1 → 6 → 5 → 4 → 3 → 2
-const czOf = z => ({ '4': '4', '3': '3', '2': '2', '1': '1', '9': '1', '6': '6', '8': '6', '5': '5', '7': '5' })[z] || '';
-const CZL = { '4': '4', '3': '3', '2': '2', '5': '5', '6': 'PIPE', '1': '1' };
-function setterCourt(arr, rot, label) {
-  const c = {}; let n = 0, mx = 0;
-  arr.forEach(a => { const z = czOf(a.sz); if (!z) return; const q = c[z] = c[z] || { n: 0, k: 0, e: 0 }; q.n++; n++; if (a.e === '#') q.k++; if (a.e === '=' || a.e === '/') q.e++; });
-  Object.keys(c).forEach(z => { mx = Math.max(mx, c[z].n); });
-  const W = 72, X0 = 12, Y0 = 24, H1 = 86, H2 = 86;
-  let sv = '<svg class="court scc" viewBox="0 0 240 ' + (Y0 + H1 + H2 + 8) + '" role="img" aria-label="' + esc('Pasör dağılımı ' + label) + '">' +
-    '<rect x="4" y="11" width="232" height="4" rx="1" fill="#1C2230"/><text x="120" y="8" text-anchor="middle" font-size="8.5" font-weight="700" letter-spacing="2" fill="#6B7280">FİLE</text>';
-  [['4', '3', '2'], ['5', '6', '1']].forEach((row, r) => row.forEach((z, k) => {
-    const q = c[z], x = X0 + k * W, y = Y0 + (r ? H1 : 0), h = r ? H2 : H1, lv = q ? lvlOf(q.n, mx) : 0, dk = lv >= 5, top = q && q.n === mx && mx > 0;
-    sv += '<g><title>' + esc((z === '6' ? 'Pipe' : z + '. bölge') + ': ' + (q ? q.n + ' atak (' + pct(q.n, n) + ') • ' + q.k + ' sayı (' + pct(q.k, q.n) + ') • ' + q.e + ' hata/blok' : 'pas yok')) + '</title>' +
-      '<rect x="' + x + '" y="' + y + '" width="' + W + '" height="' + h + '" fill="' + HEAT[lv] + '" stroke="#D5D9E0"/>' +
-      '<text x="' + (x + 6) + '" y="' + (y + 14) + '" font-size="10" font-weight="700" fill="' + (dk ? '#FBE7EA' : '#6B7280') + '">' + CZL[z] + '</text>' +
-      (q ? '<text x="' + (x + W / 2) + '" y="' + (y + h / 2 + 5) + '" text-anchor="middle" font-size="21" font-weight="700" fill="' + (dk ? '#fff' : '#1C2230') + '">' + pct(q.n, n) + '</text>' +
-        '<text x="' + (x + W / 2) + '" y="' + (y + h / 2 + 22) + '" text-anchor="middle" font-size="10.5" font-weight="700" fill="' + (dk ? '#fff' : '#374151') + '">' + q.n + ' • ' + pct(q.k, q.n) + '</text>'
-        : '<text x="' + (x + W / 2) + '" y="' + (y + h / 2 + 5) + '" text-anchor="middle" font-size="15" fill="#C9CED6">·</text>') +
-      (top ? '<rect x="' + (x + 2) + '" y="' + (y + 2) + '" width="' + (W - 4) + '" height="' + (h - 4) + '" fill="none" stroke="#1C2230" stroke-width="4"/>' : '') +
-      (rot && String(rot) === z ? '<circle cx="' + (x + W - 13) + '" cy="' + (y + 13) + '" r="9" fill="#1C2230" stroke="#fff" stroke-width="1.5"/><text x="' + (x + W - 13) + '" y="' + (y + 16.5) + '" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">P</text>' : '') + '</g>';
-  }));
-  sv += '<rect x="' + X0 + '" y="' + Y0 + '" width="' + 3 * W + '" height="' + (H1 + H2) + '" fill="none" stroke="#8A93A1" stroke-width="1.5"/>' +
-    '<line x1="' + X0 + '" y1="' + (Y0 + H1) + '" x2="' + (X0 + 3 * W) + '" y2="' + (Y0 + H1) + '" stroke="#8A93A1" stroke-width="1.5" stroke-dasharray="5 4"/>';
-  return sv + '</svg>';
+const OUTC = { S: a => a.e === '#' ? 'g' : a.e === '=' ? 'r' : 'n', A: a => a.e === '#' ? 'g' : a.e === '=' ? 'r' : a.e === '/' ? 'o' : 'n', R: a => (a.e === '#' || a.e === '+') ? 'g' : a.e === '=' ? 'r' : (a.e === '-' || a.e === '/') ? 'o' : 'n' };
+const OCOL = { g: '#15803D', r: '#C8102E', o: '#E08A00', n: '#1F3B66' };
+const OLBL = { S: [['g', 'As'], ['n', 'Oyunda'], ['r', 'Hata']], A: [['g', 'Sayı'], ['n', 'Devam'], ['o', 'Blok yedi'], ['r', 'Hata']], R: [['g', 'Pozitif (# +)'], ['n', 'Orta (!)'], ['o', 'Kötü (− /)'], ['r', 'Hata']] };
+const hrnd = (i, k) => { let x = (Math.imul(i + 1, 2654435761) ^ Math.imul(k + 7, 1597334677)) >>> 0; x ^= x >>> 15; x = Math.imul(x, 2246822519) >>> 0; x ^= x >>> 13; return (x >>> 0) / 4294967296; };
+const HOPP = { '1': [0, 0], '6': [1, 0], '5': [2, 0], '9': [0, 1], '8': [1, 1], '7': [2, 1], '2': [0, 2], '3': [1, 2], '4': [2, 2] };
+const HOWN = { '4': [0, 3], '3': [1, 3], '2': [2, 3], '7': [0, 4], '8': [1, 4], '9': [2, 4], '5': [0, 5], '6': [1, 5], '1': [2, 5] };
+function hitPts(a, mode) {
+  const u1 = hrnd(a.i, 1), v1 = hrnd(a.i, 2), u2 = hrnd(a.i, 3), v2 = hrnd(a.i, 4);
+  const inZ = (M, z, u, v) => M[z] ? [M[z][0] * 30 + 5 + 20 * u, M[z][1] * 30 + 5 + 20 * v] : null;
+  const SO = { '5': 10, '7': 27, '6': 45, '9': 63, '1': 80 }, SP = { '1': 10, '9': 27, '6': 45, '7': 63, '5': 80 };
+  let s, e;
+  if (mode === 'S') { s = SO[a.sz] != null ? [SO[a.sz] + (u1 - 0.5) * 8, 185 + v1 * 6] : null; e = inZ(HOPP, a.ez, u2, v2); }
+  else if (mode === 'R') { s = SP[a.sz] != null ? [SP[a.sz] + (u1 - 0.5) * 8, -5 - v1 * 6] : null; e = inZ(HOWN, a.ez, u2, v2); }
+  else {
+    const c = HOWN[a.sz]; if (!c) return null;
+    s = ['4', '3', '2'].indexOf(a.sz) >= 0 ? [c[0] * 30 + 6 + 18 * u1, 93 + 8 * v1] : [c[0] * 30 + 6 + 18 * u1, 122 + 8 * v1];
+    e = inZ(HOPP, a.ez, u2, v2);
+  }
+  return s && e ? [s, e] : null;
 }
-/* yön sahası (rakip analizi): alttaki yarı rakibin, üstteki bizim; atak/servis başlangıcından bitiş bölgesine oklar */
-const svOf = z => z === '1' || z === '9' ? '1' : z === '6' ? '6' : z === '5' || z === '7' ? '5' : '';
-function arrowCourt(arr, mode, label) {
-  const W = 72, R = 60, X0 = 12, YO = 22, YN = YO + 3 * R, YE = YN + 3 * R, BW = 46, BH = 28;
-  const OURH = [['1', '6', '5'], ['9', '8', '7'], ['2', '3', '4']], THR = [['4', '3', '2'], ['7', '8', '9'], ['5', '6', '1']];
-  const pos = (rows, y0, z) => { for (let r = 0; r < 3; r++) { const c = rows[r].indexOf(z); if (c >= 0) return { x: X0 + c * W + W / 2, y: y0 + r * R + R / 2 }; } return null; };
-  const SVX = { '5': 0.5, '7': 1, '6': 1.5, '9': 2, '1': 2.5 };
-  const from = a => mode === 'S' ? (SVX[a.sz] != null ? { x: X0 + SVX[a.sz] * W, y: YE + 14 } : null) : pos(THR, YN, a.sz);
-  const P = {}, E = {}, ST = {}; let n = 0;
-  arr.forEach(a => { const st = from(a), en = pos(OURH, YO, a.ez); if (!st || !en) return; n++;
-    const k = a.sz + '>' + a.ez, q = P[k] = P[k] || { st, en, s: a.sz, e: a.ez, n: 0, k: 0, er: 0 }; q.n++;
-    const ok = a.e === '#', er = a.e === '=' || (mode === 'A' && a.e === '/'); if (ok) q.k++; if (er) q.er++;
-    const w = E[a.ez] = E[a.ez] || { en, n: 0, k: 0 }; w.n++; if (ok) w.k++; ST[a.sz] = 1; });
-  const pairs = Object.values(P).sort((x, y) => x.n - y.n), mx = Math.max(1, ...pairs.map(q => q.n));
-  const H = YE + (mode === 'S' ? 40 : 18);
-  let sv = '<svg class="court arc" viewBox="0 0 240 ' + H + '" role="img" aria-label="' + esc(label) + '"><defs><marker id="arh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#C8102E"/></marker></defs>' +
-    '<text x="12" y="15" font-size="9" font-weight="700" letter-spacing="1.5" fill="#6B7280">BİZİM SAHA</text>';
-  const cells = (rows, y0, hi) => rows.forEach((row, r) => row.forEach((z, c) => { const x = X0 + c * W, y = y0 + r * R;
-    sv += '<rect x="' + x + '" y="' + y + '" width="' + W + '" height="' + R + '" fill="' + (hi && hi[z] ? '#E3E7EF' : '#fff') + '" stroke="#E4E7EC"/><text x="' + (x + 5) + '" y="' + (y + 12) + '" font-size="9.5" fill="#9AA1AD">' + z + '</text>'; }));
-  cells(OURH, YO, null); cells(THR, YN, mode === 'A' ? ST : null);
-  sv += '<rect x="' + X0 + '" y="' + YO + '" width="' + 3 * W + '" height="' + 6 * R + '" fill="none" stroke="#8A93A1" stroke-width="1.5"/>' +
-    [YN - R, YN + R].map(y => '<line x1="' + X0 + '" y1="' + y + '" x2="' + (X0 + 3 * W) + '" y2="' + y + '" stroke="#8A93A1" stroke-dasharray="5 4"/>').join('') +
-    '<rect x="4" y="' + (YN - 2) + '" width="232" height="4" rx="1" fill="#1C2230"/>';
-  if (mode === 'S') Object.keys(ST).forEach(z => { if (SVX[z] == null) return; sv += '<circle cx="' + (X0 + SVX[z] * W) + '" cy="' + (YE + 14) + '" r="5" fill="#1C2230"/>'; });
-  pairs.forEach(q => { const dx = q.en.x - q.st.x, dy = q.en.y - q.st.y, L = Math.hypot(dx, dy) || 1, ux = Math.abs(dx / L), uy = Math.abs(dy / L);
-    const cut = Math.min(L / 2, Math.min(ux ? (BW / 2) / ux : 1e9, uy ? (BH / 2) / uy : 1e9) + 3);
-    const x2 = q.en.x - dx / L * cut, y2 = q.en.y - dy / L * cut, f = q.n / mx;
-    sv += '<line x1="' + q.st.x.toFixed(1) + '" y1="' + q.st.y.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="#C8102E" stroke-width="' + (1.2 + 5.5 * f).toFixed(1) + '" stroke-opacity="' + (0.3 + 0.65 * f).toFixed(2) + '" stroke-linecap="round" marker-end="url(#arh)">' +
-      '<title>' + esc((mode === 'S' ? 'Servis ' : 'Atak ') + q.s + ' → ' + q.e + ': ' + q.n + ' (' + pct(q.n, n) + ') • ' + q.k + (mode === 'S' ? ' as' : ' sayı') + ' • ' + q.er + ' hata') + '</title></line>'; });
-  const top = Math.max(...Object.values(E).map(w => w.n)), nTop = Object.values(E).filter(w => w.n === top).length;
-  Object.keys(E).forEach(z => { const w = E[z], hi = w.n === top && nTop === 1, x = w.en.x - BW / 2, y = w.en.y - BH / 2;
-    sv += '<g><title>' + esc('Bölge ' + z + ': ' + w.n + (mode === 'S' ? ' servis • ' + w.k + ' as' : ' atak • ' + w.k + ' sayı (' + pct(w.k, w.n) + ')')) + '</title>' +
-      '<rect x="' + x + '" y="' + y + '" width="' + BW + '" height="' + BH + '" rx="4" fill="' + (hi ? '#1C2230' : '#fff') + '" stroke="#1C2230" stroke-width="1.2"/>' +
-      '<text x="' + w.en.x + '" y="' + (y + 12) + '" text-anchor="middle" font-size="11.5" font-weight="700" fill="' + (hi ? '#fff' : '#1C2230') + '">' + pct(w.n, n) + '</text>' +
-      '<text x="' + w.en.x + '" y="' + (y + 23.5) + '" text-anchor="middle" font-size="8.5" font-weight="700" fill="' + (hi ? '#C9CED6' : '#6B7280') + '">' + w.n + (mode === 'S' ? (w.k ? ' • ' + w.k + ' as' : '') : ' • ' + pct(w.k, w.n)) + '</text></g>'; });
-  sv += '<text x="12" y="' + (H - 3) + '" font-size="9" font-weight="700" letter-spacing="1.5" fill="#6B7280">RAKİP SAHA</text>';
-  return sv + '</svg>';
+function courtHits(acts, mode, dim) {
+  const hid = (PROF.hide && PROF.hide[mode]) || {}, OC = OUTC[mode];
+  const all = acts.filter(a => a.sz && a.ez), vis = all.filter(a => !hid[OC(a)]);
+  const LAND = mode === 'R' ? HOWN : HOPP, other = mode === 'R' ? HOPP : HOWN;
+  const Z = {}; let zmx = 0; vis.forEach(a => { const z = Z[a.ez] = Z[a.ez] || { n: 0, g: 0 }; z.n++; if (OC(a) === 'g') z.g++; zmx = Math.max(zmx, z.n); });
+  const cnt = {}; all.forEach(a => { const o = OC(a); cnt[o] = (cnt[o] || 0) + 1; });
+  const legend = '<div class="hlg">' + OLBL[mode].filter(x => cnt[x[0]]).map(x => '<button class="' + (hid[x[0]] ? 'off' : '') + '" data-of="' + mode + x[0] + '" title="Göster / gizle"><i style="background:' + OCOL[x[0]] + '"></i>' + x[1] + ' <b>' + cnt[x[0]] + '</b></button>').join('') + '</div>';
+  let ar = '<defs>' + ['g', 'r', 'o', 'n'].map(o => '<marker id="hm' + mode + dim + o + '" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0 1L10 5L0 9z" fill="' + OCOL[o] + '"/></marker>').join('') + '</defs>';
+  const thin = vis.length > 120 ? 0.55 : vis.length > 60 ? 0.7 : 0.85, op = vis.length > 120 ? 0.55 : 0.72;
+  vis.forEach(a => {
+    const P = hitPts(a, mode); if (!P) return; const o = OC(a), [s, e] = P;
+    const tip = (a._ml || '') + '\n' + a.set + '. set ' + (a.t === '*' ? a.hs + '–' + a.as : a.as + '–' + a.hs) + '  •  ' + SK[a.k] + ' ' + EVL[a.e] + '  (' + a.sz + ' → ' + a.ez + ')\nTıkla: klibi aç';
+    const d = 'M' + s[0].toFixed(1) + ' ' + s[1].toFixed(1) + 'L' + e[0].toFixed(1) + ' ' + e[1].toFixed(1);
+    ar += '<g class="hit" data-go="#mac/' + a._mid + '/klip/' + a.i + '" data-tip="' + esc(tip) + '"><path d="' + d + '" stroke="transparent" stroke-width="4"/><path d="' + d + '" stroke="' + OCOL[o] + '" stroke-opacity="' + op + '" stroke-width="' + thin + '" marker-end="url(#hm' + mode + dim + o + ')"/>' +
+      '<circle cx="' + s[0].toFixed(1) + '" cy="' + s[1].toFixed(1) + '" r="1" fill="' + OCOL[o] + '" fill-opacity=".8"/></g>';
+  });
+  const zl = (z, c) => { const v = Z[z]; return v ? [c[0] * 30 + 15, c[1] * 30 + 15, v] : null; };
+  if (dim === '2') {
+    let g = '<svg class="c2" viewBox="-8 -16 106 217" role="img" aria-label="' + (mode === 'S' ? 'Servis' : mode === 'A' ? 'Atak' : 'Karşılama') + ' yönleri">' +
+      '<rect x="-8" y="-16" width="106" height="217" rx="4" fill="#E3E8EF"/><rect x="0" y="0" width="90" height="180" fill="#EDE4D3"/>';
+    g += '<path d="M30 0V180M60 0V180M0 30H90M0 150H90" stroke="rgba(110,118,130,.35)" stroke-width=".5" stroke-dasharray="1.6 1.6"/>' +
+      '<path d="M0 60H90M0 120H90" stroke="#fff" stroke-width="1.1"/><rect x="0" y="0" width="90" height="180" fill="none" stroke="#fff" stroke-width="1.4"/>';
+    for (const z in LAND) { const c = LAND[z]; g += '<text x="' + (c[0] * 30 + 2.2) + '" y="' + (c[1] * 30 + 5.2) + '" font-size="4" fill="rgba(28,34,48,.45)" font-weight="700">' + z + '</text>'; }
+    for (const z in other) { const c = other[z]; g += '<text x="' + (c[0] * 30 + 2.2) + '" y="' + (c[1] * 30 + 5.2) + '" font-size="4" fill="rgba(28,34,48,.3)" font-weight="700">' + z + '</text>'; }
+    g += '<line x1="-5" y1="90" x2="95" y2="90" stroke="#1C2230" stroke-width="1.6"/><circle cx="-5" cy="90" r="1.8" fill="#C8102E"/><circle cx="95" cy="90" r="1.8" fill="#C8102E"/>' +
+      '<text x="45" y="' + (mode === 'R' ? -9.5 : 198) + '" text-anchor="middle" font-size="3.6" fill="#6B7280" font-weight="700" letter-spacing=".4">' + (mode === 'R' ? 'RAKİP SERVİS' : mode === 'S' ? 'SERVİS ATILAN YER' : '') + '</text>' + ar;
+    return legend + '<div class="c2w">' + g + '</svg></div>';
+  }
+  return '';
 }
+
 async function viewProfile(uid) {
   shell(uid === ME.p.id ? 'prof' : 'grp', '<div class="empty">Yükleniyor…</div>');
   let pr = ME.p;
@@ -1888,8 +1822,8 @@ function cmpBox(rows) {
   const fm = (v, p) => p ? Math.round(v * 100) + '%' : String(Math.round(v * 10) / 10).replace('.', ',');
   const rs = M.map(m => { const a = m[1](A), b = m[1](B); if (a == null || b == null) return '';
     const d = b - a, eps = m[2] ? 0.02 : 0.15, good = m[3] ? d > eps : d < -eps, bad = m[3] ? d < -eps : d > eps;
-    return '<tr><td>' + m[0] + '</td><td>' + fm(a, m[2]) + '</td><td><b>' + fm(b, m[2]) + '</b></td><td class="' + (good ? 'g' : bad ? 'rr' : '') + '">' + (good ? '▲ iyileşme' : bad ? '▼ düşüş' : '= aynı') + '</td></tr>'; }).join('');
-  return rs ? '<div class="cmp"><div class="lbl">SON 3 MAÇ, SEZON ORTALAMASIYLA</div><table class="t ctr"><tr><th>Ölçü</th><th>Sezon</th><th>Son 3 maç</th><th>Durum</th></tr>' + rs + '</table></div>' : '';
+    return '<tr><td>' + m[0] + '</td><td class="mut">' + fm(a, m[2]) + '</td><td><b>' + fm(b, m[2]) + '</b></td><td><span class="st3 ' + (good ? 'g' : bad ? 'r' : 'n') + '">' + (good ? '▲ iyileşme' : bad ? '▼ düşüş' : '= aynı') + '</span></td></tr>'; }).join('');
+  return rs ? '<div class="cmp"><div class="lbl">SON 3 MAÇ, SEZON ORTALAMASIYLA</div><table class="t ctr cmp3"><tr><th>Ölçü</th><th>Sezon</th><th>Son 3 maç</th><th>Durum</th></tr>' + rs + '</table></div>' : '';
 }
 function renderProfile() {
   const S = PROF.S, rows = S.rows, tot = blankStat(); let sp = 0; const dg = [0, 0];
@@ -1900,6 +1834,7 @@ function renderProfile() {
     $('main').innerHTML = '<div class="card"><h2>' + esc(PROF.name) + back + '</h2><div class="empty">' + (S.skipped.length ? 'Maçlarda forma numarası eşleşmedi. ' + (own ? 'Antrenörünün grupta forma numaranı girmesi gerekiyor.' : 'Grup sayfasında oyuncunun forma numarasını gir.') : 'Henüz istatistik yok. Maç oynadıkça burada sezon özeti oluşacak.') + '</div></div>';
     return;
   }
+  rows.forEach(r => r.acts.forEach(a => { a._mid = r.m.id; a._ml = fdate(r.m.match_date) + '  •  ' + r.opp; }));
   const all = [].concat(...rows.map(r => r.acts));
   const srv = all.filter(a => a.k === 'S'), atk = all.filter(a => a.k === 'A' && (PROF.az === 'all' || agOf(a.sz) === PROF.az)), rec = all.filter(a => a.k === 'R');
   const atkAll = all.filter(a => a.k === 'A'), agc = {}; atkAll.forEach(a => { const g = agOf(a.sz); if (g) agc[g] = (agc[g] || 0) + 1; });
@@ -1909,27 +1844,27 @@ function renderProfile() {
   if (tot.A[0] >= 5) charts.push(['Atak sayı %', rows.map(r => ({ x: xl(r), v: r.s.A[0] >= 3 ? r.s.A[3] / r.s.A[0] : null, tip: tp(r) + '\n' + r.s.A[3] + ' / ' + r.s.A[0] + ' atak' })), true]);
   if (tot.R[0] >= 5) charts.push(['Karşılama poz %', rows.map(r => ({ x: xl(r), v: r.s.R[0] >= 3 ? r.s.R[2] / r.s.R[0] : null, tip: tp(r) + '\n' + r.s.R[0] + ' karşılama' })), true]);
   if (charts.length < 3 && tot.S[0] >= 5) charts.push(['Servis (as + hatasız %)', rows.map(r => ({ x: xl(r), v: r.s.S[0] ? (r.s.S[0] - r.s.S[1]) / r.s.S[0] : null, tip: tp(r) + '\n' + r.s.S[0] + ' servis • ' + r.s.S[2] + ' as • ' + r.s.S[1] + ' hata' })), true]);
-  const heats = [];
-  if (srv.length >= 3) heats.push('<div class="hc"><div class="h">SERVİSLERİN NEREYE GİTTİ<span>' + srv.length + ' servis • ' + tot.S[2] + ' as</span></div>' + heatCourt(srv, 'opp', 'S', 'Servis yönü') + '</div>');
-  if (atkAll.length >= 3) heats.push('<div class="hc"><div class="h">ATAKLARIN NEREYE GİTTİ<span>' + atk.length + ' atak • ' + pct(atk.filter(a => a.e === '#').length, atk.length) + ' sayı</span></div>' +
+  const heats = [], dm = '2';
+  if (srv.length >= 3) heats.push('<div class="hc3"><div class="h">SERVİSLERİN NEREYE GİTTİ<span>' + srv.length + ' servis  •  ' + tot.S[2] + ' as</span></div>' + courtHits(srv, 'S', dm) + '</div>');
+  if (atkAll.length >= 3) heats.push('<div class="hc3"><div class="h">ATAKLARIN NEREYE GİTTİ<span>' + atk.length + ' atak  •  ' + pct(atk.filter(a => a.e === '#').length, atk.length) + ' sayı</span></div>' +
     '<div class="seg2 full">' + [['all', 'Tümü']].concat(['4', '3', '2', '1', 'P'].filter(g => agc[g]).map(g => [g, g === '1' ? 'Arka' : g === 'P' ? 'Pipe' : g])).map(o => '<button data-paz="' + o[0] + '" class="' + (PROF.az === o[0] ? 'on' : '') + '">' + o[1] + (o[0] === 'all' ? '' : ' <small>' + agc[o[0]] + '</small>') + '</button>').join('') + '</div>' +
-    heatCourt(atk, 'opp', 'A', 'Atak yönü') + '</div>');
-  if (rec.length >= 5) heats.push('<div class="hc"><div class="h">KARŞILADIĞIN BÖLGELER<span>' + rec.length + ' karşılama • ' + pct(tot.R[2], tot.R[0]) + ' poz</span></div>' + heatCourt(rec, 'own', 'R', 'Karşılama bölgeleri') + '</div>');
+    courtHits(atk, 'A', dm) + '</div>');
   const ns = rows.length;
-  $('main').innerHTML = '<div class="phd">' + playerCard(PROF.name, S, tot, sp, dg, grp) + '<div class="psum card"><h2>' + esc(PROF.name) + '<span>' + ns + ' maç  •  ' + sp + ' set</span>' + back + '</h2>' +
-    '<div class="kp"><div><b>' + tot.pts + '</b><span>TOPLAM SAYI</span></div><div><b>' + (sp ? String(Math.round(tot.pts / sp * 10) / 10).replace('.', ',') : '–') + '</b><span>SET BAŞINA SAYI</span></div>' +
+  const h3note = 'Altta bizim saha, üstte rakip saha. Her ok bir top; rengi sonucu gösterir. Renk düğmelerine basıp gizleyebilir, oka tıklayıp o anın klibini açabilirsin.';
+  $('main').innerHTML = '<div class="phd">' + playerCard(PROF.name, S, tot, sp, dg, grp) + '<div class="psum card"><div class="ph3"><h2>' + esc(PROF.name) + '</h2><span>' + ns + ' maç  •  ' + sp + ' set  •  3B Performans Özeti</span>' + back + '</div>' +
+    '<div class="kp3"><div><b>' + tot.pts + '</b><span>TOPLAM SAYI</span></div><div><b>' + (sp ? String(Math.round(tot.pts / sp * 10) / 10).replace('.', ',') : '–') + '</b><span>SET BAŞINA SAYI</span></div>' +
     '<div><b>' + pct(tot.A[3], tot.A[0]) + '</b><span>ATAK SAYI % (' + tot.A[0] + ')</span></div><div><b>' + pct(tot.R[2], tot.R[0]) + '</b><span>KARŞILAMA POZ % (' + tot.R[0] + ')</span></div>' +
     '<div><b>' + tot.S[2] + ' / ' + tot.S[1] + '</b><span>SERVİS AS / HATA (' + tot.S[0] + ')</span></div><div><b>' + tot.B + '</b><span>BLOK SAYISI</span></div></div>' +
     cmpBox(rows) + (S.skipped.length ? '<div class="mut" style="margin-top:8px">' + S.skipped.length + ' maçta forma numarası eşleşmediği için o maçlar hesaba katılmadı.</div>' : '') + '</div></div>' +
+    (heats.length ? '<div class="card h3card"><div class="ph3"><h2>Saha Haritası</h2><span>her top bir ok  •  nereden nereye gitti</span></div><div class="hcs3">' + heats.join('') + '</div><div class="h3ft"><span class="mut">' + h3note + '</span></div></div>' : '') +
     '<div class="card"><h2>Maç maç gelişim<span>noktanın üstüne gelince maç görünür</span></h2><div class="lcs">' + charts.map(c => '<div class="lcw"><div class="h">' + c[0] + '</div>' + lineChart(c[1], { pct: c[2], label: c[0] }) + '</div>').join('') + '</div></div>' +
-    (heats.length ? '<div class="card"><h2>Isı haritası<span>renk koyulaştıkça o bölgeye daha çok top gitmiş</span></h2><div class="hcs">' + heats.join('') + '</div><div class="mut" style="margin-top:6px">Servis ve atak: karşı saha, bizim taraftan bakış (file altta). Karşılama: kendi sahamız (file üstte). Hücredeki büyük sayı adet, küçük yazı başarı.</div></div>' : '') +
     '<div class="card"><h2>Sezon özeti ve maçlar</h2><div class="dvt"><table class="dv"><thead><tr><th class="tn" colspan="2">Maç</th><th class="g">SET</th>' + dvHead1 + '</tr><tr><th></th><th></th><th></th>' + dvHead2 + '</tr></thead><tbody>' +
     rows.slice().reverse().map(r => '<tr class="click" data-go="#mac/' + r.m.id + '/rapor"><td class="no" style="color:var(--mut);font-weight:400;width:70px">' + esc(fdate(r.m.match_date)) + '</td><td class="nm">' + esc(r.opp) + ' <span class="' + (r.win ? 'g' : 'rr') + '">' + r.res + '</span></td><td>' + r.sp + '</td>' + dvCells(r.s) + '</tr>').join('') +
     '<tr class="tot"><td colspan="2">Toplam (' + ns + ' maç)</td><td>' + sp + '</td>' + dvCells(tot) + '</tr></tbody></table></div><div class="mut" style="margin-top:6px">Satıra tıklayınca o maçın raporu açılır.</div></div>';
 }
 
 /* ---------- analiz (sadece yönetici ve antrenör) ---------- */
-let AN = { g: '', off: {}, opp: '', ph: 'all', q: 'all', pl: '' };
+let AN = { g: '', off: {}, opp: '', ph: 'all', q: 'all' };
 const ANT = [['sezon', 'Sezon raporu'], ['karsilama', 'Karşılama analizi'], ['rakip', 'Rakip analizi']];
 async function viewAnaliz(tab) {
   if (!ANT.some(t => t[0] === tab)) tab = 'sezon';
@@ -1947,17 +1882,15 @@ async function viewAnaliz(tab) {
   if (!P_.length) { $('main').innerHTML = head + '<div class="card empty">Bu seçimde maç yok.</div>'; return; }
   AN.tab = tab; AN.P = P_;
   if (tab === 'rakip') { $('main').innerHTML = head + '<div id="anb"></div>'; renderRakip(); return; }
-  const P2 = tab === 'sezon' ? P_.filter(x => !isRakip(x.m)) : P_, nR = P_.length - P2.length;   // rakip maçları sezon raporuna girmez; karşılama analizinde rakip de incelenebilir
-  if (!P2.length) { $('main').innerHTML = head + '<div class="card empty">Bu seçimde bizim takımın maçı yok' + (nR ? ' (' + nR + ' rakip maçı sadece Rakip analizinde)' : '') + '.</div>'; return; }
-  const sel = P2.filter(x => !AN.off[x.m.id]);
-  const chips = '<div class="card anm"><div class="lbl" style="margin-bottom:6px">MAÇLAR  ' + sel.length + ' / ' + P2.length + (nR ? '  <span class="mut" style="font-weight:400">(' + nR + ' rakip maçı hariç)</span>' : '') + '  <button class="lnk sp" data-anall="1">tümü</button><button class="lnk sp" data-annone="1">hiçbiri</button></div><div class="chips">' +
-    P2.map(x => { const res = (x.m.score || ''); return '<label class="chip mch' + (AN.off[x.m.id] ? '' : ' on') + '"><input type="checkbox" data-anm="' + x.m.id + '"' + (AN.off[x.m.id] ? '' : ' checked') + '> <b>' + esc(fdate(x.m.match_date).slice(0, 5)) + '</b> ' + esc(x.m.title) + ' <small>' + esc(res) + '</small></label>'; }).join('') + '</div></div>';
+  const sel = P_.filter(x => !AN.off[x.m.id]);
+  const chips = '<div class="card anm"><div class="lbl" style="margin-bottom:6px">MAÇLAR  ' + sel.length + ' / ' + P_.length + '  <button class="lnk sp" data-anall="1">tümü</button><button class="lnk sp" data-annone="1">hiçbiri</button></div><div class="chips">' +
+    P_.map(x => { const res = (x.m.score || ''); return '<label class="chip mch' + (AN.off[x.m.id] ? '' : ' on') + '"><input type="checkbox" data-anm="' + x.m.id + '"' + (AN.off[x.m.id] ? '' : ' checked') + '> <b>' + esc(fdate(x.m.match_date).slice(0, 5)) + '</b> ' + esc(x.m.title) + ' <small>' + esc(res) + '</small></label>'; }).join('') + '</div></div>';
   $('main').innerHTML = head + chips + '<div id="anb"></div>';
   if (!sel.length) { $('anb').innerHTML = '<div class="card empty">Maç seç.</div>'; return; }
   if (tab === 'sezon') $('anb').innerHTML = seasonHTML(sel);
   else kaMount($('anb'), sel.map(x => x.m), mostTeam(sel.map(x => x.m)));
 }
-function mostTeam(ms) { const c = {}; ms.filter(m => m.team_name).forEach(m => { c[m.team_name] = (c[m.team_name] || 0) + 1; }); return Object.keys(c).sort((a, b) => c[b] - c[a])[0] || ''; }
+function mostTeam(ms) { const c = {}; ms.forEach(m => { c[m.team_name] = (c[m.team_name] || 0) + 1; }); return Object.keys(c).sort((a, b) => c[b] - c[a])[0] || ''; }
 
 /* karşılama analizi: ayrı sayfa (analiz.html) çerçeve içinde */
 function kaMount(el, ms, team) {
@@ -1978,7 +1911,7 @@ function seasonHTML(sel) {
   const PL = {}, TT = { '*': blankStat(), a: blankStat() }, rotd = { '*': {}, a: {} }, per = [], names = {};
   const kz = () => ({ pos: [0, 0, 0, 0], neg: [0, 0, 0, 0], dig: [0, 0, 0, 0] }), kor = { '*': kz(), a: kz() };
   let W = 0, L = 0, sw = 0, sl = 0, ns = 0;
-  sel.filter(x => !isRakip(x.m)).sort((a, b) => (a.m.match_date || '').localeCompare(b.m.match_date || '')).forEach(x => {
+  sel.slice().sort((a, b) => (a.m.match_date || '').localeCompare(b.m.match_date || '')).forEach(x => {
     let r; try { r = repOf(x.m.id, x.text); } catch (e) { return; }
     const s = x.m.team_name === r.T.a.name ? 'a' : '*', o = s === '*' ? 'a' : '*', n = r.sets.length;
     names[r.T[s].name] = (names[r.T[s].name] || 0) + 1; ns += n;
@@ -2016,12 +1949,12 @@ function seasonHTML(sel) {
 
 /* rakip analizi */
 function rakipData(team) {
-  const ms = AN.P.filter(x => tKey(x.d.home.name) === team || tKey(x.d.away.name) === team);   // team: birleştirilmiş takım anahtarı (tKey)
+  const ms = AN.P.filter(x => x.d.home.name === team || x.d.away.name === team);
   const sel = ms.filter(x => !AN.off[x.m.id]);
   const A = [], Sv = [], Rc = [], rl = [], names = {};
   let W = 0, L = 0, sets = 0;
   sel.forEach(x => {
-    const d = x.d, s = tKey(d.home.name) === team ? '*' : 'a', o = s === '*' ? 'a' : '*';
+    const d = x.d, s = d.home.name === team ? '*' : 'a', o = s === '*' ? 'a' : '*';
     classify(d);
     const nm = f => d.pl[s][f] || ''; const key = f => norm(nm(f)) || '#' + f;
     d.acts.forEach(a => { if (a.t !== s || a.f <= 0) return; const q = Object.assign({}, a, { key: key(a.f), m: x.m });
@@ -2044,14 +1977,12 @@ function classify(d) {
 }
 function renderRakip() {
   const P_ = AN.P, cnt = {}, ours = {};
-  const raw = {};   // aynı takımın farklı yazılışları (DÜZCE BELEDİYE SPOR / DUZCE BLD) tek takımda birleşir
-  P_.forEach(x => { [x.d.home.name, x.d.away.name].forEach(n => { const k = tKey(n); cnt[k] = (cnt[k] || 0) + 1; (raw[k] = raw[k] || {})[n] = (raw[k][n] || 0) + 1; }); ours[tKey(x.m.team_name)] = 1; });
-  const tn = k => tShow(Object.keys(raw[k] || {}).sort((a, b) => raw[k][b] - raw[k][a])[0] || k);
-  const teams = Object.keys(cnt).sort((a, b) => (!!ours[a] - !!ours[b]) || cnt[b] - cnt[a] || tn(a).localeCompare(tn(b), 'tr'));
+  P_.forEach(x => { [x.d.home.name, x.d.away.name].forEach(n => { cnt[n] = (cnt[n] || 0) + 1; }); ours[x.m.team_name] = 1; });
+  const teams = Object.keys(cnt).sort((a, b) => (!!ours[a] - !!ours[b]) || cnt[b] - cnt[a] || a.localeCompare(b, 'tr'));
   if (!AN.opp || !cnt[AN.opp]) AN.opp = teams.find(t => !ours[t]) || teams[0];
   const D = rakipData(AN.opp);
-  let h = '<div class="card"><div class="row"><div><label class="f" for="anOpp">RAKİP TAKIM</label><select class="in" id="anOpp">' + teams.map(t => '<option value="' + esc(t) + '"' + (t === AN.opp ? ' selected' : '') + '>' + esc(tn(t)) + '  (' + cnt[t] + ' maç)' + (ours[t] ? '  • bizim takım' : '') + '</option>').join('') + '</select></div></div>' +
-    '<div class="lbl" style="margin:10px 0 6px">MAÇLAR  ' + D.sel.length + ' / ' + D.ms.length + '</div><div class="chips">' + D.ms.map(x => { const s = tKey(x.d.home.name) === AN.opp ? 'ev' : 'dep';
+  let h = '<div class="card"><div class="row"><div><label class="f" for="anOpp">RAKİP TAKIM</label><select class="in" id="anOpp">' + teams.map(t => '<option value="' + esc(t) + '"' + (t === AN.opp ? ' selected' : '') + '>' + esc(t) + '  (' + cnt[t] + ' maç)' + (ours[t] ? '  • bizim takım' : '') + '</option>').join('') + '</select></div></div>' +
+    '<div class="lbl" style="margin:10px 0 6px">MAÇLAR  ' + D.sel.length + ' / ' + D.ms.length + '</div><div class="chips">' + D.ms.map(x => { const s = x.d.home.name === AN.opp ? 'ev' : 'dep';
       return '<label class="chip mch' + (AN.off[x.m.id] ? '' : ' on') + '"><input type="checkbox" data-anm="' + x.m.id + '"' + (AN.off[x.m.id] ? '' : ' checked') + '> <b>' + esc(fdate(x.m.match_date).slice(0, 5)) + '</b> ' + esc(x.m.title) + ' <a class="lnk" style="margin:0" href="#mac/' + x.m.id + '/klip/' + s + '">klipler ›</a></label>'; }).join('') + '</div>' +
     '<div class="mut" style="margin-top:8px">Rakibin başka takımlarla oynadığı maçları da analiz etmek için o maçı (.dvw + video) ekleyip hiçbir oyuncuya izin vermeden bırakabilirsin; sadece yönetici ve antrenörler görür.</div></div>';
   if (!D.sel.length) { $('anb').innerHTML = h + '<div class="card empty">Maç seç.</div>'; return; }
@@ -2062,50 +1993,35 @@ function renderRakip() {
     '<div><b>' + pct(bpR.filter(r => r.win).length, bpR.length) + '</b><span>BREAK POINT %</span></div><div><b>' + D.Sv.filter(a => a.e === '#').length + ' / ' + D.Sv.filter(a => a.e === '=').length + '</b><span>SERVİS AS / HATA</span></div></div>';
   // rotasyon performansı
   h += '<div class="card"><h2>Rotasyon performansı<span>P = pasörün bulunduğu bölge</span></h2><div class="scroll"><table class="t ctr"><tr><th>Rotasyon</th><th>Side-out %</th><th>Karşılama rallisi</th><th>Break point %</th><th>Servis rallisi</th><th>Fark</th></tr>' +
-    ROT_ORD.map(k => { const so = soR.filter(r => r.rot === k), bp = bpR.filter(r => r.rot === k), w = D.rl.filter(r => r.rot === k && r.win).length, l = D.rl.filter(r => r.rot === k && !r.win).length;
+    [1, 6, 5, 4, 3, 2].map(k => { const so = soR.filter(r => r.rot === k), bp = bpR.filter(r => r.rot === k), w = D.rl.filter(r => r.rot === k && r.win).length, l = D.rl.filter(r => r.rot === k && !r.win).length;
       const sov = so.length ? so.filter(r => r.win).length / so.length : null;
       return '<tr><td><b>P' + k + '</b></td><td class="' + (sov == null ? '' : sov >= 0.6 ? 'g' : sov < 0.5 ? 'rr' : 'y') + '"><b>' + pct(so.filter(r => r.win).length, so.length) + '</b></td><td>' + so.length + '</td><td><b>' + pct(bp.filter(r => r.win).length, bp.length) + '</b></td><td>' + bp.length + '</td><td class="' + (w - l > 0 ? 'g' : w - l < 0 ? 'rr' : '') + '"><b>' + sgn(w - l) + '</b></td></tr>'; }).join('') +
     '</table></div><div class="mut" style="margin-top:6px">Side-out % düşük olan rotasyon rakibin zayıf rotasyonudur; o rotasyonda servis baskısı kur.</div></div>';
-  // pasör dağılımı: voleybol sahası üzerinde, rotasyona göre
+  // pasör dağılımı
   const fA = D.A.filter(a => (AN.ph === 'all' || a.ph === AN.ph) && (AN.ph !== 'so' || AN.q === 'all' || (AN.q === 'pos' ? (a.rq === '#' || a.rq === '+') : !(a.rq === '#' || a.rq === '+'))));
   const GS = ['4', '3', '2', '1', 'P'];
-  const scBox = (lab, arr, rot) => { const n = arr.filter(a => czOf(a.sz)).length;
-    return '<div class="sc' + (rot ? '' : ' tot') + '"><div class="h">' + lab + '<span>' + n + ' atak  •  ' + pct(arr.filter(a => czOf(a.sz) && a.e === '#').length, n) + ' sayı</span></div>' + setterCourt(arr, rot, lab) + '</div>'; };
-  h += '<div class="card"><h2>Pasör dağılımı<span>pas nereye gidiyor (rotasyona göre)</span></h2><div class="tgl"><span class="seg2">' + [['all', 'Tüm ataklar'], ['so', 'Karşılamadan sonra'], ['tr', 'Kontra']].map(o => '<button data-anph="' + o[0] + '" class="' + (AN.ph === o[0] ? 'on' : '') + '">' + o[1] + '</button>').join('') + '</span>' +
+  const distRow = (lab, arr) => { const n = arr.filter(a => agOf(a.sz)).length; let mx = 0; const c = {}; GS.forEach(g => { c[g] = arr.filter(a => agOf(a.sz) === g); mx = Math.max(mx, c[g].length); });
+    return '<tr><td><b>' + lab + '</b></td><td>' + n + '</td>' + GS.map(g => { const x = c[g].length; return '<td class="dc' + (x && x === mx ? ' mx' : '') + '">' + (x ? '<b>' + pct(x, n) + '</b><small>' + x + ' • ' + pct(c[g].filter(a => a.e === '#').length, x) + '</small>' : '<span class="mut">·</span>') + '</td>'; }).join('') + '</tr>'; };
+  h += '<div class="card"><h2>Pasör dağılımı<span>atak nereden yapılıyor (rotasyona göre)</span></h2><div class="tgl"><span class="seg2">' + [['all', 'Tüm ataklar'], ['so', 'Karşılamadan sonra'], ['tr', 'Kontra']].map(o => '<button data-anph="' + o[0] + '" class="' + (AN.ph === o[0] ? 'on' : '') + '">' + o[1] + '</button>').join('') + '</span>' +
     (AN.ph === 'so' ? '<span class="seg2">' + [['all', 'Tüm karşılamalar'], ['pos', 'İyi karşılama (# +)'], ['neg', 'Kötü karşılama']].map(o => '<button data-anq="' + o[0] + '" class="' + (AN.q === o[0] ? 'on' : '') + '">' + o[1] + '</button>').join('') + '</span>' : '') + '</div>' +
-    '<div class="scw">' + scBox('TOPLAM', fA, 0) + '<div class="scg">' + ROT_ORD.map(k => scBox('P' + k, fA.filter(a => a.rot === k), k)).join('') + '</div></div>' +
-    '<div class="mut" style="margin-top:8px">Saha rakibin kendi yarı sahası, file üstte. Büyük yazı: o bölgeye giden pas payı  •  küçük yazı: atak sayısı • sayı %  •  en çok pas giden bölge lacivert çerçeveli  •  <b class="scp">P</b> pasörün o rotasyondaki yeri.</div></div>';
+    '<div class="scroll"><table class="t ctr dist"><tr><th>Rotasyon</th><th>Atak</th>' + GS.map(g => '<th>' + AGL[g] + '</th>').join('') + '</tr>' +
+    [1, 6, 5, 4, 3, 2].map(k => distRow('P' + k, fA.filter(a => a.rot === k))).join('') + distRow('Toplam', fA).replace('<tr>', '<tr class="tot">') + '</table></div>' +
+    '<div class="mut" style="margin-top:6px">Büyük yazı: o bölgeye giden pas payı  •  küçük yazı: atak sayısı • sayı %  •  en çok kullanılan bölge vurgulu.</div></div>';
   // hücumcular
   const by = (arr) => { const o = {}; arr.forEach(a => { (o[a.key] = o[a.key] || []).push(a); }); return Object.keys(o).map(k => ({ k, f: D.names[k].f, name: D.names[k].name, a: o[k] })).sort((x, y) => y.a.length - x.a.length); };
-  h += '<div class="card"><h2>Hücum oyuncuları<span>satıra tıkla: oyuncunun atak yönleri</span></h2><div class="scroll"><table class="t ctr"><tr><th>Oyuncu</th><th>Atak</th><th>Pay</th><th>Sayı</th><th>Hata</th><th>Blok yedi</th><th>Sayı %</th>' + GS.map(g => '<th>' + (g === 'P' ? 'Pipe' : g === '1' ? 'Arka 1' : g) + '</th>').join('') + '</tr>' +
-    by(D.A).map(p => { const n = p.a.length; return '<tr class="click' + (AN.pl === p.k ? ' sel' : '') + '" data-anpl="' + esc(p.k) + '" title="Atak yönlerini gör"><td style="text-align:left"><b>#' + p.f + '</b> ' + esc(p.name) + '</td><td><b>' + n + '</b></td><td>' + pct(n, nA) + '</td><td>' + p.a.filter(a => a.e === '#').length + '</td><td>' + p.a.filter(a => a.e === '=').length + '</td><td>' + p.a.filter(a => a.e === '/').length + '</td><td><b>' + pct(p.a.filter(a => a.e === '#').length, n) + '</b></td>' +
+  h += '<div class="card"><h2>Hücum oyuncuları</h2><div class="scroll"><table class="t ctr"><tr><th>Oyuncu</th><th>Atak</th><th>Pay</th><th>Sayı</th><th>Hata</th><th>Blok yedi</th><th>Sayı %</th>' + GS.map(g => '<th>' + (g === 'P' ? 'Pipe' : g === '1' ? 'Arka 1' : g) + '</th>').join('') + '</tr>' +
+    by(D.A).map(p => { const n = p.a.length; return '<tr><td style="text-align:left"><b>#' + p.f + '</b> ' + esc(p.name) + '</td><td><b>' + n + '</b></td><td>' + pct(n, nA) + '</td><td>' + p.a.filter(a => a.e === '#').length + '</td><td>' + p.a.filter(a => a.e === '=').length + '</td><td>' + p.a.filter(a => a.e === '/').length + '</td><td><b>' + pct(p.a.filter(a => a.e === '#').length, n) + '</b></td>' +
       GS.map(g => { const x = p.a.filter(a => agOf(a.sz) === g).length; return '<td>' + (x ? x : '<span class="mut">·</span>') + '</td>'; }).join('') + '</tr>'; }).join('') + '</table></div></div>';
-  // atak yönleri (takım ya da tek oyuncu)
-  const atkP = by(D.A);
-  if (AN.pl && !atkP.some(p => p.k === AN.pl)) AN.pl = '';
-  const AA = AN.pl ? D.A.filter(a => a.key === AN.pl) : D.A, pSel = atkP.find(p => p.k === AN.pl);
-  const ag = GS.map(g => [g, AA.filter(a => agOf(a.sz) === g && a.ez)]).filter(x => x[1].length >= (AN.pl ? 1 : 3));
-  if (D.A.length) {
-    h += '<div class="card" id="anAtk"><h2>Atak yönleri<span>bizim sahamıza nereye vuruyorlar</span></h2>' +
-      '<div class="row" style="margin-bottom:10px"><div><label class="f" for="anPl">OYUNCU</label><select class="in" id="anPl"><option value="">Tüm takım  (' + D.A.length + ' atak)</option>' +
-      atkP.map(p => '<option value="' + esc(p.k) + '"' + (p.k === AN.pl ? ' selected' : '') + '>#' + p.f + '  ' + esc(p.name) + '  (' + p.a.length + ' atak • ' + pct(p.a.filter(a => a.e === '#').length, p.a.length) + ' sayı)</option>').join('') + '</select></div></div>';
-    if (pSel) { const n = pSel.a.length;
-      h += '<div class="kp" style="margin-bottom:12px"><div><b>' + n + '</b><span>ATAK  •  TAKIMIN ' + pct(n, nA) + '</span></div><div><b>' + pct(pSel.a.filter(a => a.e === '#').length, n) + '</b><span>SAYI %</span></div>' +
-        '<div><b>' + pSel.a.filter(a => a.e === '=').length + '</b><span>HATA</span></div><div><b>' + pSel.a.filter(a => a.e === '/').length + '</b><span>BLOK YEDİ</span></div>' +
-        '<div><b>' + pct(pSel.a.filter(a => a.ph === 'so').length, n) + '</b><span>KARŞILAMADAN SONRA</span></div><div><b>' + pct(pSel.a.filter(a => a.ph === 'tr').length, n) + '</b><span>KONTRA</span></div></div>'; }
-    h += (ag.length ? '<div class="hcs">' + ag.map(x => '<div class="hc"><div class="h">' + AGL[x[0]].toUpperCase() + '<span>' + x[1].length + ' atak • ' + pct(x[1].filter(a => a.e === '#').length, x[1].length) + ' sayı</span></div>' + arrowCourt(x[1], 'A', AGL[x[0]] + ' atak yönü') + '</div>').join('') + '</div>'
-        : '<div class="empty">' + (AN.pl ? 'Bu oyuncunun ataklarında yön (bitiş bölgesi) girilmemiş.' : 'Atak yönü girilmemiş.') + '</div>') +
-      '<div class="mut" style="margin-top:6px">Alttaki yarı saha rakibin, üstteki bizim sahamız. Ok kalınlığı: o yöne giden atak payı  •  kutu: pay, altında atak sayısı • sayı %  •  en çok vurulan bölge (tek ise) lacivert kutu.</div></div>';
-  }
+  // atak yönleri
+  const ag = GS.map(g => [g, D.A.filter(a => agOf(a.sz) === g && a.ez)]).filter(x => x[1].length >= 3);
+  if (ag.length) h += '<div class="card"><h2>Atak yönleri<span>bizim sahamıza nereye vuruyorlar</span></h2><div class="hcs">' + ag.map(x => '<div class="hc"><div class="h">' + AGL[x[0]].toUpperCase() + '<span>' + x[1].length + ' atak • ' + pct(x[1].filter(a => a.e === '#').length, x[1].length) + ' sayı</span></div>' + heatCourt(x[1], 'opp', 'A', AGL[x[0]] + ' atak yönü') + '</div>').join('') +
+    '</div><div class="mut" style="margin-top:6px">Saha rakip hücumcunun bakışıyla çizildi: alttaki file, üstteki 1-6-5 bizim arka bölgelerimiz.</div></div>';
   // servis
   const sv = by(D.Sv);
-  h += '<div class="card"><h2>Servisçiler</h2><div class="scroll"><table class="t ctr"><tr><th>Oyuncu</th><th>Servis</th><th>Jump</th><th>Float</th><th>As</th><th>Hata</th><th>En çok attığı yer</th></tr>' +
+  h += '<div class="card"><h2>Servisçiler</h2><div class="sv2"><div class="scroll"><table class="t ctr"><tr><th>Oyuncu</th><th>Servis</th><th>Jump</th><th>Float</th><th>As</th><th>Hata</th><th>En çok attığı yer</th></tr>' +
     sv.map(p => { const z = {}; p.a.forEach(a => { if (a.ez) z[a.ez] = (z[a.ez] || 0) + 1; }); const top = Object.keys(z).sort((a, b) => z[b] - z[a]).slice(0, 2);
-      return '<tr><td style="text-align:left"><b>#' + p.f + '</b> ' + esc(p.name) + '</td><td><b>' + p.a.length + '</b></td><td>' + p.a.filter(a => a.ty === 'Q').length + '</td><td>' + p.a.filter(a => a.ty === 'M' || a.ty === 'H').length + '</td><td>' + p.a.filter(a => a.e === '#').length + '</td><td>' + p.a.filter(a => a.e === '=').length + '</td><td>' + (top.length ? top.map(t => 'bölge ' + t + ' (' + pct(z[t], p.a.filter(a => a.ez).length) + ')').join(', ') : '–') + '</td></tr>'; }).join('') + '</table></div></div>';
-  // servis yönleri: atıldığı yere göre oklarla
-  const svg_ = [['1', 'SAĞDAN (1)'], ['6', 'ORTADAN (6)'], ['5', 'SOLDAN (5)']].map(o => [o, D.Sv.filter(a => a.ez && svOf(a.sz) === o[0])]).filter(x => x[1].length >= 3);
-  if (svg_.length) h += '<div class="card"><h2>Servis yönleri<span>nereden atıp nereye gönderiyorlar</span></h2><div class="hcs">' + svg_.map(x => '<div class="hc"><div class="h">' + x[0][1] + '<span>' + x[1].length + ' servis • ' + x[1].filter(a => a.e === '#').length + ' as • ' + x[1].filter(a => a.e === '=').length + ' hata</span></div>' + arrowCourt(x[1], 'S', 'Servis yönü ' + x[0][1]) + '</div>').join('') +
-    '</div><div class="mut" style="margin-top:6px">Alttaki yarı saha rakibin, üstteki bizim sahamız; ok servisin atıldığı yerden çıkar. Ok kalınlığı: o yöne giden servis payı  •  kutu: pay, altında servis sayısı ve as  •  en çok gelen bölge lacivert kutu.</div></div>';
+      return '<tr><td style="text-align:left"><b>#' + p.f + '</b> ' + esc(p.name) + '</td><td><b>' + p.a.length + '</b></td><td>' + p.a.filter(a => a.ty === 'Q').length + '</td><td>' + p.a.filter(a => a.ty === 'M' || a.ty === 'H').length + '</td><td>' + p.a.filter(a => a.e === '#').length + '</td><td>' + p.a.filter(a => a.e === '=').length + '</td><td>' + (top.length ? top.map(t => 'bölge ' + t + ' (' + pct(z[t], p.a.filter(a => a.ez).length) + ')').join(', ') : '–') + '</td></tr>'; }).join('') + '</table></div>' +
+    (D.Sv.filter(a => a.ez).length >= 5 ? '<div class="hc"><div class="h">SERVİS YÖNÜ (TAKIM)<span>' + D.Sv.length + ' servis</span></div>' + heatCourt(D.Sv, 'opp', 'S', 'Rakip servis yönü') + '</div>' : '') + '</div></div>';
   // karşılama
   const rc = by(D.Rc).filter(p => p.a.length >= 3);
   h += '<div class="card"><h2>Karşılayanlar<span>servisi kime atmalı?</span></h2><div class="scroll"><table class="t ctr"><tr><th>Oyuncu</th><th>Karşılama</th><th>Poz % (# +)</th><th>Mük % (#)</th><th>Kötü (− /)</th><th>Hata (=)</th></tr>' +
@@ -2118,15 +2034,14 @@ function renderRakip() {
 /* ---------- maç kartları ---------- */
 function matchCard(m, o) {
   o = o || {};
-  const sc = (m.score || '').split(/[–-]/).map(x => parseInt(x, 10)), ok = sc.length === 2 && !isNaN(sc[0]) && !isNaN(sc[1]), win = ok && sc[0] > sc[1], rk = isRakip(m);
+  const sc = (m.score || '').split(/[–-]/).map(x => parseInt(x, 10)), ok = sc.length === 2 && !isNaN(sc[0]) && !isNaN(sc[1]), win = ok && sc[0] > sc[1];
   const sets = (m.sets || '').split(/\s+/).filter(x => /^\d+-\d+$/.test(x));
   const yt = m.youtube_id ? encodeURIComponent(m.youtube_id) : '';
   return '<div class="mc2" data-go="#mac/' + m.id + '/klip"><div class="th' + (yt ? '' : ' nov') + '"' + (yt ? ' style="background-image:url(https://i.ytimg.com/vi/' + yt + '/mqdefault.jpg)"' : '') + '>' +
     '<span class="dt">' + esc(fdate(m.match_date)) + '</span>' + (yt ? '<span class="pl" aria-hidden="true">▶</span>' : '<span class="nv">video yok</span>') +
-    (isNew(m) ? '<span class="nw">YENİ</span>' : '') +
-    (ok ? '<span class="rs ' + (rk ? 'n' : win ? 'w' : 'l') + '">' + sc[0] + '–' + sc[1] + '</span>' : '') + '</div>' +
+    (ok ? '<span class="rs ' + (win ? 'w' : 'l') + '">' + sc[0] + '–' + sc[1] + '</span>' : '') + '</div>' +
     '<div class="bd"><div class="tt">' + esc(m.title) + '</div>' +
-    (sets.length ? '<div class="ss">' + sets.map(s => { const q = s.split('-').map(Number); return '<span class="' + (rk ? '' : q[0] > q[1] ? 'w' : 'l') + '">' + q[0] + '-' + q[1] + '</span>'; }).join('') + '</div>' : '') +
+    (sets.length ? '<div class="ss">' + sets.map(s => { const q = s.split('-').map(Number); return '<span class="' + (q[0] > q[1] ? 'w' : 'l') + '">' + q[0] + '-' + q[1] + '</span>'; }).join('') + '</div>' : '') +
     (o.foot || '') + '</div></div>';
 }
 async function fillSets(ms) {
@@ -2151,7 +2066,6 @@ const IC = {
   prof: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.2 4.4-6.2 8-6.2s7 2 8 6.2"/>',
   an: '<path d="M5 20V11M11 20V5M17 20v-6M3 20h18"/>',
   act: '<path d="M2 12h4l3-7 5 14 3-7h5"/>',
-  tm: '<path d="M12 3l7 3v5c0 4.6-3 8.2-7 10-4-1.8-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
   grp: '<circle cx="9" cy="9" r="3.3"/><circle cx="17" cy="10" r="2.6"/><path d="M3 20c.6-3.4 3-5.2 6-5.2s5.4 1.8 6 5.2M15 15.4c2.6-.4 5.2.9 6 4.6"/>',
   pl: '<circle cx="10" cy="8" r="4"/><path d="M3 21c.8-4 3.6-6 7-6 1.4 0 2.6.3 3.6.9M17 15v6M14 18h6"/>',
   menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
@@ -2161,8 +2075,7 @@ const IC = {
 };
 const ic = k => '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">' + IC[k] + '</svg>';
 function navItems() {
-  const it = [['home', '#', isCoach() ? 'Maçlar' : 'Maçlarım'], ['tm', '#takimlar', 'Takımlar']];
-  it.push(['odev', '#odev', isCoach() ? 'Ödevler' : 'Ödevlerim']);
+  const it = [['home', '#', isCoach() ? 'Maçlar' : 'Maçlarım'], ['odev', '#odev', isCoach() ? 'Ödevler' : 'Ödevlerim']];
   if (isCoach()) { it.push(['an', '#analiz', 'Analiz']); if (isAdmin()) it.push(['pl', '#oyuncular', 'Oyuncular']); it.push(['grp', '#gruplar', 'Gruplar'], ['act', '#aktivite', 'Aktivite']); }
   else it.push(['prof', '#profil', 'Profilim']);
   return it;
@@ -2173,14 +2086,15 @@ function badge(k) {
   return '';
 }
 function shell(active, body) {
-  const it = navItems(), bot = isCoach() ? ['home', 'odev', 'an', 'act'] : ['home', 'tm', 'odev', 'prof'];
-  const SHORT = { tm: 'Takımlar', home: 'Maçlar', odev: 'Ödevler', an: 'Analiz', act: 'Aktivite', prof: 'Profil' };
+  document.body.classList.remove('lgm');
+  const it = navItems(), bot = isCoach() ? ['home', 'odev', 'an', 'act'] : ['home', 'odev', 'prof'];
+  const SHORT = { home: 'Maçlar', odev: 'Ödevler', an: 'Analiz', act: 'Aktivite', prof: 'Profil' };
   app.innerHTML = '<div class="top"><div class="brand" data-act="home"><i></i>TVF MAÇ VİDEO</div><div class="nav">' +
     it.map(x => '<a href="' + x[1] + '" class="' + (active === x[0] ? 'on' : '') + '">' + x[2] + badge(x[0]) + '</a>').join('') + '</div>' +
     '<div class="who"><span class="nm"><b>' + esc(ME.p.full_name || ME.user.email) + '</b></span>' + (isAdmin() ? '<span class="role">YÖNETİCİ</span>' : isCoach() ? '<span class="role">ANTRENÖR</span>' : '') +
     '<button class="btn sm ghost dk" data-act="mypw">Şifre</button><button class="btn sm ghost dk" data-act="logout">Çıkış</button></div></div><div class="wrap" id="main">' + body + '</div>' +
     '<nav class="bn">' + bot.map(k => { const x = it.find(y => y[0] === k); return '<a href="' + x[1] + '" class="' + (active === k ? 'on' : '') + '">' + ic(k) + '<span>' + SHORT[k] + '</span>' + badge(k) + '</a>'; }).join('') +
-    '<button data-act="menu" class="' + (['tm', 'grp', 'pl', 'act'].indexOf(active) >= 0 && bot.indexOf(active) < 0 ? 'on' : '') + '">' + ic('menu') + '<span>Menü</span>' + (isAdmin() && pendingCount ? '<span class="badge">' + pendingCount + '</span>' : '') + '</button></nav>';
+    '<button data-act="menu" class="' + (['grp', 'pl', 'act'].indexOf(active) >= 0 && bot.indexOf(active) < 0 ? 'on' : '') + '">' + ic('menu') + '<span>Menü</span>' + (isAdmin() && pendingCount ? '<span class="badge">' + pendingCount + '</span>' : '') + '</button></nav>';
   renderBk();
 }
 const standalone = () => (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
@@ -2189,7 +2103,7 @@ window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); DEFER 
 function openMenu() {
   closeDlg();
   const items = [];
-  if (isCoach()) { items.push(['#takimlar', 'Takımlar', 'tm'], ['#gruplar', 'Gruplar', 'grp']); if (isAdmin()) items.push(['#oyuncular', 'Oyuncular' + (pendingCount ? '  (' + pendingCount + ' onay bekliyor)' : ''), 'pl']); items.push(['#aktivite', 'Aktivite', 'act']); }
+  if (isCoach()) { items.push(['#gruplar', 'Gruplar', 'grp']); if (isAdmin()) items.push(['#oyuncular', 'Oyuncular' + (pendingCount ? '  (' + pendingCount + ' onay bekliyor)' : ''), 'pl']); items.push(['#aktivite', 'Aktivite', 'act']); }
   else items.push(['#profil', 'Profilim', 'prof']);
   const d = document.createElement('div'); d.id = 'dlg'; d.className = 'sheetbg';
   d.innerHTML = '<div class="sheet" role="dialog" aria-modal="true"><div class="shw"><b>' + esc(ME.p.full_name || ME.user.email) + '</b>' + (isAdmin() ? ' <span class="role">YÖNETİCİ</span>' : isCoach() ? ' <span class="role">ANTRENÖR</span>' : '') + '</div>' +
@@ -2257,7 +2171,7 @@ document.addEventListener('click', async e => {
   const a = t.closest('[data-act]');
   if (a) {
     const act = a.getAttribute('data-act');
-    if (act === 'logout') { closeDlg(); stopTracking(); stopClip(); history.replaceState(null, '', location.pathname); [MC, RC, PD].forEach(o => { for (const k in o) delete o[k]; }); idbClear(); SEEN = null; ODEV_N = 0; BASKET = []; if ($('bkbar')) $('bkbar').remove(); await sb.auth.signOut(); return; }
+    if (act === 'logout') { closeDlg(); stopTracking(); stopClip(); history.replaceState(null, '', location.pathname); [MC, RC, PD].forEach(o => { for (const k in o) delete o[k]; }); idbClear(); ODEV_N = 0; BASKET = []; try { localStorage.removeItem('mv_last'); } catch (x) {} if ($('bkbar')) $('bkbar').remove(); await sb.auth.signOut(); return; }
     if (act === 'menu') { openMenu(); return; }
     if (act === 'install') { installApp(); return; }
     if (act === 'share') { shareClip(); return; }
@@ -2274,6 +2188,7 @@ document.addEventListener('click', async e => {
       return;
     }
     if (act === 'reload') { location.reload(); return; }
+    if (act === 'eye') { const i = $('lPass'); if (i) { const show = i.type === 'password'; i.type = show ? 'text' : 'password'; a.innerHTML = show ? LGI.eyeOff : LGI.eye; a.setAttribute('aria-label', show ? 'Şifreyi gizle' : 'Şifreyi göster'); i.focus(); } return; }
     if (act === 'forgot') { const f = $('fg'); if (f) f.style.display = f.style.display === 'block' ? 'none' : 'block'; return; }
     if (act === 'mypw') { myPasswordDialog(); return; }
     if (act === 'printrep') { window.print(); return; }
@@ -2299,7 +2214,6 @@ document.addEventListener('click', async e => {
       return;
     }
     const mid = $('tb') && $('tb').dataset.mid, M = mid && MC[mid];
-    if (act === 'repdvw' && M) { $('fDvw2').click(); return; }
     if (act === 'saveyt' && M) {
       const y = ytId($('aYt').value); if (y === undefined) { toast('YouTube linki anlaşılamadı'); return; }
       const { error } = await sb.from('matches').update({ youtube_id: y || null }).eq('id', mid);
@@ -2319,14 +2233,12 @@ document.addEventListener('click', async e => {
     return;
   }
   const hf = t.closest('[data-hf]'); if (hf) { HF = hf.getAttribute('data-hf'); viewHome(); return; }
-  const tf = t.closest('[data-tf]'); if (tf) { TF = tf.getAttribute('data-tf'); route(); return; }
-  const trk = t.closest('[data-trk]'); if (trk) { AN.opp = trk.getAttribute('data-trk'); AN.g = TF && TF !== '-' ? TF : ''; location.hash = '#analiz/rakip'; return; }
   const ang = t.closest('[data-ang]'); if (ang) { AN.g = ang.getAttribute('data-ang'); viewAnaliz(AN.tab); return; }
-  if (t.closest('[data-anall]') || t.closest('[data-annone]')) { const on = !!t.closest('[data-anall]'); (AN.P || []).filter(x => AN.tab !== 'sezon' || !isRakip(x.m)).forEach(x => { if (on) delete AN.off[x.m.id]; else AN.off[x.m.id] = true; }); viewAnaliz(AN.tab); return; }
+  if (t.closest('[data-anall]') || t.closest('[data-annone]')) { const on = !!t.closest('[data-anall]'); (AN.P || []).forEach(x => { if (on) delete AN.off[x.m.id]; else AN.off[x.m.id] = true; }); viewAnaliz(AN.tab); return; }
   const anph = t.closest('[data-anph]'); if (anph) { AN.ph = anph.getAttribute('data-anph'); renderRakip(); return; }
-  const anpl = t.closest('[data-anpl]'); if (anpl) { AN.pl = anpl.getAttribute('data-anpl'); renderRakip(); const c = $('anAtk'); if (c) c.scrollIntoView({ block: 'start', behavior: 'smooth' }); return; }
   const anq = t.closest('[data-anq]'); if (anq) { AN.q = anq.getAttribute('data-anq'); renderRakip(); return; }
   const paz = t.closest('[data-paz]'); if (paz) { PROF.az = paz.getAttribute('data-paz'); renderProfile(); return; }
+  const ofb = t.closest('[data-of]'); if (ofb) { const v = ofb.getAttribute('data-of'), m = v[0], o = v[1], H = PROF.hide[m]; if (H[o]) delete H[o]; else H[o] = 1; renderProfile(); return; }
   const af = t.closest('[data-af]'); if (af) { AF = af.getAttribute('data-af'); viewActivity(); return; }
   const go = t.closest('[data-go]'); if (go && !t.closest('a')) { location.hash = go.getAttribute('data-go'); return; }
   const ap = t.closest('[data-ap]'); if (ap) { updProfile(ap.getAttribute('data-ap'), { approved: true }, 'Onaylandı'); return; }
@@ -2370,27 +2282,15 @@ document.addEventListener('click', async e => {
   }
   const it = t.closest('.it'); if (it) playClip(+it.getAttribute('data-i'));
 });
-document.addEventListener('input', e => {
-  const t = e.target;
-  if (t.id === 'tQ') { const q = norm(t.value); document.querySelectorAll('.tcard').forEach(c => { c.style.display = !q || c.getAttribute('data-tq').indexOf(q) >= 0 ? '' : 'none'; }); }
-});
 document.addEventListener('change', async e => {
   const t = e.target;
   if (t.id === 'fDvw' && t.files[0]) { pickDvw(t.files[0]); t.value = ''; return; }
-  if (t.id === 'fDvw2' && t.files[0]) { const f = t.files[0], id = $('tb') && $('tb').dataset.mid; t.value = ''; if (id && MC[id]) replaceDvw(MC[id], f); return; }
   if (t.id === 'nTeam' && NEW) { NEW.team = t.value; return; }
   if (t.id === 'oG') { fillMembers(t.value); return; }
   if (t.name === 'oW') { $('oP').style.display = t.value === 'sel' ? '' : 'none'; return; }
-  if (t.id === 'anOpp') { AN.opp = t.value; AN.pl = ''; renderRakip(); return; }
-  if (t.id === 'anPl') { AN.pl = t.value; renderRakip(); const c = $('anAtk'); if (c) c.scrollIntoView({ block: 'start' }); return; }
+  if (t.id === 'anOpp') { AN.opp = t.value; renderRakip(); return; }
   if (t.hasAttribute('data-anm')) { const id = t.getAttribute('data-anm'); if (t.checked) delete AN.off[id]; else AN.off[id] = true; if (AN.tab === 'rakip') renderRakip(); else viewAnaliz(AN.tab); return; }
   const mid = $('tb') && $('tb').dataset.mid, M = mid && MC[mid];
-  if (t.id === 'aTeam' && M) {
-    const patch = teamPatch(M.d, t.value);
-    const { error } = await sb.from('matches').update(patch).eq('id', mid);
-    if (error) { toast('Kaydedilemedi: ' + errTR(error)); return; }
-    delete MC[mid]; toast(t.value ? 'Bizim takım: ' + t.value : 'Rakip maçı olarak kaydedildi'); route(); return;
-  }
   if (t.id === 'aGroup' && M) {
     const v = t.value || null;
     const { error } = await sb.from('matches').update({ group_id: v }).eq('id', mid);
@@ -2454,6 +2354,9 @@ if (!window.supabase || /BURAYA/.test(SUPABASE_URL + SUPABASE_KEY)) {
   sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
   sb.auth.onAuthStateChange((ev, session) => {
     if (ev === 'TOKEN_REFRESHED' || ev === 'USER_UPDATED') { if (ME && session) ME.user = session.user; return; }
+    // Sekmeye / uygulamaya geri dönünce Supabase aynı kullanıcı için tekrar "SIGNED_IN" gönderiyor.
+    // Aynı kişi zaten içerideyse sayfayı baştan kurma: video, filtreler ve kaydırma yerinde kalsın.
+    if (ev === 'SIGNED_IN' && session && ME && ME.p && ME.p.approved && ME.user && ME.user.id === session.user.id) { ME.user = session.user; return; }
     setTimeout(() => boot(session), 0);
   });
 }
