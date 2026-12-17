@@ -706,8 +706,12 @@ svg .hit:hover path:last-of-type{stroke-width:1.8;stroke-opacity:1}
   .imza small{display:inline;font-size:7px;margin-right:6px}
   .imza b{font-size:13px;padding:0 4px;border-bottom-width:1px}
 }
+.pm-list{margin-top:14px;border-top:1px solid var(--line);padding-top:10px;max-height:190px;overflow:auto}
+.pm-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--gbg);font-size:13px}
+.pm-row b{color:var(--navy)}
+.pm-row span{color:var(--mut)}
 #dlg{position:fixed;inset:0;background:rgba(28,34,48,.6);display:flex;align-items:center;justify-content:center;z-index:40;padding:16px}
-.dlg{background:#fff;max-width:440px;width:100%;padding:18px 20px;box-shadow:0 8px 30px rgba(0,0,0,.3)}
+.dlg{background:#fff;max-width:460px;width:100%;padding:20px 22px;border-radius:14px;box-shadow:0 16px 40px rgba(15,23,42,.32)}
 .lnk{border:0;background:none;color:var(--navy);text-decoration:underline;cursor:pointer;font-size:13px;padding:0;margin-top:12px}
 .fg{display:none;margin-top:10px;background:var(--gbg);border-left:4px solid var(--red);padding:10px 12px;font-size:13.5px;line-height:1.5}
 #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-left:5px solid var(--red);font-size:14px;box-shadow:0 3px 10px rgba(0,0,0,.3);display:none;z-index:30;max-width:90%}
@@ -746,7 +750,10 @@ const P = x => { const v = Math.round(Math.abs(x) * 100 + 1e-9); return (x < 0 &
 const pc = (n, d) => d ? P(n / d) : '–';
 const mmss = t => { t = Math.max(0, Math.round(t)); const h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), s = t % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(s).padStart(2, '0'); };
 const fdate = iso => { const p = (iso || '').split('-'); return p.length === 3 ? p[2] + '.' + p[1] + '.' + p[0] : ''; };
-const norm = s => (s || '').toLocaleUpperCase('tr-TR').replace(/[ÇĞİIÖŞÜÂÎÛ]/g, c => ({ 'Ç': 'C', 'Ğ': 'G', 'İ': 'I', 'I': 'I', 'Ö': 'O', 'Ş': 'S', 'Ü': 'U', 'Â': 'A', 'Î': 'I', 'Û': 'U' }[c])).replace(/[^A-Z ]/g, ' ').replace(/\s+/g, ' ').trim();
+const norm = s => (s || '')
+  .replace(/Ã§|Ã‡/g, 'C').replace(/ÄŸ|Äž|Ð|ð/g, 'G').replace(/Ä±|Ä°|Ý|ý/g, 'I').replace(/Ã¶|Ã–/g, 'O').replace(/ÅŸ|Åž|Þ|þ/g, 'S').replace(/Ã¼|Ãœ/g, 'U')
+  .toLocaleUpperCase('tr-TR').replace(/[ÇĞİIÖŞÜÂÎÛ]/g, c => ({ 'Ç': 'C', 'Ğ': 'G', 'İ': 'I', 'I': 'I', 'Ö': 'O', 'Ş': 'S', 'Ü': 'U', 'Â': 'A', 'Î': 'I', 'Û': 'U' }[c]))
+  .replace(/[^A-Z ]/g, ' ').replace(/\s+/g, ' ').trim();
 
 const SK = { S: 'Servis', R: 'Karşılama', A: 'Atak', B: 'Blok', D: 'Defans', E: 'Pas', F: 'Free' };
 const SKO = ['S', 'R', 'A', 'B', 'D', 'E', 'F'];
@@ -2240,18 +2247,183 @@ function kaMount(el, ms, team) {
 }
 window.addEventListener('message', e => { if (e.origin === location.origin && e.data && e.data.kaH && $('kaf')) $('kaf').style.height = Math.max(400, e.data.kaH) + 'px'; });
 
+/* oyuncu isim birleştirme (otomatik akıllı eşleştirme + kalıcı manuel birleştirme) */
+function getPMerge() {
+  const v = lsGet('mv_pmerge', null);
+  return (v && v.map && typeof v.map === 'object') ? { map: v.map, names: v.names || {}, labels: v.labels || {}, split: v.split || {} } : { map: {}, names: {}, labels: {}, split: {} };
+}
+function savePMerge(pm) { lsSet('mv_pmerge', pm); }
+function splitPairKey(a, b) { return a < b ? a + '||' + b : b + '||' + a; }
+function isSplitFrom(sk, qKeys, splitMap) {
+  if (!splitMap) return false;
+  for (const k in qKeys) if (splitMap[splitPairKey(sk, k)]) return true;
+  return false;
+}
+function resolvePM(k, map) {
+  let cur = k; const seen = {};
+  while (map[cur] && !seen[cur]) { seen[cur] = 1; cur = map[cur]; }
+  return cur;
+}
+function pWords(s) {
+  const seen = {}, out = [];
+  norm(s).split(' ').filter(Boolean).forEach(w => { if (!seen[w]) { seen[w] = 1; out.push(w); } });
+  return out;
+}
+function sortedPKey(s) { return pWords(s).slice().sort().join(' '); }
+function levDist(a, b) {
+  if (a === b) return 0;
+  const la = a.length, lb = b.length;
+  if (Math.abs(la - lb) > 2) return 3;
+  const dp = Array.from({ length: lb + 1 }, (_, j) => j);
+  for (let i = 1; i <= la; i++) {
+    let prev = dp[0]; dp[0] = i;
+    for (let j = 1; j <= lb; j++) {
+      const tmp = dp[j];
+      dp[j] = a[i - 1] === b[j - 1] ? prev : 1 + Math.min(prev, dp[j], dp[j - 1]);
+      prev = tmp;
+    }
+  }
+  return dp[lb];
+}
+function cleanDispName(a, b) {
+  const bad = s => /[ÞÐÝþðýÃÄÅ]/.test(s || '');
+  if (!a) return b; if (!b) return a;
+  if (bad(a) && !bad(b)) return b;
+  if (!bad(a) && bad(b)) return a;
+  return b.length > a.length ? b : a;
+}
+function samePlayerFuzzy(w1, w2, sameNum) {
+  if (!w1.length || !w2.length) return false;
+  const s1 = w1.slice().sort(), s2 = w2.slice().sort();
+  if (s1.join(' ') === s2.join(' ')) return true;
+  const sh = s1.length <= s2.length ? s1 : s2, lo = s1.length <= s2.length ? s2 : s1;
+  // 1) Alt küme (ikinci isim veya aynı formada tek soyad)
+  if ((sh.length >= 2 || (sameNum && sh[0].length >= 3)) && sh.every(w => lo.indexOf(w) >= 0)) return true;
+  // 2) Ortak soyad (>=3 harf) + baş harf kısaltması (ör. YILMAZ A <-> YILMAZ AHMET)
+  const shared = sh.filter(w => w.length >= 3 && lo.indexOf(w) >= 0);
+  if (shared.length && sh.length >= 2 && lo.length >= 2) {
+    const r1 = sh.filter(w => shared.indexOf(w) < 0), r2 = lo.filter(w => shared.indexOf(w) < 0);
+    if (r1.length === 1 && r2.length >= 1) {
+      const a = r1[0], b = r2[0];
+      if ((a.length === 1 && b.startsWith(a)) || (b.length === 1 && a.startsWith(b))) return true;
+      if (a.length >= 4 && b.length >= 4 && levDist(a, b) <= 1) return true;
+    }
+  }
+  // 3) Aynı forma numarasında 1-2 harf yazım/boşluk farkı (ör. MUHAMMED <-> MUHAMMET, EFEKAN <-> EFE CAN)
+  if (sameNum) {
+    const c1 = s1.join(''), c2 = s2.join('');
+    const maxD = Math.min(c1.length, c2.length) >= 6 ? 2 : 1;
+    if (Math.min(c1.length, c2.length) >= 4 && levDist(c1, c2) <= maxD) return true;
+  }
+  return false;
+}
+function findSeasonSlot(PL, p, rawName, pm, seenInMatch, autoLog) {
+  const sk = sortedPKey(rawName) || ('#' + p.f);
+  const mk = resolvePM(sk, pm.map);
+  if (PL[mk]) {
+    const q = PL[mk];
+    q.keys[sk] = 1; q.fs[p.f] = 1;
+    if (!pm.names[q.id]) q.name = cleanDispName(q.name, rawName);
+    return q;
+  }
+  if (mk === sk) {
+    const w = pWords(rawName);
+    let hit = null;
+    for (const id in PL) {
+      if (seenInMatch[id]) continue;
+      const q = PL[id];
+      if (isSplitFrom(sk, q.keys, pm.split)) continue;
+      if (samePlayerFuzzy(w, q.words, !!q.fs[p.f])) { hit = q; break; }
+    }
+    if (hit) {
+      if (autoLog && !hit.keys[sk]) {
+        const pk = splitPairKey(sk, hit.id);
+        if (!autoLog[pk]) autoLog[pk] = { fromKey: sk, fromName: rawName, toKey: hit.id, toName: hit.name };
+      }
+      hit.keys[sk] = 1; hit.fs[p.f] = 1;
+      if (w.length > hit.words.length) hit.words = w;
+      if (!pm.names[hit.id]) hit.name = cleanDispName(hit.name, rawName);
+      return hit;
+    }
+  }
+  const q = PL[mk] = { id: mk, f: p.f, fs: { [p.f]: 1 }, keys: { [sk]: 1, [mk]: 1 }, words: pWords(rawName), name: pm.names[mk] || rawName, lib: false, mp: 0, sp: 0, s: blankStat() };
+  return q;
+}
+function refreshSeasonView() {
+  if (AN.tab !== 'sezon' || !AN.P || !$('anb')) return;
+  const sel = AN.P.filter(x => !AN.off[x.m.id]);
+  $('anb').innerHTML = sel.length ? seasonHTML(sel) : '<div class="card empty">Maç seç.</div>';
+}
+function openPMergeDialog() {
+  const pls = AN.lastPls || [];
+  const autoList = AN.autoMerges || [];
+  const pm = getPMerge();
+  const entries = Object.keys(pm.map);
+  const splits = Object.keys(pm.split || {});
+  const opts = pls.map(p => '<option value="' + esc(p.id) + '">#' + p.f + ' ' + esc(p.name) + ' (' + p.mp + ' maç)</option>').join('');
+  const autoHtml = autoList.length
+    ? '<div class="pm-list"><div class="lbl" style="margin-bottom:4px">OTOMATİK BİRLEŞENLER (' + autoList.length + ')</div>' +
+      autoList.map(a => '<div class="pm-row"><div><span>' + esc(a.fromName) + '</span> → <b>' + esc(a.toName) + '</b></div><button type="button" class="btn sm ghost" data-split="' + esc(a.fromKey) + '|' + esc(a.toKey) + '" data-sn="' + esc(a.fromName) + '|' + esc(a.toName) + '">Ayır</button></div>').join('') + '</div>'
+    : '';
+  const savedHtml = entries.length
+    ? '<div class="pm-list"><div class="lbl" style="margin-bottom:4px">KAYITLI BİRLEŞTİRMELER (' + entries.length + ')</div>' +
+      entries.map(k => {
+        const to = resolvePM(k, pm.map);
+        const fromLb = pm.labels[k] || k, toLb = pm.names[to] || to;
+        return '<div class="pm-row"><div><span>' + esc(fromLb) + '</span> → <b>' + esc(toLb) + '</b></div><button type="button" class="btn sm ghost" data-unmerge="' + esc(k) + '">Geri al</button></div>';
+      }).join('') + '</div>'
+    : '';
+  const splitHtml = splits.length
+    ? '<div class="pm-list"><div class="lbl" style="margin-bottom:4px">MANUEL AYRILANLAR (' + splits.length + ')</div>' +
+      splits.map(pk => {
+        const it = pm.split[pk] || {};
+        const lb = (it.a && it.b) ? esc(it.a) + ' ≠ ' + esc(it.b) : esc(pk.replace('||', ' ≠ '));
+        return '<div class="pm-row"><div><span>' + lb + '</span></div><button type="button" class="btn sm ghost" data-unsplit="' + esc(pk) + '">Kaldır</button></div>';
+      }).join('') + '</div>'
+    : '';
+  const body = (pls.length >= 2
+    ? '<div class="mut" style="margin-bottom:10px">Aynı oyuncunun iki farklı yazımını birleştirebilir veya otomatik birleşenleri aşağıdan ayırabilirsin.</div>' +
+      '<label class="f" for="pmKeep">ASIL OYUNCU (KALACAK İSİM)</label><select class="in" id="pmKeep">' + opts + '</select>' +
+      '<label class="f" for="pmDrop">BİRLEŞTİRİLECEK DİĞER KAYIT</label><select class="in" id="pmDrop">' + opts + '</select>'
+    : '<div class="mut">Birleştirilecek en az 2 oyuncu satırı olmalı.</div>') + autoHtml + savedHtml + splitHtml;
+  dialog('İsim birleştir / ayır', body, () => {
+    if (pls.length < 2) return true;
+    const keepId = $('pmKeep').value, dropId = $('pmDrop').value;
+    if (!keepId || !dropId || keepId === dropId) return dErr('Farklı iki oyuncu seç.');
+    const keep = pls.find(p => p.id === keepId), drop = pls.find(p => p.id === dropId);
+    if (!keep || !drop) return dErr('Seçim bulunamadı.');
+    const cur = getPMerge();
+    Object.keys(drop.keys || { [drop.id]: 1 }).forEach(k => {
+      if (k !== keep.id) {
+        cur.map[k] = keep.id; cur.labels[k] = drop.name;
+        delete cur.split[splitPairKey(k, keep.id)];
+      }
+    });
+    cur.names[keep.id] = keep.name;
+    savePMerge(cur);
+    refreshSeasonView();
+    toast(drop.name + ' → ' + keep.name + ' birleştirildi');
+    return true;
+  }, pls.length >= 2 ? 'Birleştir' : 'Tamam');
+  if (pls.length >= 2 && $('pmDrop') && $('pmDrop').options.length > 1) $('pmDrop').selectedIndex = 1;
+}
+
 /* sezon raporu: seçilen maçların DataVolley raporlarının toplamı */
 function seasonHTML(sel) {
-  const PL = {}, TT = { '*': blankStat(), a: blankStat() }, rotd = { '*': {}, a: {} }, per = [], names = {};
+  const pm = getPMerge();
+  const PL = {}, autoLog = {}, TT = { '*': blankStat(), a: blankStat() }, rotd = { '*': {}, a: {} }, per = [], names = {};
   const kz = () => ({ pos: [0, 0, 0, 0], neg: [0, 0, 0, 0], dig: [0, 0, 0, 0] }), kor = { '*': kz(), a: kz() };
   let W = 0, L = 0, sw = 0, sl = 0, ns = 0;
   sel.slice().sort((a, b) => (a.m.match_date || '').localeCompare(b.m.match_date || '')).forEach(x => {
     let r; try { r = repOf(x.m.id, x.text); } catch (e) { return; }
     const s = analizSide(r, x.m), o = s === '*' ? 'a' : '*', n = r.sets.length;
     names[r.T[s].name] = (names[r.T[s].name] || 0) + 1; ns += n;
+    const seenInMatch = {};
     r.R[s].forEach(p => {
       const sp = setsPlayed(p, n), st = r.P[s][p.f]; if (!sp && !st) return;
-      const k = norm(p.last + ' ' + p.first) || '#' + p.f, q = PL[k] = PL[k] || { f: p.f, name: p.last + ' ' + p.first, lib: false, mp: 0, sp: 0, s: blankStat() };
+      const rawName = (p.last + ' ' + p.first).trim() || ('#' + p.f);
+      const q = findSeasonSlot(PL, p, rawName, pm, seenInMatch, autoLog);
+      seenInMatch[q.id] = 1;
       q.f = p.f; q.lib = q.lib || p.lib; q.mp++; q.sp += sp; addStat(q.s, st);
     });
     addStat(TT['*'], r.TT[s]); addStat(TT.a, r.TT[o]);
@@ -2263,8 +2435,11 @@ function seasonHTML(sel) {
   const team = Object.keys(names).sort((a, b) => names[b] - names[a])[0] || '';
   const ds = per.map(p => p.m.match_date).filter(Boolean).sort();
   const R_ = { T: { '*': { name: Object.keys(names).length > 1 ? 'Bizim takım' : team }, a: { name: 'Rakipler' } }, rotd, TT, kor };
-  const pls = Object.values(PL).sort((a, b) => a.f - b.f || a.name.localeCompare(b.name));
-  return '<div class="dvr" id="dvr"><div class="noprint" style="text-align:right;margin-bottom:8px"><button class="btn sm" data-act="printrep">Yazdır / PDF</button></div>' +
+  const pls = Object.values(PL).sort((a, b) => a.f - b.f || a.name.localeCompare(b.name, 'tr'));
+  AN.lastPls = pls;
+  AN.autoMerges = Object.values(autoLog);
+  const mCnt = Object.keys(pm.map).length + Object.keys(pm.split || {}).length;
+  return '<div class="dvr" id="dvr"><div class="noprint" style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-bottom:10px"><button class="btn sm ghost" data-act="pmerge">İsim birleştir / ayır' + (mCnt ? ' (' + mCnt + ')' : '') + '</button><button class="btn sm" data-act="printrep">Yazdır / PDF</button></div>' +
     '<div class="dvh"><div class="dvl"><div class="lg">Sezon Raporu</div><div class="ph">' + esc(AN.g ? gName(AN.g) : 'Tüm gruplar') + '</div><div class="ti">' + esc(Object.keys(names).join(' / ')) + '</div>' +
     '<table class="inf"><tr><td>Tarih</td><td><b>' + (ds.length ? esc(fdate(ds[0])) + (ds.length > 1 ? ' – ' + esc(fdate(ds[ds.length - 1])) : '') : '–') + '</b></td></tr><tr><td>Maç</td><td><b>' + per.length + '</b>  (' + ns + ' set)</td></tr></table></div>' +
     '<div class="dvsc"><div class="tr"><span>Galibiyet – Mağlubiyet</span><b>' + W + ' – ' + L + '</b></div><div class="tr"><span>Set</span><b>' + sw + ' – ' + sl + '</b></div>' +
@@ -2290,7 +2465,8 @@ function rakipData(team) {
   sel.forEach(x => {
     const d = x.d, s = d.home.name === team ? '*' : 'a', o = s === '*' ? 'a' : '*';
     classify(d);
-    const nm = f => d.pl[s][f] || ''; const key = f => norm(nm(f)) || '#' + f;
+    const pm = getPMerge();
+    const nm = f => d.pl[s][f] || ''; const key = f => resolvePM(sortedPKey(nm(f)) || ('#' + f), pm.map);
     d.acts.forEach(a => { if (a.t !== s || a.f <= 0) return; const q = Object.assign({}, a, { key: key(a.f), m: x.m });
       names[q.key] = { f: a.f, name: nm(a.f) };
       if (a.k === 'A') A.push(q); else if (a.k === 'S') Sv.push(q); else if (a.k === 'R') Rc.push(q); });
@@ -2538,6 +2714,7 @@ document.addEventListener('click', async e => {
     if (act === 'forgot') { const f = $('fg'); if (f) f.style.display = f.style.display === 'block' ? 'none' : 'block'; return; }
     if (act === 'mypw') { myPasswordDialog(); return; }
     if (act === 'printrep') { window.print(); return; }
+    if (act === 'pmerge') { openPMergeDialog(); return; }
     if (act === 'home') { location.hash = '#'; route(); return; }
     if (act === 'pickdvw') { $('fDvw').click(); return; }
     if (act === 'cancelnew') { NEW = null; $('main').firstElementChild.outerHTML = newMatchCard(); return; }
@@ -2577,6 +2754,27 @@ document.addEventListener('click', async e => {
       return;
     }
     return;
+  }
+  const spl = t.closest('[data-split]');
+  if (spl) {
+    const [k1, k2] = spl.getAttribute('data-split').split('|');
+    const [n1, n2] = (spl.getAttribute('data-sn') || '').split('|');
+    const pm = getPMerge();
+    pm.split[splitPairKey(k1, k2)] = { a: n1 || k1, b: n2 || k2 };
+    savePMerge(pm);
+    refreshSeasonView(); openPMergeDialog(); toast('İsimler ayrıldı'); return;
+  }
+  const uspl = t.closest('[data-unsplit]');
+  if (uspl) {
+    const pk = uspl.getAttribute('data-unsplit'), pm = getPMerge();
+    delete pm.split[pk]; savePMerge(pm);
+    refreshSeasonView(); openPMergeDialog(); toast('Ayırma kuralı kaldırıldı'); return;
+  }
+  const unm = t.closest('[data-unmerge]');
+  if (unm) {
+    const k = unm.getAttribute('data-unmerge'), pm = getPMerge();
+    delete pm.map[k]; delete pm.labels[k]; savePMerge(pm);
+    refreshSeasonView(); openPMergeDialog(); toast('Birleştirme geri alındı'); return;
   }
   const hf = t.closest('[data-hf]'); if (hf) { HF = hf.getAttribute('data-hf'); renderHome(); return; }
   const ht = t.closest('[data-ht]'); if (ht) { const k = ht.getAttribute('data-ht'); if (!k) HT = []; else { const i = HT.indexOf(k); if (i >= 0) HT.splice(i, 1); else HT.push(k); } renderHome(); return; }
