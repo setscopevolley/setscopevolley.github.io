@@ -10,9 +10,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="TVF Video">
+<meta name="apple-mobile-web-app-title" content="TVF ANALYSIS">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>TVF Maç Video</title>
+<title>TVF ANALYSIS</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -363,6 +363,19 @@ details.adv>div,details.adv>.two{margin-bottom:8px}
 .hm-chips .chip.on{background:#0F172A;border-color:#0F172A;color:#fff;box-shadow:0 6px 14px -6px rgba(15,23,42,.45)}
 .hm-chips .chip.on::before{content:"";width:6px;height:6px;border-radius:50%;background:#E11D48;flex:none}
 .hm-chips .chip.on small{background:rgba(255,255,255,.16);color:#E2E8F0}
+.tm-bar{display:flex;align-items:flex-start;gap:10px;background:#F8FAFC;border:1px solid #E6ECF4;border-radius:14px;padding:10px 12px;margin-bottom:18px}
+.tm-lbl{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.07em;color:#64748B;padding:7px 2px 0;white-space:nowrap;flex:none}
+.tm-lbl em{font-style:normal;background:#FEF2F4;border:1px solid #F9CFD7;color:#C8102E;font-size:10.5px;padding:1px 7px;border-radius:99px;letter-spacing:0}
+.tm-chips{display:flex;flex-wrap:wrap;gap:6px;flex:1;min-width:0}
+.tchip{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:9px;border:1px solid #DCE3ED;background:#fff;color:#334155;font:600 12.5px/1.2 inherit;cursor:pointer;transition:all .15s;white-space:nowrap}
+.tchip:hover{border-color:#CBD5E1;background:#F1F5F9;color:#0F172A}
+.tchip small{background:#EDF2F7;color:#475569;font-size:11px;font-weight:700;padding:1px 6px;border-radius:6px}
+.tchip.on{background:#0F172A;border-color:#0F172A;color:#fff;box-shadow:0 4px 12px -4px rgba(15,23,42,.45)}
+.tchip.on::before{content:"";width:6px;height:6px;border-radius:50%;background:#E11D48;flex:none}
+.tchip.on small{background:rgba(255,255,255,.18);color:#E2E8F0}
+.tchip.sel{background:linear-gradient(180deg,#E31C45 0%,#C40F34 100%);border-color:#C40F34;color:#fff;box-shadow:0 6px 14px -6px rgba(217,22,54,.6)}
+.tchip.sel::before{content:"✓";font-size:11px;font-weight:800;line-height:1}
+.tchip.sel small{background:rgba(255,255,255,.22);color:#fff}
 .mlist2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .mc2{background:#fff;border:1px solid #E4E9F2;box-shadow:0 10px 26px -12px rgba(15,23,42,.12),0 2px 5px rgba(15,23,42,.04);cursor:pointer;overflow:hidden;border-radius:16px;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;display:flex;flex-direction:column;font-family:"Inter","Segoe UI",-apple-system,BlinkMacSystemFont,sans-serif}
 .mc2:hover{transform:translateY(-4px);border-color:#CFD8E6;box-shadow:0 20px 36px -14px rgba(15,23,42,.22)}
@@ -545,6 +558,11 @@ table.t tr.tot td{background:var(--gbg);font-weight:700;border-top:2px solid var
   .hm-chips::-webkit-scrollbar{display:none}
   .hm-chips .chip{flex:0 0 auto;white-space:nowrap;padding:7px 12px;border-radius:9px;border-color:transparent;background:transparent;font-size:12.5px}
   .hm-chips .chip.on{background:#0F172A;border-color:#0F172A;color:#fff}
+  .tm-bar{flex-direction:column;align-items:stretch;gap:7px;padding:9px 10px;border-radius:12px;margin-bottom:14px}
+  .tm-lbl{padding:0 2px}
+  .tm-chips{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
+  .tm-chips::-webkit-scrollbar{display:none}
+  .tchip{flex:0 0 auto;padding:7px 12px;font-size:12.5px}
   .bn{display:flex;align-items:stretch;gap:4px;position:fixed;left:0;right:0;bottom:0;z-index:40;background:linear-gradient(90deg,rgba(13,20,37,.97) 0%,rgba(20,30,54,.97) 55%,rgba(26,23,45,.97) 100%);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.1);box-shadow:0 -8px 26px rgba(9,15,30,.32);padding:6px 8px calc(6px + env(safe-area-inset-bottom));font-family:"Inter","Segoe UI",-apple-system,BlinkMacSystemFont,sans-serif}
   .bn::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1.5px;background:linear-gradient(90deg,transparent 0%,rgba(217,22,54,.65) 20%,rgba(255,255,255,.15) 60%,transparent 100%);pointer-events:none}
   .bn a,.bn button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:48px;padding:5px 2px;border-radius:12px;border:1px solid transparent;color:#94A3B8;text-decoration:none;font:inherit;font-size:10.5px;font-weight:600;background:none;cursor:pointer;position:relative;transition:background .15s,color .15s,border-color .15s}
@@ -855,6 +873,68 @@ async function loadPending() {
   const { data } = await sb.from('profiles').select('id').eq('approved', false);
   pendingCount = (data || []).length;
 }
+let HOME_DATA = null;
+function teamKey(s) {
+  return String(s || '').trim().replace(/\s+/g, ' ').toLocaleUpperCase('tr-TR');
+}
+function matchTeams(m) {
+  const raw = String(m.title || '').trim();
+  let parts = raw.split(/\s*[–—]\s*|\s+-\s+/).map(s => s.trim()).filter(Boolean);
+  if (!parts.length && m.team_name) parts = [String(m.team_name).trim()];
+  const out = [], seen = {};
+  parts.forEach(p => { const k = teamKey(p); if (k && !seen[k]) { seen[k] = 1; out.push([k, p]); } });
+  return out;
+}
+function buildTeamBar(list) {
+  const map = {};
+  list.forEach(m => {
+    matchTeams(m).forEach(([k, name]) => {
+      if (!map[k]) map[k] = { key: k, name, count: 0 };
+      map[k].count++;
+    });
+  });
+  HT = HT.filter(k => map[k]);
+  const teams = Object.values(map).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, 'tr'));
+  if (!teams.length) return '';
+  return '<div class="tm-bar" role="group" aria-label="Takım filtresi">' +
+    '<span class="tm-lbl">TAKIM' + (HT.length ? '<em>' + HT.length + ' seçili</em>' : '') + '</span>' +
+    '<div class="tm-chips">' +
+      '<button type="button" class="tchip' + (!HT.length ? ' on' : '') + '" data-ht="">Tümü<small>' + list.length + '</small></button>' +
+      teams.map(t => '<button type="button" class="tchip' + (HT.indexOf(t.key) >= 0 ? ' sel' : '') + '" data-ht="' + esc(t.key) + '">' + esc(t.name) + '<small>' + t.count + '</small></button>').join('') +
+    '</div></div>';
+}
+function filterByTeams(list) {
+  if (!HT.length) return list;
+  return list.filter(m => matchTeams(m).some(([k]) => HT.indexOf(k) >= 0));
+}
+function renderHome() {
+  if (!HOME_DATA) return viewHome();
+  const { msAll, cnt } = HOME_DATA;
+  if (isCoach()) {
+    if (HF && HF !== '-' && !GR.some(g => g.id === HF)) HF = '';
+    const msGrp = msAll.filter(m => !HF || (HF === '-' ? !m.group_id : m.group_id === HF));
+    const chips = GR.length ? '<div class="hm-chips"><span class="chip' + (!HF ? ' on' : '') + '" data-hf="">Tümü<small>' + msAll.length + '</small></span>' +
+      GR.map(g => '<span class="chip' + (HF === g.id ? ' on' : '') + '" data-hf="' + g.id + '">' + esc(g.name) + '<small>' + msAll.filter(m => m.group_id === g.id).length + '</small></span>').join('') +
+      (isAdmin() ? '<span class="chip' + (HF === '-' ? ' on' : '') + '" data-hf="-">Grupsuz<small>' + msAll.filter(m => !m.group_id).length + '</small></span>' : '') + '</div>' : '';
+    const teamBar = buildTeamBar(msGrp);
+    const ms = filterByTeams(msGrp);
+    shell('home', (isAdmin() ? newMatchCard() : '') + '<div class="hm-card"><div class="hm-hd"><div class="hm-ti"><div class="hm-ti-row"><h2>Maçlar</h2><span class="hm-cnt">' + ms.length + ' maç</span></div><div class="hm-bar"></div></div>' + chips + '</div>' + teamBar + (ms.length ?
+      '<div class="mlist2">' + ms.map(m => matchCard(m, { foot: '<div class="ft"><span>' + (m.group_id ? esc(gName(m.group_id)) : '<i>grupsuz</i>') + ' · ' + cnt(m) + ' oyuncu</span>' +
+        (isAdmin() ? '<a class="btn sm ghost" href="#mac/' + m.id + '/izin">İzinler</a>' : '') + '</div>' })).join('') + '</div>'
+      : '<div class="empty">' + (HT.length ? 'Seçili takımlara ait maç bulunamadı. <button type="button" class="btn sm ghost" style="margin-left:8px" data-ht="">Tümü</button>' : (isAdmin() ? 'Henüz maç yok. Yukarıdan .dvw dosyası seçerek ilk maçı ekle.' : 'Sana atanmış grupta henüz maç yok.')) + '</div>') + '</div>');
+  } else {
+    const teamBar = buildTeamBar(msAll);
+    const ms = filterByTeams(msAll);
+    const secs = GR.map(g => [g.name, ms.filter(m => m.group_id === g.id)]).filter(x => x[1].length);
+    const rest = ms.filter(m => !m.group_id || !GR.some(g => g.id === m.group_id));
+    if (rest.length) secs.push([secs.length ? 'Diğer maçlar' : '', rest]);
+    shell('home', (ODEV_N ? '<a class="obanner" href="#odev"><b>' + ODEV_N + ' ödevin var</b><span>Antrenörünün gönderdiği klipleri izle ›</span></a>' : '') +
+      '<div class="hm-card"><div class="hm-hd"><div class="hm-ti"><div class="hm-ti-row"><h2>Maçlar</h2><span class="hm-cnt">' + ms.length + ' maç</span></div><div class="hm-bar"></div></div></div>' + teamBar +
+      (ms.length ? secs.map((x, idx) => (x[0] ? '<h2 style="margin:' + (idx ? '22px' : '0') + ' 0 12px">' + esc(x[0]) + '<span>' + x[1].length + ' maç</span></h2>' : '') +
+      '<div class="mlist2">' + x[1].map(m => matchCard(m)).join('') + '</div>').join('')
+      : '<div class="empty">' + (HT.length ? 'Seçili takımlara ait maç bulunamadı.' : 'Henüz sana açılmış maç yok. Antrenör maç paylaştığında burada görünecek.') + '</div>') + '</div>');
+  }
+}
 async function viewHome() {
   shell('home', '<div class="empty">Yükleniyor…</div>');
   try {
@@ -863,34 +943,20 @@ async function viewHome() {
     const { data: msAll, error } = await selectMatches();
     if (error) throw error;
     await fillSets(msAll);
+    let cnt = () => 0;
     if (isCoach()) {
       const [{ data: acc }, { data: gm }] = await Promise.all([sb.from('match_access').select('match_id,user_id'), GR_OK ? sb.from('group_members').select('group_id,user_id') : Promise.resolve({ data: [] })]);
       const U = {}; (acc || []).forEach(a => { (U[a.match_id] = U[a.match_id] || new Set()).add(a.user_id); });
       const GM = {}; (gm || []).forEach(x => { (GM[x.group_id] = GM[x.group_id] || []).push(x.user_id); });
-      const cnt = m => { const s = new Set(U[m.id] || []); (GM[m.group_id] || []).forEach(u => s.add(u)); return s.size; };
-      if (HF && HF !== '-' && !GR.some(g => g.id === HF)) HF = '';
-      const ms = msAll.filter(m => !HF || (HF === '-' ? !m.group_id : m.group_id === HF));
-      const chips = GR.length ? '<div class="hm-chips"><span class="chip' + (!HF ? ' on' : '') + '" data-hf="">Tümü<small>' + msAll.length + '</small></span>' +
-        GR.map(g => '<span class="chip' + (HF === g.id ? ' on' : '') + '" data-hf="' + g.id + '">' + esc(g.name) + '<small>' + msAll.filter(m => m.group_id === g.id).length + '</small></span>').join('') +
-        (isAdmin() ? '<span class="chip' + (HF === '-' ? ' on' : '') + '" data-hf="-">Grupsuz<small>' + msAll.filter(m => !m.group_id).length + '</small></span>' : '') + '</div>' : '';
-      shell('home', (isAdmin() ? newMatchCard() : '') + '<div class="hm-card"><div class="hm-hd"><div class="hm-ti"><div class="hm-ti-row"><h2>Maçlar</h2><span class="hm-cnt">' + ms.length + ' maç</span></div><div class="hm-bar"></div></div>' + chips + '</div>' + (ms.length ?
-        '<div class="mlist2">' + ms.map(m => matchCard(m, { foot: '<div class="ft"><span>' + (m.group_id ? esc(gName(m.group_id)) : '<i>grupsuz</i>') + ' · ' + cnt(m) + ' oyuncu</span>' +
-          (isAdmin() ? '<a class="btn sm ghost" href="#mac/' + m.id + '/izin">İzinler</a>' : '') + '</div>' })).join('') + '</div>'
-        : '<div class="empty">' + (isAdmin() ? 'Henüz maç yok. Yukarıdan .dvw dosyası seçerek ilk maçı ekle.' : 'Sana atanmış grupta henüz maç yok.') + '</div>') + '</div>');
-    } else {
-      const secs = GR.map(g => [g.name, msAll.filter(m => m.group_id === g.id)]).filter(x => x[1].length);
-      const rest = msAll.filter(m => !m.group_id || !GR.some(g => g.id === m.group_id));
-      if (rest.length) secs.push([secs.length ? 'Diğer maçlar' : '', rest]);
-      shell('home', (ODEV_N ? '<a class="obanner" href="#odev"><b>' + ODEV_N + ' ödevin var</b><span>Antrenörünün gönderdiği klipleri izle ›</span></a>' : '') +
-        '<div class="hm-card"><div class="hm-hd"><div class="hm-ti"><div class="hm-ti-row"><h2>Maçlarım</h2><span class="hm-cnt">' + msAll.length + ' maç</span></div><div class="hm-bar"></div></div></div>' +
-        (msAll.length ? secs.map((x, idx) => (x[0] ? '<h2 style="margin:' + (idx ? '22px' : '0') + ' 0 12px">' + esc(x[0]) + '<span>' + x[1].length + ' maç</span></h2>' : '') +
-        '<div class="mlist2">' + x[1].map(m => matchCard(m)).join('') + '</div>').join('')
-        : '<div class="empty">Henüz sana açılmış maç yok. Antrenör maç paylaştığında burada görünecek.</div>') + '</div>');
+      cnt = m => { const s = new Set(U[m.id] || []); (GM[m.group_id] || []).forEach(u => s.add(u)); return s.size; };
     }
+    HOME_DATA = { msAll, cnt };
+    renderHome();
   } catch (e) { $('main').innerHTML = '<div class="card">Hata: ' + esc(errTR(e)) + '</div>'; }
 }
 let NEW = null;   // yeni maç taslağı
 let HF = '';      // maç listesi grup filtresi
+let HT = [];      // maç listesi seçili takımlar ([] = Tümü)
 let AF = '';      // aktivite grup filtresi
 function newMatchCard() {
   if (!NEW) return '<div class="hero-add">' +
@@ -2245,7 +2311,7 @@ const IC = {
 };
 const ic = k => '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">' + IC[k] + '</svg>';
 function navItems() {
-  const it = [['home', '#', isCoach() ? 'Maçlar' : 'Maçlarım'], ['odev', '#odev', isCoach() ? 'Ödevler' : 'Ödevlerim']];
+  const it = [['home', '#', 'Maçlar'], ['odev', '#odev', isCoach() ? 'Ödevler' : 'Ödevlerim']];
   if (isCoach()) { it.push(['an', '#analiz', 'Analiz']); if (isAdmin()) it.push(['pl', '#oyuncular', 'Oyuncular']); it.push(['grp', '#gruplar', 'Gruplar'], ['act', '#aktivite', 'Aktivite']); }
   else it.push(['prof', '#profil', 'Profilim']);
   return it;
@@ -2264,7 +2330,7 @@ function shell(active, body) {
   const it = navItems(), bot = isCoach() ? ['home', 'odev', 'an', 'act'] : ['home', 'odev', 'prof'];
   const SHORT = { home: 'Maçlar', odev: 'Ödevler', an: 'Analiz', act: 'Aktivite', prof: 'Profil' };
   const nm = ME.p.full_name || ME.user.email;
-  app.innerHTML = '<div class="top"><div class="top-in"><div class="brand" data-act="home">' + TVF_LOGO + '<span class="brand-t"><b>TVF MAÇ VİDEO</b><small>SPOR LİSESİ ANALİZ</small></span></div><div class="nav">' +
+  app.innerHTML = '<div class="top"><div class="top-in"><div class="brand" data-act="home">' + TVF_LOGO + '<span class="brand-t"><b>TVF ANALYSIS</b><small>SPOR LİSESİ</small></span></div><div class="nav">' +
     it.map(x => '<a href="' + x[1] + '" class="' + (active === x[0] ? 'on' : '') + '">' + ic(x[0]) + x[2] + badge(x[0]) + '</a>').join('') + '</div>' +
     '<div class="who"><span class="who-u" data-act="menu" role="button" tabindex="0" aria-label="Menüyü aç"><span class="who-av">' + esc(initialsOf(nm)) + '</span><span class="nm"><b>' + esc(nm) + '</b></span>' + (isAdmin() ? '<span class="role">YÖNETİCİ</span>' : isCoach() ? '<span class="role">ANTRENÖR</span>' : '') + '</span>' +
     '<button class="top-pw" data-act="mypw">' + LGI.lock + 'Şifre</button><button class="top-out" data-act="logout">Çıkış</button></div></div></div><div class="wrap" id="main">' + body + '</div>' +
@@ -2352,7 +2418,7 @@ document.addEventListener('click', async e => {
   const a = t.closest('[data-act]');
   if (a) {
     const act = a.getAttribute('data-act');
-    if (act === 'logout') { closeDlg(); stopTracking(); stopClip(); history.replaceState(null, '', location.pathname); [MC, RC, PD].forEach(o => { for (const k in o) delete o[k]; }); idbClear(); ODEV_N = 0; BASKET = []; try { localStorage.removeItem('mv_last'); } catch (x) {} if ($('bkbar')) $('bkbar').remove(); await sb.auth.signOut(); return; }
+    if (act === 'logout') { closeDlg(); stopTracking(); stopClip(); history.replaceState(null, '', location.pathname); [MC, RC, PD].forEach(o => { for (const k in o) delete o[k]; }); HOME_DATA = null; HT = []; idbClear(); ODEV_N = 0; BASKET = []; try { localStorage.removeItem('mv_last'); } catch (x) {} if ($('bkbar')) $('bkbar').remove(); await sb.auth.signOut(); return; }
     if (act === 'menu') { openMenu(); return; }
     if (act === 'install') { installApp(); return; }
     if (act === 'share') { shareClip(); return; }
@@ -2413,7 +2479,8 @@ document.addEventListener('click', async e => {
     }
     return;
   }
-  const hf = t.closest('[data-hf]'); if (hf) { HF = hf.getAttribute('data-hf'); viewHome(); return; }
+  const hf = t.closest('[data-hf]'); if (hf) { HF = hf.getAttribute('data-hf'); renderHome(); return; }
+  const ht = t.closest('[data-ht]'); if (ht) { const k = ht.getAttribute('data-ht'); if (!k) HT = []; else { const i = HT.indexOf(k); if (i >= 0) HT.splice(i, 1); else HT.push(k); } renderHome(); return; }
   const ang = t.closest('[data-ang]'); if (ang) { AN.g = ang.getAttribute('data-ang'); viewAnaliz(AN.tab); return; }
   if (t.closest('[data-anall]') || t.closest('[data-annone]')) { const on = !!t.closest('[data-anall]'); (AN.P || []).forEach(x => { if (on) delete AN.off[x.m.id]; else AN.off[x.m.id] = true; }); viewAnaliz(AN.tab); return; }
   const anph = t.closest('[data-anph]'); if (anph) { AN.ph = anph.getAttribute('data-anph'); renderRakip(); return; }
