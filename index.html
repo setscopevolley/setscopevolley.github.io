@@ -19,7 +19,7 @@
 :root{--navy:#1C2230;--red:#C8102E;--pink:#F7CDD4;--gbg:#F2F4F7;--txt:#374151;--mut:#6B7280;--lt:#C9CED6;--dk:#374151;--line:#E4E7EC;--sel:#FBE7EA;--ok:#15803D}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:#E6E9EE;color:var(--txt);font:15px/1.45 Bahnschrift,"DIN Alternate","Segoe UI",Arial,sans-serif}
+body{background-color:#EDF1F6;background-image:linear-gradient(135deg,#F3F6FA 0%,#E8EDF4 100%);color:var(--txt);font:15px/1.45 Bahnschrift,"DIN Alternate","Segoe UI",Arial,sans-serif}
 button,input,select{font-family:inherit}
 body{min-height:100vh;display:flex;flex-direction:column}
 #app{flex:1 0 auto}
@@ -72,17 +72,34 @@ body.lgm{background-color:#EDF0F5;background-image:radial-gradient(circle at 22%
   .lgs button{font-size:17px}
 }
 a{color:inherit}
-.top{background:var(--navy);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:10px 18px;position:sticky;top:0;z-index:40;box-shadow:0 2px 6px rgba(0,0,0,.25)}
-.brand{font-weight:700;letter-spacing:.05em;white-space:nowrap;cursor:pointer}
-.brand i{display:inline-block;width:10px;height:10px;background:var(--red);margin-right:8px}
-.nav{display:flex;gap:4px}
-.nav a{color:var(--lt);text-decoration:none;padding:6px 10px;border-radius:3px;font-weight:700;font-size:14px}
-.nav a.on,.nav a:hover{background:#2A3142;color:#fff}
-.nav .badge{background:var(--red);color:#fff;border-radius:9px;padding:0 6px;font-size:11px;margin-left:5px}
-.who{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--lt)}
-.who b{color:#fff}
-.role{background:var(--red);color:#fff;font-size:11px;font-weight:700;padding:1px 7px;border-radius:3px}
-.wrap{max-width:1320px;margin:0 auto;padding:16px}
+.top{background:linear-gradient(90deg,#0D1425 0%,#141E36 55%,#1A172D 100%);color:#fff;position:sticky;top:0;z-index:40;box-shadow:0 6px 22px rgba(9,15,30,.28);border-bottom:1px solid rgba(255,255,255,.08)}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1.5px;background:linear-gradient(90deg,transparent 0%,rgba(217,22,54,.65) 18%,rgba(255,255,255,.14) 60%,transparent 100%);pointer-events:none}
+.top-in{max-width:1440px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:10px 22px;font-family:"Inter","Segoe UI",-apple-system,BlinkMacSystemFont,sans-serif}
+.brand{display:inline-flex;align-items:center;gap:10px;white-space:nowrap;cursor:pointer;margin-right:10px}
+.brand svg{width:32px;height:32px;flex:none}
+.brand-t{display:flex;flex-direction:column;line-height:1.1}
+.brand-t b{font-size:15.5px;font-weight:800;letter-spacing:.03em;color:#fff}
+.brand-t small{font-size:9px;font-weight:600;letter-spacing:.12em;color:#8899B4;margin-top:2px}
+.nav{display:flex;align-items:center;gap:4px}
+.nav a{display:inline-flex;align-items:center;gap:7px;color:#CBD5E1;text-decoration:none;padding:7px 12px;border-radius:10px;font-weight:500;font-size:13.5px;border:1px solid transparent;transition:background .16s,color .16s,border-color .16s}
+.nav a .ic{width:16px;height:16px;stroke-width:1.85;opacity:.75}
+.nav a:hover{background:rgba(255,255,255,.08);color:#fff}
+.nav a:hover .ic{opacity:1}
+.nav a.on{background:rgba(217,22,54,.2);border-color:rgba(225,29,72,.48);color:#fff;font-weight:600}
+.nav a.on .ic{color:#FF4D6D;opacity:1}
+.nav .badge{background:#E11D48;color:#fff;border-radius:99px;padding:1px 6px;font-size:11px;font-weight:700;line-height:1.3;margin-left:2px}
+.who{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:13px;color:#E2E8F0}
+.who-u{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:4px 11px 4px 5px}
+.who-av{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#E11D48,#9F1239);color:#fff;font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;letter-spacing:.02em;flex:none}
+.who b{color:#F1F5F9;font-weight:600}
+.role{background:#D91636;color:#fff;font-size:10px;font-weight:700;letter-spacing:.04em;padding:2px 7px;border-radius:6px}
+.top-pw,.top-out{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:9px;font:600 13px/1 inherit;cursor:pointer;transition:background .15s,border-color .15s,transform .1s}
+.top-pw{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#E2E8F0}
+.top-pw svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.top-pw:hover{background:rgba(255,255,255,.15);color:#fff}
+.top-out{background:#fff;border:1px solid #fff;color:#0F172A;font-weight:700}
+.top-out:hover{background:#F1F5F9}
+.wrap{max-width:1440px;margin:0 auto;padding:20px 22px}
 .card{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.1);padding:16px 18px;margin-bottom:14px}
 h1{font-size:22px;color:var(--navy);margin:0 0 4px}
 h2{font-size:16px;color:var(--navy);margin:0 0 10px;padding-bottom:5px;border-bottom:2.5px solid var(--red);display:flex;align-items:baseline;gap:10px}
@@ -278,28 +295,83 @@ details.adv>div,details.adv>.two{margin-bottom:8px}
 .cmp{margin-top:14px}
 .cmp .lbl{margin-bottom:6px}
 .cmp table.t td{padding:6px 8px}
-/* maç kartları */
-.mlist2{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
-.mc2{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12);cursor:pointer;overflow:hidden;border-radius:6px;transition:transform .15s,box-shadow .15s;display:flex;flex-direction:column}
-.mc2:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(28,34,48,.18)}
-.mc2 .th{position:relative;aspect-ratio:16/9;background:#1C2230 center/cover no-repeat}
-.mc2 .th::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,34,48,.05) 40%,rgba(28,34,48,.72))}
-.mc2 .th.nov{background:repeating-linear-gradient(135deg,#1C2230 0 14px,#232A3A 14px 28px)}
-.mc2 .dt{position:absolute;left:10px;top:9px;z-index:1;background:rgba(28,34,48,.82);color:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:3px}
-.mc2 .pl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;width:48px;height:48px;border-radius:50%;background:rgba(200,16,46,.92);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;padding-left:3px;box-shadow:0 2px 10px rgba(0,0,0,.35);transition:transform .15s}
-.mc2:hover .pl{transform:translate(-50%,-50%) scale(1.1)}
-.mc2 .nv{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;color:var(--lt);font-size:13px}
-.mc2 .rs{position:absolute;right:10px;bottom:8px;z-index:1;font-size:26px;font-weight:700;color:#fff;letter-spacing:.02em;text-shadow:0 1px 4px rgba(0,0,0,.5)}
-.mc2 .rs::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:4px}
-.mc2 .rs.w::before{background:#4ADE80}.mc2 .rs.l::before{background:#F87171}
-.mc2 .bd{padding:10px 12px 12px;flex:1;display:flex;flex-direction:column;gap:6px}
-.mc2 .tt{font-weight:700;color:var(--navy);font-size:15.5px;line-height:1.25}
-.mc2 .ss{display:flex;gap:4px;flex-wrap:wrap}
-.mc2 .ss span{font-size:12px;font-weight:700;padding:1px 6px;border-radius:3px;background:var(--gbg);color:var(--mut)}
-.mc2 .ss span.w{background:#E8F5EC;color:#15803D}
-.mc2 .ft{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:6px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mut)}
-.obanner{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;background:var(--navy);color:#fff;text-decoration:none;padding:12px 16px;border-left:5px solid var(--red);margin-bottom:14px;border-radius:4px}
-.obanner span{color:var(--lt);font-size:13.5px}
+/* ana ekran 3B hero + maç kartları */
+.hero-add{position:relative;border-radius:20px;overflow:hidden;margin-bottom:20px;padding:26px 32px;background:linear-gradient(108deg,#0B1222 0%,#131E36 52%,#3B1026 84%,#5E1128 100%);color:#fff;box-shadow:0 24px 48px -18px rgba(11,18,34,.36),inset 0 0 0 1px rgba(255,255,255,.12);font-family:"Inter","Segoe UI",-apple-system,BlinkMacSystemFont,sans-serif}
+.hero-add .ha-bg{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.hero-add .ha-lines{position:absolute;inset:0;width:100%;height:100%;opacity:.16}
+.hero-add .ha-glow{position:absolute;right:190px;top:50%;width:320px;height:210px;transform:translateY(-50%);background:radial-gradient(circle,rgba(225,29,72,.38) 0%,transparent 70%)}
+.hero-add .ha-stage{position:absolute;right:250px;top:50%;width:240px;height:148px;transform:translateY(-50%);display:flex;align-items:center;justify-content:center}
+.hero-add .ha-ring{position:absolute;width:228px;height:68px;border-radius:50%;border:2px solid rgba(255,59,102,.65);transform:rotate(-19deg);box-shadow:0 0 14px rgba(225,29,72,.55)}
+.hero-add .ha-ring.r2{width:202px;height:56px;border-width:1px;border-color:rgba(255,140,168,.5);box-shadow:none}
+.hero-add .ha-ref{position:absolute;bottom:2px;width:146px;height:22px;border-radius:50%;background:radial-gradient(ellipse,rgba(245,158,11,.38) 0%,rgba(217,22,54,.24) 52%,transparent 75%)}
+.hero-add .ha-ball{position:relative;width:124px;height:124px;object-fit:contain;filter:drop-shadow(0 8px 20px rgba(217,22,54,.42));animation:hafl 6s ease-in-out infinite}
+@keyframes hafl{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@media (prefers-reduced-motion:reduce){.hero-add .ha-ball{animation:none}}
+.hero-add .ha-in{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.hero-add .ha-left{max-width:740px}
+.hero-add .ha-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:7px}
+.hero-add .ha-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(217,22,54,.22);border:1px solid rgba(255,77,109,.45);color:#FDA4AF;font-size:10.5px;font-weight:700;letter-spacing:.06em;padding:3px 10px;border-radius:99px}
+.hero-add .ha-pill i{width:6px;height:6px;border-radius:50%;background:#FF4D6D}
+.hero-add .ha-sub{color:#94A3B8;font-size:12.5px}
+.hero-add h2{border:0;padding:0;margin:0 0 13px;color:#fff;font-size:25px;font-weight:700;letter-spacing:-.01em}
+.hero-add .ha-steps{display:flex;flex-wrap:wrap;gap:9px}
+.hero-add .ha-st{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:10px;padding:6px 13px 6px 8px;font-size:12.5px;color:#E2E8F0;font-weight:500}
+.hero-add .ha-st b{width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-size:11px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.hero-add .ha-st:first-child b{background:#D91636}
+.hero-add .ha-cta{display:inline-flex;align-items:center;gap:9px;height:48px;padding:0 22px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:linear-gradient(180deg,#E61E48 0%,#C40F34 100%);color:#fff;font:700 15px/1 inherit;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 10px 26px -6px rgba(217,22,54,.65);transition:filter .15s,transform .12s,box-shadow .15s;white-space:nowrap}
+.hero-add .ha-cta svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.hero-add .ha-cta:hover{filter:brightness(1.06);transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 14px 30px -6px rgba(217,22,54,.72)}
+.hero-add .ha-cta:active{transform:translateY(1px)}
+.hero-draft{border-radius:20px;border:1px solid #E5EAF2;box-shadow:0 16px 38px -18px rgba(15,23,42,.18);padding:22px 26px;margin-bottom:20px}
+.hm-card{background:#fff;border-radius:22px;border:1px solid #E5EAF2;box-shadow:0 20px 48px -22px rgba(15,23,42,.14),0 2px 8px rgba(15,23,42,.04);padding:24px 26px 26px;margin-bottom:18px;font-family:"Inter","Segoe UI",-apple-system,BlinkMacSystemFont,sans-serif}
+.hm-hd{display:flex;align-items:center;justify-content:space-between;gap:14px 18px;flex-wrap:wrap;padding-bottom:18px;margin-bottom:20px;border-bottom:1px solid #EDF1F7}
+.hm-ti{display:flex;flex-direction:column}
+.hm-ti-row{display:flex;align-items:center;gap:10px}
+.hm-ti h2{margin:0;padding:0;border:0;font-size:21px;font-weight:700;color:#0F172A;letter-spacing:-.01em}
+.hm-cnt{background:#FEF2F4;border:1px solid #F9CFD7;color:#C8102E;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px}
+.hm-bar{width:44px;height:3px;border-radius:99px;background:#D91636;margin-top:6px}
+.hm-chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.hm-chips .chip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:10px;border:1px solid #DCE3ED;background:#F8FAFC;color:#334155;font-size:13px;font-weight:600;cursor:pointer;transition:all .15s}
+.hm-chips .chip:hover{background:#F1F5F9;border-color:#CBD5E1;color:#0F172A}
+.hm-chips .chip small{margin:0;opacity:1;background:#E8EEF6;color:#475569;font-size:11.5px;font-weight:700;padding:1px 7px;border-radius:7px}
+.hm-chips .chip.on{background:#0F172A;border-color:#0F172A;color:#fff;box-shadow:0 6px 14px -6px rgba(15,23,42,.45)}
+.hm-chips .chip.on::before{content:"";width:6px;height:6px;border-radius:50%;background:#E11D48;flex:none}
+.hm-chips .chip.on small{background:rgba(255,255,255,.16);color:#E2E8F0}
+.mlist2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.mc2{background:#fff;border:1px solid #E4E9F2;box-shadow:0 10px 26px -12px rgba(15,23,42,.12),0 2px 5px rgba(15,23,42,.04);cursor:pointer;overflow:hidden;border-radius:16px;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;display:flex;flex-direction:column;font-family:"Inter","Segoe UI",-apple-system,BlinkMacSystemFont,sans-serif}
+.mc2:hover{transform:translateY(-4px);border-color:#CFD8E6;box-shadow:0 20px 36px -14px rgba(15,23,42,.22)}
+.mc2 .th{position:relative;aspect-ratio:16/9;background:#121A2D center/cover no-repeat;overflow:hidden}
+.mc2 .th::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,18,34,.22) 0%,rgba(11,18,34,.06) 44%,rgba(11,18,34,.72) 100%)}
+.mc2 .th.nov{background:repeating-linear-gradient(135deg,#121A2D 0 14px,#19233B 14px 28px)}
+.mc2 .th.nov::after{background:linear-gradient(180deg,rgba(11,18,34,.08),rgba(11,18,34,.45))}
+.mc2 .dt{position:absolute;left:11px;top:11px;z-index:1;background:rgba(12,19,36,.82);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#F8FAFC;font-size:11.5px;font-weight:600;padding:4px 9px;border-radius:8px;letter-spacing:.01em}
+.mc2 .pl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;width:62px;height:62px;border-radius:50%;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.32);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;transition:transform .18s ease,background .18s ease}
+.mc2 .pl i{width:46px;height:46px;border-radius:50%;background:linear-gradient(180deg,#F0224B 0%,#C40F34 100%);color:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:16px;padding-left:3px;box-shadow:0 6px 18px rgba(217,22,54,.55)}
+.mc2:hover .pl{transform:translate(-50%,-50%) scale(1.08);background:rgba(255,255,255,.26)}
+.mc2 .nv{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#CBD5E1;font-size:12.5px;font-weight:600;padding:7px 14px;border-radius:11px;white-space:nowrap}
+.mc2 .nv svg{width:15px;height:15px;fill:none;stroke:#94A3B8;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mc2 .rs{position:absolute;right:11px;bottom:11px;z-index:1;display:inline-flex;align-items:center;gap:6px;background:rgba(12,19,36,.84);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-size:16px;font-weight:700;color:#fff;padding:4px 10px;border-radius:9px;letter-spacing:.02em;line-height:1.1}
+.mc2 .rs::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;flex:none}
+.mc2 .rs.w::before{background:#4ADE80;box-shadow:0 0 8px rgba(74,222,128,.7)}
+.mc2 .rs.l::before{background:#F43F5E;box-shadow:0 0 8px rgba(244,63,94,.7)}
+.mc2 .bd{padding:14px 15px 13px;flex:1;display:flex;flex-direction:column;gap:9px}
+.mc2 .tt{font-weight:700;color:#0F172A;font-size:14px;line-height:1.3;letter-spacing:-.005em}
+.mc2 .ss{display:flex;gap:5px;flex-wrap:wrap}
+.mc2 .ss span{font-size:11.5px;font-weight:600;padding:3px 7px;border-radius:6px;background:#F1F5F9;border:1px solid #E2E8F0;color:#475569}
+.mc2 .ss span.w{background:#ECFDF5;border-color:#A7F3D0;color:#047857;font-weight:700}
+.mc2 .ft{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:10px;border-top:1px solid #F1F5F9;font-size:12px;color:#64748B}
+.mc2 .ft .btn.sm.ghost{border-radius:8px;padding:5px 11px;font-size:12px;font-weight:600;background:#F8FAFC;border-color:#D8E0EB;color:#1E293B;text-decoration:none}
+.mc2 .ft .btn.sm.ghost:hover{background:#0F172A;border-color:#0F172A;color:#fff}
+.obanner{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;background:linear-gradient(108deg,#0D1425,#1E293B);color:#fff;text-decoration:none;padding:14px 18px;border-left:5px solid #D91636;margin-bottom:16px;border-radius:12px;box-shadow:0 10px 24px -12px rgba(15,23,42,.3)}
+.obanner span{color:#CBD5E1;font-size:13.5px}
+@media (max-width:1180px){
+  .mlist2{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .hero-add .ha-stage{right:215px;opacity:.75}
+}
+@media (max-width:940px){
+  .hero-add .ha-stage,.hero-add .ha-glow{display:none}
+  .mlist2{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+}
 /* klip oynatıcı ekleri */
 .cb.rt{min-width:44px;padding:7px 6px}
 .cb.rt.on{background:var(--red);border-color:var(--red);color:#fff}
@@ -400,8 +472,15 @@ table.t tr.tot td{background:var(--gbg);font-weight:700;border-top:2px solid var
   .sv2{grid-template-columns:1fr}
 }
 @media (max-width:760px){
-  .top .nav,.who .btn,.who .role{display:none}
-  .top{padding-left:14px;padding-right:14px}
+  .top .nav,.top-pw,.top-out,.who .role{display:none}
+  .top-in{padding:10px 14px}
+  .brand-t small{display:none}
+  .who-u{padding:3px}
+  .wrap{padding:14px 12px}
+  .hero-add{padding:20px 18px;border-radius:16px}
+  .hero-add h2{font-size:21px}
+  .hero-add .ha-cta{width:100%;justify-content:center}
+  .hm-card{padding:18px 16px;border-radius:18px}
   .bn{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid #D5D9E0;box-shadow:0 -2px 10px rgba(0,0,0,.08);padding-bottom:env(safe-area-inset-bottom)}
   .bn a,.bn button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px 6px;color:var(--mut);text-decoration:none;font:inherit;font-size:11px;font-weight:700;border:0;background:none;cursor:pointer;position:relative}
   .bn .on{color:var(--red)}
@@ -410,13 +489,14 @@ table.t tr.tot td{background:var(--gbg);font-weight:700;border-top:2px solid var
   body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
   #bkbar{bottom:calc(72px + env(safe-area-inset-bottom))}
   #toast{bottom:calc(76px + env(safe-area-inset-bottom))}
-  .mlist2{grid-template-columns:1fr 1fr;gap:10px}
-  .mc2 .rs{font-size:20px}
-  .mc2 .tt{font-size:14px}
-  .mc2 .pl{width:38px;height:38px;font-size:15px}
+  .mlist2{grid-template-columns:1fr 1fr;gap:12px}
+  .mc2 .rs{font-size:14px;padding:3px 8px}
+  .mc2 .tt{font-size:13.5px}
+  .mc2 .pl{width:48px;height:48px}
+  .mc2 .pl i{width:36px;height:36px;font-size:13px}
   .cwrap{grid-template-columns:130px 1fr}
 }
-@media (max-width:420px){ .mlist2{grid-template-columns:1fr} }
+@media (max-width:480px){ .mlist2{grid-template-columns:1fr} }
 @media (max-width:600px){ h2{flex-wrap:wrap;gap:2px 10px} h2 span{font-size:12px} .phd .kp{grid-template-columns:1fr 1fr} }
 /* ===== profil v3: 3B kart, özet, 3B saha ===== */
 .fcw{perspective:1100px;padding:6px 22px 18px 6px}
@@ -470,7 +550,7 @@ svg .hit:hover path:last-of-type{stroke-width:1.8;stroke-opacity:1}
   @page{size:A4 portrait;margin:6mm}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   body{background:#fff}
-  .top,.mh,.mt,.noprint,#toast,.bn,#bkbar,.chips,.anm,#tip{display:none!important}
+  .top,.mh,.mt,.noprint,#toast,.bn,#bkbar,.chips,.anm,#tip,.hero-add{display:none!important}
   body{padding-bottom:0!important}
   .wrap{padding:0;max-width:none}
   .dvr{box-shadow:none;padding:0;font-size:9px}
@@ -716,21 +796,22 @@ async function viewHome() {
       const cnt = m => { const s = new Set(U[m.id] || []); (GM[m.group_id] || []).forEach(u => s.add(u)); return s.size; };
       if (HF && HF !== '-' && !GR.some(g => g.id === HF)) HF = '';
       const ms = msAll.filter(m => !HF || (HF === '-' ? !m.group_id : m.group_id === HF));
-      const chips = GR.length ? '<div class="chips" style="margin-bottom:12px"><span class="chip' + (!HF ? ' on' : '') + '" data-hf="">Tümü<small>' + msAll.length + '</small></span>' +
+      const chips = GR.length ? '<div class="hm-chips"><span class="chip' + (!HF ? ' on' : '') + '" data-hf="">Tümü<small>' + msAll.length + '</small></span>' +
         GR.map(g => '<span class="chip' + (HF === g.id ? ' on' : '') + '" data-hf="' + g.id + '">' + esc(g.name) + '<small>' + msAll.filter(m => m.group_id === g.id).length + '</small></span>').join('') +
         (isAdmin() ? '<span class="chip' + (HF === '-' ? ' on' : '') + '" data-hf="-">Grupsuz<small>' + msAll.filter(m => !m.group_id).length + '</small></span>' : '') + '</div>' : '';
-      shell('home', (isAdmin() ? newMatchCard() : '') + '<div class="card"><h2>Maçlar<span>' + ms.length + ' maç</span></h2>' + chips + (ms.length ?
-        '<div class="mlist2">' + ms.map(m => matchCard(m, { foot: '<div class="ft"><span>' + (m.group_id ? esc(gName(m.group_id)) : '<i>grupsuz</i>') + '  •  ' + cnt(m) + ' oyuncu</span>' +
+      shell('home', (isAdmin() ? newMatchCard() : '') + '<div class="hm-card"><div class="hm-hd"><div class="hm-ti"><div class="hm-ti-row"><h2>Maçlar</h2><span class="hm-cnt">' + ms.length + ' maç</span></div><div class="hm-bar"></div></div>' + chips + '</div>' + (ms.length ?
+        '<div class="mlist2">' + ms.map(m => matchCard(m, { foot: '<div class="ft"><span>' + (m.group_id ? esc(gName(m.group_id)) : '<i>grupsuz</i>') + ' · ' + cnt(m) + ' oyuncu</span>' +
           (isAdmin() ? '<a class="btn sm ghost" href="#mac/' + m.id + '/izin">İzinler</a>' : '') + '</div>' })).join('') + '</div>'
         : '<div class="empty">' + (isAdmin() ? 'Henüz maç yok. Yukarıdan .dvw dosyası seçerek ilk maçı ekle.' : 'Sana atanmış grupta henüz maç yok.') + '</div>') + '</div>');
     } else {
       const secs = GR.map(g => [g.name, msAll.filter(m => m.group_id === g.id)]).filter(x => x[1].length);
       const rest = msAll.filter(m => !m.group_id || !GR.some(g => g.id === m.group_id));
       if (rest.length) secs.push([secs.length ? 'Diğer maçlar' : '', rest]);
-      shell('home', '<h1 style="margin:4px 0 12px">Maçlarım</h1>' + (ODEV_N ? '<a class="obanner" href="#odev"><b>' + ODEV_N + ' ödevin var</b><span>Antrenörünün gönderdiği klipleri izle ›</span></a>' : '') +
-        (msAll.length ? secs.map(x => (x[0] ? '<h2 style="margin-top:14px">' + esc(x[0]) + '<span>' + x[1].length + ' maç</span></h2>' : '') +
+      shell('home', (ODEV_N ? '<a class="obanner" href="#odev"><b>' + ODEV_N + ' ödevin var</b><span>Antrenörünün gönderdiği klipleri izle ›</span></a>' : '') +
+        '<div class="hm-card"><div class="hm-hd"><div class="hm-ti"><div class="hm-ti-row"><h2>Maçlarım</h2><span class="hm-cnt">' + msAll.length + ' maç</span></div><div class="hm-bar"></div></div></div>' +
+        (msAll.length ? secs.map((x, idx) => (x[0] ? '<h2 style="margin:' + (idx ? '22px' : '0') + ' 0 12px">' + esc(x[0]) + '<span>' + x[1].length + ' maç</span></h2>' : '') +
         '<div class="mlist2">' + x[1].map(m => matchCard(m)).join('') + '</div>').join('')
-        : '<div class="card empty">Henüz sana açılmış maç yok. Antrenör maç paylaştığında burada görünecek.</div>'));
+        : '<div class="empty">Henüz sana açılmış maç yok. Antrenör maç paylaştığında burada görünecek.</div>') + '</div>');
     }
   } catch (e) { $('main').innerHTML = '<div class="card">Hata: ' + esc(errTR(e)) + '</div>'; }
 }
@@ -738,10 +819,24 @@ let NEW = null;   // yeni maç taslağı
 let HF = '';      // maç listesi grup filtresi
 let AF = '';      // aktivite grup filtresi
 function newMatchCard() {
-  let h = '<div class="card"><h2>Yeni maç ekle</h2>';
-  if (!NEW) return h + '<div class="row"><div><div class="mut">1) DataVolley .dvw dosyasını seç  •  2) bizim takımı ve YouTube linkini kontrol et  •  3) Kaydet</div></div>' +
-    '<button class="btn red" data-act="pickdvw">.dvw dosyası seç</button></div></div>';
+  if (!NEW) return '<div class="hero-add">' +
+    '<div class="ha-bg" aria-hidden="true">' +
+      '<svg class="ha-lines" viewBox="0 0 1440 160" preserveAspectRatio="none"><line x1="720" y1="160" x2="960" y2="20" stroke="#fff" stroke-width="1.2"/><line x1="860" y1="160" x2="1100" y2="20" stroke="#fff" stroke-width="1.2"/><line x1="1010" y1="160" x2="1250" y2="20" stroke="#fff" stroke-width="1.2"/><line x1="680" y1="120" x2="1400" y2="120" stroke="#fff" stroke-width="1.2"/><line x1="750" y1="74" x2="1400" y2="74" stroke="#fff" stroke-width="1" stroke-dasharray="6 5"/></svg>' +
+      '<div class="ha-glow"></div>' +
+      '<div class="ha-stage"><div class="ha-ref"></div><div class="ha-ring"></div><div class="ha-ring r2"></div><img class="ha-ball" src="mikasa-3d.png" alt="" onerror="this.style.display=\'none\'"></div>' +
+    '</div>' +
+    '<div class="ha-in"><div class="ha-left">' +
+      '<div class="ha-top"><span class="ha-pill"><i></i>DATAVOLLEY İÇE AKTARIM</span><span class="ha-sub">Hızlı maç video &amp; rapor kurulumu</span></div>' +
+      '<h2>Yeni maç ekle</h2>' +
+      '<div class="ha-steps">' +
+        '<span class="ha-st"><b>1</b>DataVolley .dvw dosyasını seç</span>' +
+        '<span class="ha-st"><b>2</b>Bizim takımı ve YouTube linkini kontrol et</span>' +
+        '<span class="ha-st"><b>3</b>Kaydet</span>' +
+      '</div></div>' +
+      '<button class="ha-cta" data-act="pickdvw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>.dvw dosyası seç</button>' +
+    '</div></div>';
   const d = NEW.d, our = NEW.team;
+  let h = '<div class="card hero-draft"><h2>Yeni maç ekle</h2>';
   h += '<div class="mut" style="margin-bottom:6px">' + esc(NEW.file) + '  •  ' + esc(fdate(d.date)) + '  •  ' + d.acts.length + ' kayıt</div>' +
     '<div class="row"><div><label class="f" for="nTeam">BİZİM TAKIM</label><select class="in" id="nTeam">' + [d.home.name, d.away.name].map(n => '<option' + (n === our ? ' selected' : '') + '>' + esc(n) + '</option>').join('') + '</select></div>' +
     '<div><label class="f" for="nTitle">MAÇ ADI</label><input type="text" id="nTitle" value="' + esc(NEW.title) + '"></div></div>' +
@@ -2037,8 +2132,9 @@ function matchCard(m, o) {
   const sc = (m.score || '').split(/[–-]/).map(x => parseInt(x, 10)), ok = sc.length === 2 && !isNaN(sc[0]) && !isNaN(sc[1]), win = ok && sc[0] > sc[1];
   const sets = (m.sets || '').split(/\s+/).filter(x => /^\d+-\d+$/.test(x));
   const yt = m.youtube_id ? encodeURIComponent(m.youtube_id) : '';
+  const dt = fdate(m.match_date);
   return '<div class="mc2" data-go="#mac/' + m.id + '/klip"><div class="th' + (yt ? '' : ' nov') + '"' + (yt ? ' style="background-image:url(https://i.ytimg.com/vi/' + yt + '/mqdefault.jpg)"' : '') + '>' +
-    '<span class="dt">' + esc(fdate(m.match_date)) + '</span>' + (yt ? '<span class="pl" aria-hidden="true">▶</span>' : '<span class="nv">video yok</span>') +
+    (dt ? '<span class="dt">' + esc(dt) + '</span>' : '') + (yt ? '<span class="pl" aria-hidden="true"><i>▶</i></span>' : '<span class="nv"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="13" height="12" rx="2"/><path d="M15 10l6-3v10l-6-3M2 2l20 20"/></svg>video yok</span>') +
     (ok ? '<span class="rs ' + (win ? 'w' : 'l') + '">' + sc[0] + '–' + sc[1] + '</span>' : '') + '</div>' +
     '<div class="bd"><div class="tt">' + esc(m.title) + '</div>' +
     (sets.length ? '<div class="ss">' + sets.map(s => { const q = s.split('-').map(Number); return '<span class="' + (q[0] > q[1] ? 'w' : 'l') + '">' + q[0] + '-' + q[1] + '</span>'; }).join('') + '</div>' : '') +
@@ -2085,14 +2181,20 @@ function badge(k) {
   if (k === 'odev' && !isCoach()) return '<span class="badge obadge"' + (ODEV_N ? '' : ' style="display:none"') + '>' + ODEV_N + '</span>';
   return '';
 }
+const TVF_LOGO = '<svg viewBox="0 0 36 36" aria-hidden="true"><polygon points="18,2 32,10 32,26 18,34 4,26 4,10" fill="#161E33" stroke="#D91636" stroke-width="2.2"/><path d="M18 3v15M5 11l13 7M31 11l-13 7" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M8 15q5 4 5 12" stroke="#D91636" stroke-width="2.2" fill="none"/><path d="M28 15q-5 4-5 12" stroke="#fff" stroke-width="2" fill="none"/><path d="M11 7q7 5 14 0" stroke="#D91636" stroke-width="2.2" fill="none"/></svg>';
+function initialsOf(s) {
+  const p = String(s || '').trim().split(/\s+/).filter(Boolean);
+  return ((p[0] ? p[0][0] : '') + (p[1] ? p[1][0] : (p[0] && p[0][1] ? p[0][1] : ''))).toUpperCase() || 'U';
+}
 function shell(active, body) {
   document.body.classList.remove('lgm');
   const it = navItems(), bot = isCoach() ? ['home', 'odev', 'an', 'act'] : ['home', 'odev', 'prof'];
   const SHORT = { home: 'Maçlar', odev: 'Ödevler', an: 'Analiz', act: 'Aktivite', prof: 'Profil' };
-  app.innerHTML = '<div class="top"><div class="brand" data-act="home"><i></i>TVF MAÇ VİDEO</div><div class="nav">' +
-    it.map(x => '<a href="' + x[1] + '" class="' + (active === x[0] ? 'on' : '') + '">' + x[2] + badge(x[0]) + '</a>').join('') + '</div>' +
-    '<div class="who"><span class="nm"><b>' + esc(ME.p.full_name || ME.user.email) + '</b></span>' + (isAdmin() ? '<span class="role">YÖNETİCİ</span>' : isCoach() ? '<span class="role">ANTRENÖR</span>' : '') +
-    '<button class="btn sm ghost dk" data-act="mypw">Şifre</button><button class="btn sm ghost dk" data-act="logout">Çıkış</button></div></div><div class="wrap" id="main">' + body + '</div>' +
+  const nm = ME.p.full_name || ME.user.email;
+  app.innerHTML = '<div class="top"><div class="top-in"><div class="brand" data-act="home">' + TVF_LOGO + '<span class="brand-t"><b>TVF MAÇ VİDEO</b><small>SPOR LİSESİ ANALİZ</small></span></div><div class="nav">' +
+    it.map(x => '<a href="' + x[1] + '" class="' + (active === x[0] ? 'on' : '') + '">' + ic(x[0]) + x[2] + badge(x[0]) + '</a>').join('') + '</div>' +
+    '<div class="who"><span class="who-u"><span class="who-av">' + esc(initialsOf(nm)) + '</span><span class="nm"><b>' + esc(nm) + '</b></span>' + (isAdmin() ? '<span class="role">YÖNETİCİ</span>' : isCoach() ? '<span class="role">ANTRENÖR</span>' : '') + '</span>' +
+    '<button class="top-pw" data-act="mypw">' + LGI.lock + 'Şifre</button><button class="top-out" data-act="logout">Çıkış</button></div></div></div><div class="wrap" id="main">' + body + '</div>' +
     '<nav class="bn">' + bot.map(k => { const x = it.find(y => y[0] === k); return '<a href="' + x[1] + '" class="' + (active === k ? 'on' : '') + '">' + ic(k) + '<span>' + SHORT[k] + '</span>' + badge(k) + '</a>'; }).join('') +
     '<button data-act="menu" class="' + (['grp', 'pl', 'act'].indexOf(active) >= 0 && bot.indexOf(active) < 0 ? 'on' : '') + '">' + ic('menu') + '<span>Menü</span>' + (isAdmin() && pendingCount ? '<span class="badge">' + pendingCount + '</span>' : '') + '</button></nav>';
   renderBk();
