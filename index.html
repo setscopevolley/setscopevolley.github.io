@@ -1607,7 +1607,7 @@ function repTeam(r, t, M, ns) {
   let h = '<div class="dvt"><table class="dv"><thead><tr><th class="tn" colspan="2">' + esc(tm.name) + (mine ? ' <span class="tg">bizim takım</span>' : '') + '</th>' +
     '<th colspan="' + ns + '" class="sh">Set<br>' + r.sets.map((s, i) => '<span class="' + (r.firstSrv[i + 1] === t ? 'srv' : '') + '">' + (i + 1) + '</span>').join(' ') + '</th>' +
     '<th colspan="3" class="g">SAYI</th><th colspan="3" class="g bl">SERVİS</th><th colspan="4" class="g bl">KARŞILAMA</th><th colspan="5" class="g bl">ATAK</th><th class="g bl">BLOK</th></tr>' +
-    '<tr><th></th><th></th>' + r.sets.map(() => '<th></th>').join('') + '<th>Top</th><th>BP</th><th>K-K</th><th class="bl">Top</th><th>Hata</th><th>As</th><th class="bl">Top</th><th>Hata</th><th>Poz%</th><th>(Mük%)</th>' +
+    '<tr><th></th><th></th>' + r.sets.map(() => '<th></th>').join('') + '<th>Top</th><th>BP</th><th>K-K</th><th class="bl">Top</th><th>Hata</th><th>Ace</th><th class="bl">Top</th><th>Hata</th><th>Poz%</th><th>(Mük%)</th>' +
     '<th class="bl">Top</th><th>Hata</th><th>Blok</th><th>Sayı</th><th>Sayı%</th><th class="bl">Sayı</th></tr></thead><tbody>';
   pl.forEach(p => {
     const s = P_[p.f] || E;
@@ -2229,7 +2229,7 @@ const dvCells = s => '<td class="pt">' + dz(s.pts) + '</td><td>' + dz(s.bp) + '<
   '<td class="bl">' + dz(s.R[0]) + '</td><td>' + dz(s.R[1]) + '</td><td>' + dpc(s.R[2], s.R[0]) + '</td><td class="ex">' + dex(s.R[3], s.R[0]) + '</td>' +
   '<td class="bl">' + dz(s.A[0]) + '</td><td>' + dz(s.A[1]) + '</td><td>' + dz(s.A[2]) + '</td><td>' + dz(s.A[3]) + '</td><td>' + dpc(s.A[3], s.A[0]) + '</td>' +
   '<td class="bl">' + dz(s.B) + '</td>';
-const dvHead2 = '<th>Top</th><th>BP</th><th>K-K</th><th class="bl">Top</th><th>Hata</th><th>As</th><th class="bl">Top</th><th>Hata</th><th>Poz%</th><th>(Mük%)</th><th class="bl">Top</th><th>Hata</th><th>Blok</th><th>Sayı</th><th>Sayı%</th><th class="bl">Sayı</th>';
+const dvHead2 = '<th>Top</th><th>BP</th><th>K-K</th><th class="bl">Top</th><th>Hata</th><th>Ace</th><th class="bl">Top</th><th>Hata</th><th>Poz%</th><th>(Mük%)</th><th class="bl">Top</th><th>Hata</th><th>Blok</th><th>Sayı</th><th>Sayı%</th><th class="bl">Sayı</th>';
 const dvHead1 = '<th colspan="3" class="g">SAYI</th><th colspan="3" class="g bl">SERVİS</th><th colspan="4" class="g bl">KARŞILAMA</th><th colspan="5" class="g bl">ATAK</th><th class="g bl">BLOK</th>';
 const setsPlayed = (p, n) => p.st.filter((v, i) => i < n && v).length;
 const ROLE = { 1: 'Libero', 2: 'Smaçör', 3: 'Pasör çaprazı', 4: 'Orta oyuncu', 5: 'Pasör' };
@@ -2305,10 +2305,10 @@ function cardStats(S, tot, sp, dg) {
   const mp = S.rows.length, role = S.lib ? 1 : S.role;
   const st = {
     MAÇ: mp, SET: sp, SAYI: tot.pts, 'SAYI/SET': sp ? (Math.round(tot.pts / sp * 10) / 10).toString().replace('.', ',') : '–',
-    'ATAK %': pct(tot.A[3], tot.A[0]), 'KARŞ. POZ': pct(tot.R[2], tot.R[0]), 'MÜK %': pct(tot.R[3], tot.R[0]), AS: tot.S[2], BLOK: tot.B, DEFANS: dg[0], KARŞ: tot.R[0]
+    'ATAK %': pct(tot.A[3], tot.A[0]), 'KARŞ. POZ': pct(tot.R[2], tot.R[0]), 'MÜK %': pct(tot.R[3], tot.R[0]), ACE: tot.S[2], BLOK: tot.B, DEFANS: dg[0], KARŞ: tot.R[0]
   };
-  const keys = role === 1 ? ['MAÇ', 'SET', 'KARŞ', 'KARŞ. POZ', 'MÜK %', 'DEFANS'] : role === 5 ? ['MAÇ', 'SET', 'SAYI', 'AS', 'BLOK', 'DEFANS'] : role === 4 ? ['MAÇ', 'SET', 'SAYI', 'ATAK %', 'BLOK', 'AS']
-    : ['MAÇ', 'SAYI', 'SAYI/SET', 'ATAK %', tot.R[0] >= 10 ? 'KARŞ. POZ' : 'BLOK', 'AS'];
+  const keys = role === 1 ? ['MAÇ', 'SET', 'KARŞ', 'KARŞ. POZ', 'MÜK %', 'DEFANS'] : role === 5 ? ['MAÇ', 'SET', 'SAYI', 'ACE', 'BLOK', 'DEFANS'] : role === 4 ? ['MAÇ', 'SET', 'SAYI', 'ATAK %', 'BLOK', 'ACE']
+    : ['MAÇ', 'SAYI', 'SAYI/SET', 'ATAK %', tot.R[0] >= 10 ? 'KARŞ. POZ' : 'BLOK', 'ACE'];
   return keys.map(k => [k, st[k]]);
 }
 function playerCard(name, S, tot, sp, dg, grp) {
@@ -2324,12 +2324,12 @@ function heatCourt(acts, kind, mode, label) {
   const tot = acts.filter(a => a.ez).length;
   return court(kind, z => { const c = cnt[z]; if (!c) return { tip: 'Bölge ' + z + ': yok' };
     const share = Math.round(c.n / tot * 100) + '%';
-    return { big: c.n, lvl: lvlOf(c.n, mx), small: mode === 'S' ? (c.g ? c.g + ' as' : share) : mode === 'A' ? pct(c.g, c.n) + ' sayı' : pct(c.g, c.n) + ' poz',
-      tip: 'Bölge ' + z + ': ' + c.n + (mode === 'S' ? ' servis • ' + c.g + ' as • ' + c.e + ' hata' : mode === 'A' ? ' atak • ' + c.g + ' sayı (' + pct(c.g, c.n) + ')' : ' karşılama • poz ' + pct(c.g, c.n)) + ' • payı ' + share }; }, { label });
+    return { big: c.n, lvl: lvlOf(c.n, mx), small: mode === 'S' ? (c.g ? c.g + ' ace' : share) : mode === 'A' ? pct(c.g, c.n) + ' sayı' : pct(c.g, c.n) + ' poz',
+      tip: 'Bölge ' + z + ': ' + c.n + (mode === 'S' ? ' servis • ' + c.g + ' ace • ' + c.e + ' hata' : mode === 'A' ? ' atak • ' + c.g + ' sayı (' + pct(c.g, c.n) + ')' : ' karşılama • poz ' + pct(c.g, c.n)) + ' • payı ' + share }; }, { label });
 }
 const OUTC = { S: a => a.e === '#' ? 'g' : a.e === '=' ? 'r' : 'n', A: a => a.e === '#' ? 'g' : a.e === '=' ? 'r' : a.e === '/' ? 'o' : 'n', R: a => (a.e === '#' || a.e === '+') ? 'g' : a.e === '=' ? 'r' : (a.e === '-' || a.e === '/') ? 'o' : 'n' };
 const OCOL = { g: '#15803D', r: '#C8102E', o: '#E08A00', n: '#1F3B66' };
-const OLBL = { S: [['g', 'As'], ['n', 'Oyunda'], ['r', 'Hata']], A: [['g', 'Sayı'], ['n', 'Devam'], ['o', 'Blok yedi'], ['r', 'Hata']], R: [['g', 'Pozitif (# +)'], ['n', 'Orta (!)'], ['o', 'Kötü (− /)'], ['r', 'Hata']] };
+const OLBL = { S: [['g', 'Ace'], ['n', 'Oyunda'], ['r', 'Hata']], A: [['g', 'Sayı'], ['n', 'Devam'], ['o', 'Blok yedi'], ['r', 'Hata']], R: [['g', 'Pozitif (# +)'], ['n', 'Orta (!)'], ['o', 'Kötü (− /)'], ['r', 'Hata']] };
 const hrnd = (i, k) => { let x = (Math.imul(i + 1, 2654435761) ^ Math.imul(k + 7, 1597334677)) >>> 0; x ^= x >>> 15; x = Math.imul(x, 2246822519) >>> 0; x ^= x >>> 13; return (x >>> 0) / 4294967296; };
 const HOPP = { '1': [0, 0], '6': [1, 0], '5': [2, 0], '9': [0, 1], '8': [1, 1], '7': [2, 1], '2': [0, 2], '3': [1, 2], '4': [2, 2] };
 const HOWN = { '4': [0, 3], '3': [1, 3], '2': [2, 3], '7': [0, 4], '8': [1, 4], '9': [2, 4], '5': [0, 5], '6': [1, 5], '1': [2, 5] };
@@ -2416,9 +2416,9 @@ function renderProfile() {
   const charts = [['Sayı (maç başına)', rows.map(r => ({ x: xl(r), v: r.s.pts, tip: tp(r) })), false]];
   if (tot.A[0] >= 5) charts.push(['Atak sayı %', rows.map(r => ({ x: xl(r), v: r.s.A[0] >= 3 ? r.s.A[3] / r.s.A[0] : null, tip: tp(r) + '\n' + r.s.A[3] + ' / ' + r.s.A[0] + ' atak' })), true]);
   if (tot.R[0] >= 5) charts.push(['Karşılama poz %', rows.map(r => ({ x: xl(r), v: r.s.R[0] >= 3 ? r.s.R[2] / r.s.R[0] : null, tip: tp(r) + '\n' + r.s.R[0] + ' karşılama' })), true]);
-  if (charts.length < 3 && tot.S[0] >= 5) charts.push(['Servis (as + hatasız %)', rows.map(r => ({ x: xl(r), v: r.s.S[0] ? (r.s.S[0] - r.s.S[1]) / r.s.S[0] : null, tip: tp(r) + '\n' + r.s.S[0] + ' servis • ' + r.s.S[2] + ' as • ' + r.s.S[1] + ' hata' })), true]);
+  if (charts.length < 3 && tot.S[0] >= 5) charts.push(['Servis (ace + hatasız %)', rows.map(r => ({ x: xl(r), v: r.s.S[0] ? (r.s.S[0] - r.s.S[1]) / r.s.S[0] : null, tip: tp(r) + '\n' + r.s.S[0] + ' servis • ' + r.s.S[2] + ' ace • ' + r.s.S[1] + ' hata' })), true]);
   const heats = [], dm = '2';
-  if (srv.length >= 3) heats.push('<div class="hc3"><div class="h">SERVİSLERİN NEREYE GİTTİ<span>' + srv.length + ' servis  •  ' + tot.S[2] + ' as</span></div>' + courtHits(srv, 'S', dm) + '</div>');
+  if (srv.length >= 3) heats.push('<div class="hc3"><div class="h">SERVİSLERİN NEREYE GİTTİ<span>' + srv.length + ' servis  •  ' + tot.S[2] + ' ace</span></div>' + courtHits(srv, 'S', dm) + '</div>');
   if (atkAll.length >= 3) heats.push('<div class="hc3"><div class="h">ATAKLARIN NEREYE GİTTİ<span>' + atk.length + ' atak  •  ' + pct(atk.filter(a => a.e === '#').length, atk.length) + ' sayı</span></div>' +
     '<div class="seg2 full">' + [['all', 'Tümü']].concat(['4', '3', '2', '1', 'P'].filter(g => agc[g]).map(g => [g, g === '1' ? 'Arka' : g === 'P' ? 'Pipe' : g])).map(o => '<button data-paz="' + o[0] + '" class="' + (PROF.az === o[0] ? 'on' : '') + '">' + o[1] + (o[0] === 'all' ? '' : ' <small>' + agc[o[0]] + '</small>') + '</button>').join('') + '</div>' +
     courtHits(atk, 'A', dm) + '</div>');
@@ -2427,7 +2427,7 @@ function renderProfile() {
   $('main').innerHTML = '<div class="phd">' + playerCard(PROF.name, S, tot, sp, dg, grp) + '<div class="psum card"><div class="ph3"><h2>' + esc(PROF.name) + '</h2><span>' + ns + ' maç  •  ' + sp + ' set  •  3B Performans Özeti</span>' + back + '</div>' +
     '<div class="kp3"><div><b>' + tot.pts + '</b><span>TOPLAM SAYI</span></div><div><b>' + (sp ? String(Math.round(tot.pts / sp * 10) / 10).replace('.', ',') : '–') + '</b><span>SET BAŞINA SAYI</span></div>' +
     '<div><b>' + pct(tot.A[3], tot.A[0]) + '</b><span>ATAK SAYI % (' + tot.A[0] + ')</span></div><div><b>' + pct(tot.R[2], tot.R[0]) + '</b><span>KARŞILAMA POZ % (' + tot.R[0] + ')</span></div>' +
-    '<div><b>' + tot.S[2] + ' / ' + tot.S[1] + '</b><span>SERVİS AS / HATA (' + tot.S[0] + ')</span></div><div><b>' + tot.B + '</b><span>BLOK SAYISI</span></div></div>' +
+    '<div><b>' + tot.S[2] + ' / ' + tot.S[1] + '</b><span>SERVİS ACE / HATA (' + tot.S[0] + ')</span></div><div><b>' + tot.B + '</b><span>BLOK SAYISI</span></div></div>' +
     cmpBox(rows) + (S.skipped.length ? '<div class="mut" style="margin-top:8px">' + S.skipped.length + ' maçta forma numarası eşleşmediği için o maçlar hesaba katılmadı.</div>' : '') + '</div></div>' +
     (heats.length ? '<div class="card h3card"><div class="ph3"><h2>Saha Haritası</h2><span>her top bir ok  •  nereden nereye gitti</span></div><div class="hcs3">' + heats.join('') + '</div><div class="h3ft"><span class="mut">' + h3note + '</span></div></div>' : '') +
     '<div class="card"><h2>Maç maç gelişim<span>noktanın üstüne gelince maç görünür</span></h2><div class="lcs">' + charts.map(c => '<div class="lcw"><div class="h">' + c[0] + '</div>' + lineChart(c[1], { pct: c[2], label: c[0] }) + '</div>').join('') + '</div></div>' +
@@ -2525,7 +2525,7 @@ function mostTeam(ms) { const c = {}; ms.forEach(m => { c[m.team_name] = (c[m.te
 
 /* karşılama analizi: ayrı sayfa (analiz.html) çerçeve içinde */
 function kaMount(el, ms, team) {
-  el.innerHTML = '<div class="kaw"><iframe id="kaf" title="Servis karşılama analizi" src="analiz.html?gomulu=1&v=3"></iframe></div>';
+  el.innerHTML = '<div class="kaw"><iframe id="kaf" title="Servis karşılama analizi" src="analiz.html?gomulu=1&v=4"></iframe></div>';
   const fr = $('kaf');
   fr.onload = async () => {
     try {
@@ -2772,7 +2772,7 @@ function seasonHeroHTML(D) {
         '<div class="sr-kpi"><b>' + D.sw + '<em>–</em>' + D.sl + '</b><span>SET SKORU</span></div>' +
         '<div class="sr-kpi"><b><span class="kg">' + attP + '</span></b><span>ATAK SAYI %</span></div>' +
         '<div class="sr-kpi"><b><span class="kb">' + recP + '</span></b><span>KARŞILAMA POZ %</span></div>' +
-        '<div class="sr-kpi"><b><span class="ky">' + tt.S[2] + '</span><em>/</em><span class="kv">' + tt.B + '</span></b><span>AS / BLOK</span></div>' +
+        '<div class="sr-kpi"><b><span class="ky">' + tt.S[2] + '</span><em>/</em><span class="kv">' + tt.B + '</span></b><span>ACE / BLOK</span></div>' +
       '</div></div></div>';
 }
 function srCells(s, isPl) {
@@ -2831,9 +2831,9 @@ function srLeadersHTML(D) {
   const sbTot = topSB ? (topSB.s.S[2] + topSB.s.B) : 0;
   const teamSB = tt.S[2] + tt.B;
   const c4 = (topSB && sbTot > 0)
-    ? card('#7C3AED', '#F5F3FF', '#F5F3FF', '#6D28D9', 'SERVİS & BLOK', '#' + topSB.f, topSB.s.S[2] + ' As · ' + topSB.s.B + ' Blk', topSB.name,
+    ? card('#7C3AED', '#F5F3FF', '#F5F3FF', '#6D28D9', 'SERVİS & BLOK', '#' + topSB.f, topSB.s.S[2] + ' Ace · ' + topSB.s.B + ' Blk', topSB.name,
         sbTot + ' direkt sayı katkısı', teamSB ? (sbTot / teamSB * 220) : 60)
-    : card('#7C3AED', '#F5F3FF', '#F1F5F9', '#64748B', 'SERVİS & BLOK', '', '–', 'Veri yok', 'As / blok kaydı yok', 10);
+    : card('#7C3AED', '#F5F3FF', '#F1F5F9', '#64748B', 'SERVİS & BLOK', '', '–', 'Veri yok', 'Ace / blok kaydı yok', 10);
 
   return '<div class="sr-leaders">' + c1 + c2 + c3 + c4 + '</div>';
 }
@@ -2892,7 +2892,7 @@ function seasonBodyHTML(D) {
       '<div class="sr-hint">← Tüm sütunları görmek için tabloyu sola kaydır →</div>' +
       '<div class="sr-tscroll"><table class="sr-dv"><thead>' +
         '<tr class="sr-gh"><th class="tn" colspan="4">OYUNCU KADROSU</th><th class="bl g-pts" colspan="3">SAYI</th><th class="bl g-srv" colspan="3">SERVİS</th><th class="bl g-rec" colspan="4">KARŞILAMA</th><th class="bl g-att" colspan="5">ATAK</th><th class="bl g-blk">BLOK</th></tr>' +
-        '<tr class="sr-sh"><th>#</th><th class="l">OYUNCU</th><th>MAÇ</th><th>SET</th><th class="bl">Top</th><th>BP</th><th>K-K</th><th class="bl">Top</th><th>Hata</th><th class="c-as">As</th><th class="bl">Top</th><th>Hata</th><th class="c-rp">Poz%</th><th>(Mük%)</th><th class="bl">Top</th><th>Hata</th><th>Blok</th><th>Sayı</th><th class="c-ap">Sayı%</th><th class="bl c-bl">Sayı</th></tr>' +
+        '<tr class="sr-sh"><th>#</th><th class="l">OYUNCU</th><th>MAÇ</th><th>SET</th><th class="bl">Top</th><th>BP</th><th>K-K</th><th class="bl">Top</th><th>Hata</th><th class="c-as">Ace</th><th class="bl">Top</th><th>Hata</th><th class="c-rp">Poz%</th><th>(Mük%)</th><th class="bl">Top</th><th>Hata</th><th>Blok</th><th>Sayı</th><th class="c-ap">Sayı%</th><th class="bl c-bl">Sayı</th></tr>' +
       '</thead><tbody>' +
         D.pls.map(p => '<tr class="sr-pr"><td class="no"><span class="no-b' + (p.lib ? ' lib' : '') + '">' + p.f + '</span></td><td class="nm">' + esc(p.name) + (p.lib ? '<span class="lib-tg">LİBERO</span>' : '') + '</td><td>' + p.mp + '</td><td>' + p.sp + '</td>' + srCells(p.s, true) + '</tr>').join('') +
         '<tr class="tot"><td colspan="2">TAKIM TOPLAMI</td><td>' + D.per.length + '</td><td>' + D.ns + '</td>' + srCells(D.TT['*'], false) + '</tr>' +
@@ -2949,7 +2949,7 @@ function renderRakip() {
   const soR = D.rl.filter(r => r.so), bpR = D.rl.filter(r => !r.so);
   h += '<div class="kp" style="margin-bottom:14px"><div><b>' + D.W + ' – ' + D.L + '</b><span>MAÇ (G – M)</span></div><div><b>' + pct(kill, nA) + '</b><span>ATAK SAYI % (' + nA + ')</span></div>' +
     '<div><b>' + pct(rp, D.Rc.length) + '</b><span>KARŞILAMA POZ % (' + D.Rc.length + ')</span></div><div><b>' + pct(soR.filter(r => r.win).length, soR.length) + '</b><span>SIDE-OUT %</span></div>' +
-    '<div><b>' + pct(bpR.filter(r => r.win).length, bpR.length) + '</b><span>BREAK POINT %</span></div><div><b>' + D.Sv.filter(a => a.e === '#').length + ' / ' + D.Sv.filter(a => a.e === '=').length + '</b><span>SERVİS AS / HATA</span></div></div>';
+    '<div><b>' + pct(bpR.filter(r => r.win).length, bpR.length) + '</b><span>BREAK POINT %</span></div><div><b>' + D.Sv.filter(a => a.e === '#').length + ' / ' + D.Sv.filter(a => a.e === '=').length + '</b><span>SERVİS ACE / HATA</span></div></div>';
   // rotasyon performansı
   h += '<div class="card"><h2>Rotasyon performansı<span>P = pasörün bulunduğu bölge</span></h2><div class="scroll"><table class="t ctr"><tr><th>Rotasyon</th><th>Side-out %</th><th>Karşılama rallisi</th><th>Break point %</th><th>Servis rallisi</th><th>Fark</th></tr>' +
     [1, 6, 5, 4, 3, 2].map(k => { const so = soR.filter(r => r.rot === k), bp = bpR.filter(r => r.rot === k), w = D.rl.filter(r => r.rot === k && r.win).length, l = D.rl.filter(r => r.rot === k && !r.win).length;
@@ -2977,7 +2977,7 @@ function renderRakip() {
     '</div><div class="mut" style="margin-top:6px">Saha rakip hücumcunun bakışıyla çizildi: alttaki file, üstteki 1-6-5 bizim arka bölgelerimiz.</div></div>';
   // servis
   const sv = by(D.Sv);
-  h += '<div class="card"><h2>Servisçiler</h2><div class="sv2"><div class="scroll"><table class="t ctr"><tr><th>Oyuncu</th><th>Servis</th><th>Jump</th><th>Float</th><th>As</th><th>Hata</th><th>En çok attığı yer</th></tr>' +
+  h += '<div class="card"><h2>Servisçiler</h2><div class="sv2"><div class="scroll"><table class="t ctr"><tr><th>Oyuncu</th><th>Servis</th><th>Jump</th><th>Float</th><th>Ace</th><th>Hata</th><th>En çok attığı yer</th></tr>' +
     sv.map(p => { const z = {}; p.a.forEach(a => { if (a.ez) z[a.ez] = (z[a.ez] || 0) + 1; }); const top = Object.keys(z).sort((a, b) => z[b] - z[a]).slice(0, 2);
       return '<tr><td style="text-align:left"><b>#' + p.f + '</b> ' + esc(p.name) + '</td><td><b>' + p.a.length + '</b></td><td>' + p.a.filter(a => a.ty === 'Q').length + '</td><td>' + p.a.filter(a => a.ty === 'M' || a.ty === 'H').length + '</td><td>' + p.a.filter(a => a.e === '#').length + '</td><td>' + p.a.filter(a => a.e === '=').length + '</td><td>' + (top.length ? top.map(t => 'bölge ' + t + ' (' + pct(z[t], p.a.filter(a => a.ez).length) + ')').join(', ') : '–') + '</td></tr>'; }).join('') + '</table></div>' +
     (D.Sv.filter(a => a.ez).length >= 5 ? '<div class="hc"><div class="h">SERVİS YÖNÜ (TAKIM)<span>' + D.Sv.length + ' servis</span></div>' + heatCourt(D.Sv, 'opp', 'S', 'Rakip servis yönü') + '</div>' : '') + '</div></div>';
