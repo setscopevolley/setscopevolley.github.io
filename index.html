@@ -676,12 +676,13 @@ svg .hit:hover path:last-of-type{stroke-width:1.8;stroke-opacity:1}
 .sr-hero .srh-pill i{width:6px;height:6px;border-radius:50%;background:#FF4D6D;flex:none}
 .sr-hero .srh-meta{color:#94A3B8;font-size:12px;font-weight:500}
 .sr-hero h1{margin:0 0 14px;color:#fff;font-size:25px;font-weight:700;letter-spacing:-.015em;line-height:1.2}
-.sr-kpis{display:flex;flex-wrap:wrap;gap:9px}
-.sr-kpi{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:12px;padding:8px 15px;min-width:108px}
-.sr-kpi b{display:block;font-size:18px;font-weight:700;line-height:1.15;color:#fff}
-.sr-kpi b em{font-style:normal;color:#94A3B8;font-size:15px;margin:0 2px}
+.sr-kpis{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+.sr-kpi{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:12px;padding:10px 16px;min-width:112px;max-width:100%}
+.sr-kpi b{display:inline-flex;align-items:baseline;justify-content:center;gap:3px;white-space:nowrap;font-size:19px;font-weight:700;line-height:1.1;color:#fff}
+.sr-kpi b em{font-style:normal;color:#94A3B8;font-size:15px;margin:0 1px}
+.sr-kpi b span{display:inline;margin:0;font-size:inherit;font-weight:inherit;letter-spacing:0;line-height:inherit}
 .sr-kpi b .kg{color:#4ADE80}.sr-kpi b .kr{color:#FB7185}.sr-kpi b .kb{color:#38BDF8}.sr-kpi b .ky{color:#FBBF24}.sr-kpi b .kv{color:#C4B5FD}
-.sr-kpi span{display:block;margin-top:2px;font-size:9.5px;font-weight:700;letter-spacing:.05em;color:#94A3B8}
+.sr-kpi>span{display:block;margin-top:4px;font-size:9.5px;font-weight:700;letter-spacing:.045em;line-height:1.15;color:#94A3B8;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .sr-stage{position:absolute;right:26px;top:50%;transform:translateY(-50%);width:316px;height:152px;z-index:2;pointer-events:none;display:flex;align-items:center;justify-content:center}
 .sr-stage .sr-ring{position:absolute;width:228px;height:62px;border-radius:50%;border:2px solid rgba(255,59,102,.65);transform:rotate(-17deg);box-shadow:0 0 14px rgba(225,29,72,.52)}
 .sr-stage .sr-ring.r2{width:196px;height:48px;border-width:1px;border-color:rgba(255,153,178,.45);box-shadow:none}
@@ -742,11 +743,11 @@ svg .hit:hover path:last-of-type{stroke-width:1.8;stroke-opacity:1}
 .sr-ld::before{content:"";display:block;height:4px;background:var(--ac,#D91636)}
 .sr-ld-in{padding:13px 15px 14px;display:flex;flex-direction:column;flex:1}
 .sr-ld-top{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px}
-.sr-ld-k{font-size:10px;font-weight:700;letter-spacing:.06em;color:var(--ac,#C8102E)}
-.sr-ld-no{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:6px;background:var(--abg,#FEF2F4);color:var(--ac,#C8102E)}
-.sr-ld-v{font-size:22px;font-weight:700;color:#0F172A;line-height:1.15;letter-spacing:-.015em}
+.sr-ld-k{font-size:10px;font-weight:700;letter-spacing:.05em;color:var(--ac,#C8102E);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sr-ld-no{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:6px;background:var(--abg,#FEF2F4);color:var(--ac,#C8102E);flex:none}
+.sr-ld-v{font-size:clamp(17px,1.45vw,22px);font-weight:700;color:#0F172A;line-height:1.15;letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sr-ld-n{font-size:13px;font-weight:600;color:#334155;margin:3px 0 9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sr-ld-sub{display:inline-flex;align-self:flex-start;padding:4px 8px;border-radius:7px;background:var(--sbg,#F1F5F9);color:var(--sfg,#334155);font-size:11px;font-weight:700;margin-bottom:10px}
+.sr-ld-sub{display:inline-block;align-self:flex-start;max-width:100%;padding:4px 8px;border-radius:7px;background:var(--sbg,#F1F5F9);color:var(--sfg,#334155);font-size:11px;font-weight:700;margin-bottom:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sr-ld-bar{margin-top:auto;height:5px;border-radius:99px;background:#F1F5F9;overflow:hidden}
 .sr-ld-bar i{display:block;height:100%;border-radius:99px;background:var(--ac,#D91636)}
 .sr-mcard{background:#fff;border:1px solid #E3E9F2;border-radius:16px;padding:13px 16px;box-shadow:0 16px 34px -18px rgba(15,23,42,.13),0 2px 6px rgba(15,23,42,.04);display:flex;flex-direction:column}
@@ -885,9 +886,9 @@ table.sr-dv tr.ss .kk.p{color:#059669}table.sr-dv tr.ss .kk.n{color:#DC2626}
   .sr-stage .sr-ring{width:92px;height:26px;border-width:1.5px}
   .sr-stage .sr-ring.r2,.sr-stage .sr-ref,.sr-stage .sr-fl,.sr-stage .sr-arc{display:none}
   .sr-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-  .sr-kpi{min-width:0;padding:7px 9px;border-radius:10px}
-  .sr-kpi b{font-size:14.5px}
-  .sr-kpi span{font-size:8.5px}
+  .sr-kpi{min-width:0;padding:8px 6px;border-radius:10px}
+  .sr-kpi b{font-size:15px}
+  .sr-kpi>span{font-size:8px;letter-spacing:.02em;margin-top:3px}
   .an-panel{padding:12px;border-radius:16px;margin-bottom:12px}
   .an-top{flex-direction:column;align-items:stretch;gap:10px}
   .an-tabs{width:100%}
@@ -923,7 +924,7 @@ table.sr-dv tr.ss .kk.p{color:#059669}table.sr-dv tr.ss .kk.n{color:#DC2626}
   .sr-hero{padding:10px 14px;border-radius:10px;margin-bottom:8px;box-shadow:none}
   .sr-hero .srh-in{padding-right:0}.sr-hero .sr-stage{display:none!important}
   .sr-hero h1{font-size:15px;margin-bottom:6px}.sr-hero .srh-meta{font-size:9px}.sr-hero .srh-pill{font-size:8px;padding:1px 7px}
-  .sr-kpis{gap:6px}.sr-kpi{padding:4px 9px;min-width:0;border-radius:7px}.sr-kpi b{font-size:11px}.sr-kpi span{font-size:7px}
+  .sr-kpis{gap:6px}.sr-kpi{padding:4px 9px;min-width:0;border-radius:7px}.sr-kpi b{font-size:11px}.sr-kpi>span{font-size:7px}
   .sr-topgrid{grid-template-columns:1.8fr 1fr;gap:8px;margin-bottom:8px;break-inside:avoid}
   .sr-leaders{grid-template-columns:repeat(4,1fr);gap:6px}
   .sr-ld,.sr-mcard,.sr-tcard,.sr-card,.sr-lgd{box-shadow:none;border-radius:8px}
@@ -2726,7 +2727,7 @@ function computeSeasonData(sel) {
   });
   const team = Object.keys(names).sort((a, b) => names[b] - names[a])[0] || '';
   const ds = per.map(p => p.m.match_date).filter(Boolean).sort();
-  const R_ = { T: { '*': { name: Object.keys(names).length > 1 ? 'Bizim takım' : (team || 'Takım') }, a: { name: 'Rakipler' } }, rotd, TT, kor };
+  const R_ = { T: { '*': { name: Object.keys(names).length > 1 ? 'Bütün Takımlar' : (team || 'Takım') }, a: { name: 'Rakipler' } }, rotd, TT, kor };
   const pls = Object.values(PL).sort((a, b) => a.f - b.f || a.name.localeCompare(b.name, 'tr'));
   AN.lastPls = pls;
   AN.autoMerges = Object.values(autoLog);
@@ -2744,9 +2745,16 @@ function seasonActionsHTML(sd) {
 }
 function seasonHeroHTML(D) {
   const tt = D.TT['*'], kk = tt.pts - tt.lost;
-  const titleName = Object.keys(D.names).length > 1 ? Object.keys(D.names).join(' / ') : (D.team || 'TVF Spor Lisesi');
-  const dateRange = D.ds.length ? fdate(D.ds[0]) + (D.ds.length > 1 ? ' – ' + fdate(D.ds[D.ds.length - 1]) : '') : '';
+  const teamList = Object.keys(D.names);
+  const allTeams = !AN.t.length && teamList.length > 1;
   const grpLbl = AN.g ? gName(AN.g) : 'Tüm gruplar';
+  const heading = allTeams || teamList.length > 1
+    ? 'Bütün Takımlar — Sezon Raporu'
+    : (teamList[0] || 'TVF Spor Lisesi') + ' — Sezon Raporu';
+  const dateRange = D.ds.length ? fdate(D.ds[0]) + (D.ds.length > 1 ? ' – ' + fdate(D.ds[D.ds.length - 1]) : '') : '';
+  const metaParts = [grpLbl];
+  if (dateRange) metaParts.push(dateRange);
+  metaParts.push(D.per.length + ' Maç (' + D.ns + ' Set)');
   const attP = tt.A[0] ? '%' + Math.round(tt.A[3] / tt.A[0] * 100) : '–';
   const recP = tt.R[0] ? '%' + Math.round(tt.R[2] / tt.R[0] * 100) : '–';
   return '<div class="sr-hero">' +
@@ -2757,14 +2765,14 @@ function seasonHeroHTML(D) {
       '<div class="sr-fl f1"><b class="' + (kk >= 0 ? 'pos' : 'neg') + '">' + (kk > 0 ? '+' + kk : kk) + ' K-K</b><span>TAKIM VERİMİ</span></div>' +
       '<div class="sr-fl f2"><b>' + tt.pts + ' SAYI</b><span>SEZON TOPLAMI</span></div></div>' +
     '<div class="srh-in">' +
-      '<div class="srh-top"><span class="srh-pill"><i></i>TVF ANALYSIS · İSTATİSTİK MERKEZİ</span><span class="srh-meta">' + esc(grpLbl) + (dateRange ? '  ·  ' + esc(dateRange) : '') + '  ·  ' + D.per.length + ' Maç (' + D.ns + ' Set)</span></div>' +
-      '<h1>' + esc(titleName) + ' — Sezon Raporu</h1>' +
+      '<div class="srh-top"><span class="srh-pill"><i></i>TVF ANALYSIS · İSTATİSTİK MERKEZİ</span><span class="srh-meta">' + esc(metaParts.join('  ·  ')) + '</span></div>' +
+      '<h1>' + esc(heading) + '</h1>' +
       '<div class="sr-kpis">' +
         '<div class="sr-kpi"><b><span class="kg">' + D.W + '</span><em>–</em><span class="kr">' + D.L + '</span></b><span>GALİBİYET – MAĞL.</span></div>' +
         '<div class="sr-kpi"><b>' + D.sw + '<em>–</em>' + D.sl + '</b><span>SET SKORU</span></div>' +
         '<div class="sr-kpi"><b><span class="kg">' + attP + '</span></b><span>ATAK SAYI %</span></div>' +
         '<div class="sr-kpi"><b><span class="kb">' + recP + '</span></b><span>KARŞILAMA POZ %</span></div>' +
-        '<div class="sr-kpi"><b><span class="ky">' + tt.S[2] + '</span><em>/</em><span class="kv">' + tt.B + '</span></b><span>AS / BLOK SAYISI</span></div>' +
+        '<div class="sr-kpi"><b><span class="ky">' + tt.S[2] + '</span><em>/</em><span class="kv">' + tt.B + '</span></b><span>AS / BLOK</span></div>' +
       '</div></div></div>';
 }
 function srCells(s, isPl) {
