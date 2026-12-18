@@ -399,6 +399,21 @@ details.adv>div,details.adv>.two{margin-bottom:8px}
 .tchip.sel{background:linear-gradient(180deg,#E31C45 0%,#C40F34 100%);border-color:#C40F34;color:#fff;box-shadow:0 6px 14px -6px rgba(217,22,54,.6)}
 .tchip.sel::before{content:"✓";font-size:11px;font-weight:800;line-height:1}
 .tchip.sel small{background:rgba(255,255,255,.22);color:#fff}
+.rr-card .rr-step{display:flex;align-items:center;gap:9px;margin:18px 0 9px;font-size:11.5px;font-weight:700;letter-spacing:.06em;color:#475569}
+.rr-step b{width:22px;height:22px;border-radius:50%;background:#D91636;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:11.5px;flex:none}
+.rr-step .rr-cnt{margin-left:auto;background:#FEF2F4;border:1px solid #F9CFD7;color:#C8102E;border-radius:99px;padding:2px 10px;letter-spacing:0}
+.rr-sel{max-width:560px}
+.rr-modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.rr-mode{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;background:#fff}
+.rr-mode.on{border-color:#D91636;background:#FFF7F8}
+.rr-mode input{accent-color:#D91636;margin-top:3px}
+.rr-mode b{display:block;color:var(--navy);font-size:14px}.rr-mode small{display:block;color:var(--mut);font-size:12px;margin-top:1px}
+.rr-ml{border:1px solid var(--line);border-radius:12px;padding:4px 12px;max-height:340px;overflow:auto}
+.rr-ml.dis{opacity:.6}
+.rr-mlh{display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--gbg)}
+.rr-mlh .lnk{margin:0;color:#C8102E;font-weight:700;text-decoration:none}
+.rr-act{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+@media (max-width:600px){ .rr-modes{grid-template-columns:1fr} }
 .tchip.tmg{border-style:dashed;border-color:#CBD5E1;background:transparent;color:#C8102E}
 .tchip.tmg svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
 .tchip.tmg:hover{background:#FEF2F4;border-color:#F9CFD7;color:#C8102E}
@@ -1375,7 +1390,7 @@ function route() {
   if (h === 'odev') return viewOdevler();
   const od = /^odev\/([\w-]+)$/.exec(h); if (od) return viewOdev(od[1]);
   if (h === 'profil') return viewProfile(ME.p.id);
-  const sz = /^sezon(?:\/([\w-]+))?$/.exec(h); if (sz) { if (isCoach()) { location.hash = '#analiz/sezon'; return; } return viewSeasonPlayer(sz[1]); }
+  if (h === 'sezon') { if (isCoach()) { location.hash = '#analiz/sezon'; return; } return viewSeasonPlayer(); }
   const pf = /^profil\/([\w-]+)$/.exec(h); if (pf && (isCoach() || pf[1] === ME.p.id)) return viewProfile(pf[1]);
   const an = /^analiz(?:\/(\w+))?$/.exec(h); if (an && isCoach()) return viewAnaliz(an[1] || 'sezon');
   if (h === 'oyuncular' && isAdmin()) return viewPlayers();
@@ -1727,6 +1742,7 @@ async function saveNew(btn) {
   btn.disabled = false;
   if (error) { toast('Kaydedilemedi: ' + errTR(error)); return; }
   if ($('nGroup')) lsSet('mv_lastgroup', gid);
+  if (isAdmin()) await autoAddToRules(data.id, d);
   NEW = null; toast(gid ? 'Maç eklendi. "' + gName(gid) + '" grubundaki oyuncular maçı görebilir.' : 'Maç eklendi. Şimdi hangi oyuncuların göreceğini seç.');
   location.hash = '#mac/' + data.id + '/izin';
 }
@@ -1826,21 +1842,13 @@ async function viewGroup(id) {
   const G = {}; (gm || []).forEach(x => { G[x.user_id] = x; });
   const gms = (ms || []).filter(m => m.group_id === id);
   let raCard = '';
-  if (isAdmin()) {   // bu grubun oyuncuları hangi takımların (grupların) sezon raporunu görebilir
-    let { data: ra, error: raErr } = await sb.from('report_access').select('source_group_id,match_ids').eq('group_id', id), mOK = true;
-    if (raErr && /match_ids/.test(raErr.message || '')) { mOK = false; ({ data: ra, error: raErr } = await sb.from('report_access').select('source_group_id').eq('group_id', id)); }
-    if (raErr) raCard = '<div class="card"><h2>Sezon raporu izni</h2><div class="mut">Bu özellik için <b>sezon_raporu_izin.sql</b> dosyasının Supabase\'de çalıştırılması gerekiyor.</div></div>';
-    else {
-      const RA = {}, mmc = {}; (ra || []).forEach(x => { RA[x.source_group_id] = x; }); (ms || []).forEach(m => { if (m.group_id) mmc[m.group_id] = (mmc[m.group_id] || 0) + 1; });
-      GRA = { gid: id, RA, ms: ms || [], mOK };
-      const lbl = x => { const r = RA[x.id], tot = mmc[x.id] || 0; if (!r) return '<span class="mut">izin yok</span>';
-        if (!Array.isArray(r.match_ids)) return '<b>Bütün maçlar</b> (' + tot + ')  <span class="mut">· yeni eklenenler de girer</span>';
-        const ok = (ms || []).filter(m => m.group_id === x.id && r.match_ids.indexOf(m.id) >= 0).length; return '<b>Seçili maçlar</b> (' + ok + ' / ' + tot + ')'; };
-      raCard = '<div class="card"><h2>Sezon raporu izni<span id="raN">' + Object.keys(RA).length + ' takım</span></h2><div class="mut" style="margin-bottom:8px">Bu grubun oyuncuları izin verdiğin takımların sezon raporunu görür (menülerinde <b>Sezon Raporu</b> çıkar). Kutuyu işaretlemek takımın <b>bütün maçlarına</b> izin verir; sadece bazı maçlar için <b>Maçları seç</b>\'e bas. Maçların videoları ve klipleri yine sadece kendi gruplarında görünür.</div>' +
-        '<div class="scroll"><table class="t acc"><tr><th style="width:40px">İzin</th><th>Takım (grup)</th><th>Rapora giren maçlar</th><th></th></tr>' +
-        GR.map(x => '<tr><td><input type="checkbox" class="sw" data-ra="' + x.id + '"' + (RA[x.id] ? ' checked' : '') + '></td><td><b>' + esc(x.name) + '</b>' + (x.id === id ? '  <span class="mut">(kendi takımı)</span>' : '') + '</td>' +
-          '<td>' + lbl(x) + '</td><td style="text-align:right">' + ((mmc[x.id] || 0) ? '<button type="button" class="btn sm ghost" data-ram="' + x.id + '">Maçları seç</button>' : '') + '</td></tr>').join('') + '</table></div></div>';
-    }
+  if (isAdmin()) {   // bu grubun oyuncularına verilen sezon raporu izinleri (özet)
+    const { data: rr, error: rrErr } = await sb.from('report_rules').select('team_name,match_ids,all_matches').eq('group_id', id);
+    raCard = '<div class="card"><h2>Sezon raporu izni<span>' + (rrErr ? '' : (rr || []).length + ' takım') + '</span></h2>' +
+      (rrErr ? '<div class="mut">Bu özellik için <b>sezon_raporu_izin.sql</b> dosyasının Supabase\'de çalıştırılması gerekiyor.</div>'
+        : (rr || []).length ? '<div class="mut" style="margin-bottom:6px">Bu grubun oyuncuları şu takımların sezon raporunu görüyor:</div>' + rr.map(r => '<div class="pm-row"><b>' + esc(r.team_name) + '</b><span>' + (r.all_matches ? 'bütün maçlar' : (r.match_ids || []).length + ' seçili maç') + '</span></div>').join('')
+        : '<div class="mut">Bu grubun oyuncularına henüz sezon raporu izni verilmedi.</div>') +
+      '<div style="margin-top:12px"><button type="button" class="btn red sm" data-rrgo="' + id + '">İzin ver / düzenle  →</button></div></div>';
   }
   let roster = {};
   if (gms.length) { try { const M = await getMatch(gms[0].id); roster = M.d.pl[M.side]; } catch (e) {} }
@@ -2826,6 +2834,7 @@ function renderProfile() {
 /* ---------- analiz (sadece yönetici ve antrenör) ---------- */
 let AN = { g: '', t: [], off: {}, opp: '', ph: 'all', q: 'all', srot: 'all', amode: 'ozet', ahide: {}, smode: 'ozet' };
 const ANT = [['sezon', 'Sezon raporu'], ['karsilama', 'Karşılama analizi'], ['rakip', 'Rakip analizi']];
+const antList = () => ANT.concat(isAdmin() ? [['izin', 'Rapor izinleri']] : []);
 function buildAnalizTeamBar(list) {
   const map = {};
   list.forEach(m => {
@@ -2845,6 +2854,7 @@ function buildAnalizTeamBar(list) {
       tmBtn() + '</div></div>';
 }
 function analizSide(r, m) {
+  if (AN.sideFn) { const s = AN.sideFn(r, m); if (s) return s; }
   if (AN.t && AN.t.length === 1) {
     const k = AN.t[0], mh = teamKeyOf(r.T['*'].name) === k, ma = teamKeyOf(r.T.a.name) === k;
     if (mh && !ma) return '*';
@@ -2866,7 +2876,8 @@ function analizTeamName(sel) {
   return mostTeam(sel.map(x => x.m));
 }
 async function viewAnaliz(tab) {
-  if (!ANT.some(t => t[0] === tab)) tab = 'sezon';
+  if (!antList().some(t => t[0] === tab)) tab = 'sezon';
+  if (tab === 'izin') { AN.tab = tab; return viewRepRules(); }
   shell('an', '<div class="empty">Yükleniyor…</div>');
   await Promise.all([loadGroups(), loadTMerge(), loadPMerge()]);
   const { data: ms, error } = await selectMatches();
@@ -2888,7 +2899,7 @@ async function viewAnaliz(tab) {
   const heroHtml = (tab === 'karsilama' || tab === 'rakip') && P_.length
     ? '<div id="srHero"></div>'
     : '<div id="srHero">' + (sd ? seasonHeroHTML(sd) : miniHero('TVF ANALYSIS · İSTATİSTİK', 'Analiz', 'Sezon raporu · servis karşılama · rakip analizi')) + '</div>';
-  const tabsHtml = '<div class="an-tabs" role="tablist">' + ANT.map(t => '<a href="#analiz/' + t[0] + '" class="' + (t[0] === tab ? 'on' : '') + '">' + t[1] + '</a>').join('') + '</div>';
+  const tabsHtml = '<div class="an-tabs" role="tablist">' + antList().map(t => '<a href="#analiz/' + t[0] + '" class="' + (t[0] === tab ? 'on' : '') + '">' + t[1] + '</a>').join('') + '</div>';
   const actsHtml = tab === 'sezon'
     ? '<div class="an-acts" id="srAct">' + seasonActionsHTML(sd) + '</div>'
     : tab === 'rakip'
@@ -3917,48 +3928,125 @@ function renderRakip() {
   $('anb').innerHTML = h;
 }
 
-/* ---------- yönetici: sezon raporu izni maç maç ---------- */
-let GRA = null;
-function raMatchDialog(src) {
-  if (!GRA) return;
-  if (!GRA.mOK) { toast('Maç maç izin için sezon_raporu_izin.sql dosyasını Supabase\'de yeniden çalıştır'); return; }
-  const r = GRA.RA[src], list = GRA.ms.filter(m => m.group_id === src).sort((a, b) => (b.match_date || '').localeCompare(a.match_date || ''));
-  const all = !r || !Array.isArray(r.match_ids), S = new Set(r && Array.isArray(r.match_ids) ? r.match_ids : list.map(m => m.id));
-  const body = '<div class="mut" style="margin-bottom:8px"><b>' + esc(gName(GRA.gid)) + '</b> oyuncuları <b>' + esc(gName(src)) + '</b> sezon raporunda hangi maçları görsün?</div>' +
-    '<label class="chip" style="display:flex;gap:6px;margin-bottom:6px"><input type="radio" name="raW" value="all"' + (all ? ' checked' : '') + '>Bütün maçlar (sonradan eklenenler de otomatik girer)</label>' +
-    '<label class="chip" style="display:flex;gap:6px"><input type="radio" name="raW" value="sel"' + (all ? '' : ' checked') + '>Sadece seçtiğim maçlar</label>' +
-    '<div class="plist" id="raL" style="' + (all ? 'display:none' : '') + '">' + list.map(m => '<label class="pk"><input type="checkbox" data-ramid="' + m.id + '"' + (S.has(m.id) ? ' checked' : '') + '><span><b>' + esc(fdate(m.match_date)) + '</b>  ' + esc(m.title) + (m.score ? '  <span class="mut">' + esc(m.score) + '</span>' : '') + '</span></label>').join('') + '</div>';
-  dialog('Sezon raporu maçları', body, async () => {
-    const mode = (document.querySelector('input[name=raW]:checked') || {}).value;
-    let ids = null;
-    if (mode === 'sel') { ids = [...document.querySelectorAll('[data-ramid]:checked')].map(x => x.getAttribute('data-ramid')); if (!ids.length) return dErr('En az bir maç seç (ya da kutudaki izni kaldır).'); }
-    const { error } = await sb.from('report_access').upsert({ group_id: GRA.gid, source_group_id: src, match_ids: ids });
-    if (error) return dErr(/match_ids/.test(error.message || '') ? 'Önce sezon_raporu_izin.sql dosyasını Supabase\'de yeniden çalıştır.' : errTR(error));
-    toast(ids ? gName(src) + ': ' + ids.length + ' maç rapora açıldı' : gName(src) + ': bütün maçlar rapora açıldı');
-    viewGroup(GRA.gid); return true;
-  });
+/* ---------- yönetici: oyunculara sezon raporu izni (takım takım + maç maç) ---------- */
+let RAU = { gid: '', tkey: '', mode: 'all', sel: null, ms: [] }, RR = [];
+function sameTeamRaw(a, b, anyCat) { const A = teamInfo(a), B = teamInfo(b); return A.n === B.n || ((anyCat || A.cat === B.cat) && teamSimilar(A, B)); }
+const teamMatchesOf = key => (RAU.ms || []).filter(m => matchTeams(m).some(x => x[0] === key));
+const teamRawsOf = key => TCUR ? Object.keys(TCUR.of).filter(r => TCUR.of[r] === key) : [];
+function ruleMatchIds(r) {   // takımın şu anki bütün maçları (yeni eklenenler dahil)
+  if (TCUR && TCUR.byKey[r.team_key]) return teamMatchesOf(r.team_key).map(m => m.id);
+  const names = (r.team_names || []).concat(r.team_name);
+  return (RAU.ms || []).filter(m => (AN.dvn[m.id] || []).some(a => names.some(b => sameTeamRaw(a, b)))).map(m => m.id);
+}
+async function viewRepRules() {
+  shell('an', '<div class="empty">Yükleniyor…</div>');
+  await Promise.all([loadGroups(), loadTMerge()]);
+  const { data: ms, error } = await selectMatches();
+  if (error) { $('main').innerHTML = '<div class="card">Hata: ' + esc(errTR(error)) + '</div>'; return; }
+  let T = {};
+  try { T = await getDvws((ms || []).map(m => m.id)); } catch (e) { $('main').innerHTML = '<div class="card">Hata: ' + esc(errTR(e)) + '</div>'; return; }
+  AN.dvn = {}; const items = titleItems(ms || []);
+  (ms || []).forEach(m => { if (!T[m.id]) return; try { const d = pdOf(m.id, T[m.id]); AN.dvn[m.id] = [d.home.name, d.away.name]; items.push({ raw: d.home.name, mid: m.id, src: 'd' }, { raw: d.away.name, mid: m.id, src: 'd' }); } catch (e) {} });
+  setTeamIndex(items); TCUR.dv = true;
+  RAU.ms = ms || [];
+  const { data: rr, error: e2 } = await sb.from('report_rules').select('*');
+  RR = e2 ? null : (rr || []);
+  if (RR) for (const r of RR.filter(x => x.all_matches)) {   // "bütün maçlar" izinlerine yeni maçları ekle
+    const ids = ruleMatchIds(r), cur = r.match_ids || [];
+    if (ids.length && (ids.length !== cur.length || ids.some(i => cur.indexOf(i) < 0))) {
+      const { error: e3 } = await sb.from('report_rules').update({ match_ids: ids, updated_at: new Date().toISOString() }).eq('group_id', r.group_id).eq('team_key', r.team_key);
+      if (!e3) r.match_ids = ids;
+    }
+  }
+  renderRepRules();
+}
+function renderRepRules() {
+  const tabs = '<div class="an-panel noprint"><div class="an-top"><div class="an-tabs" role="tablist">' + antList().map(t => '<a href="#analiz/' + t[0] + '" class="' + (t[0] === 'izin' ? 'on' : '') + '">' + t[1] + '</a>').join('') + '</div></div></div>';
+  const hero = miniHero('TVF ANALYSIS · İZİNLER', 'Oyunculara Sezon Raporu İzni', 'Hangi grubun oyuncuları hangi takımın sezon raporunu, hangi maçlarla görsün');
+  if (RR === null) { $('main').innerHTML = hero + tabs + '<div class="card">Bu özellik için <b>sezon_raporu_izin.sql</b> dosyasının Supabase\'de çalıştırılması gerekiyor.</div>'; return; }
+  if (!GR.length) { $('main').innerHTML = hero + tabs + '<div class="card empty">Önce <a href="#gruplar">Gruplar</a> sayfasından grup oluştur.</div>'; return; }
+  if (!GR.some(g => g.id === RAU.gid)) { RAU.gid = GR[0].id; RAU.sel = null; }
+  const teams = TCUR.list.filter(e => e.m > 0);
+  if (!TCUR.byKey[RAU.tkey]) { RAU.tkey = teams.length ? teams[0].key : ''; RAU.sel = null; }
+  const list = teamMatchesOf(RAU.tkey).sort((a, b) => (b.match_date || '').localeCompare(a.match_date || ''));
+  const ex = RR.find(r => r.group_id === RAU.gid && r.team_key === RAU.tkey);
+  if (RAU.sel == null) { RAU.mode = ex ? (ex.all_matches ? 'all' : 'sel') : 'all'; RAU.sel = new Set(ex && !ex.all_matches ? ex.match_ids : list.map(m => m.id)); }
+  const all = RAU.mode === 'all', nSel = all ? list.length : list.filter(m => RAU.sel.has(m.id)).length;
+  const tl = e => e.full && e.full !== e.name ? e.name + '  —  ' + e.full : e.name;
+  let h = hero + tabs + '<div class="card rr-card"><div class="ph3"><h2>Yeni izin / düzenle</h2><span>grup seç  →  takım seç  →  maçları seç  →  kaydet</span></div>' +
+    '<div class="rr-step"><b>1</b>KİM GÖRECEK? (bu grubun oyuncuları)</div><div class="an-gchips">' + GR.map(g => '<span class="chip' + (g.id === RAU.gid ? ' on' : '') + '" data-rug="' + g.id + '">' + esc(g.name) + '</span>').join('') + '</div>' +
+    '<div class="rr-step"><b>2</b>HANGİ TAKIMIN SEZON RAPORU?</div>' +
+    (teams.length ? '<select class="in rr-sel" id="rrTeam">' + teams.map(e => '<option value="' + esc(e.key) + '"' + (e.key === RAU.tkey ? ' selected' : '') + '>' + esc(tl(e)) + '  (' + e.m + ' maç)</option>').join('') + '</select>' : '<div class="mut">Henüz maç yok.</div>') +
+    '<div class="rr-step"><b>3</b>HANGİ MAÇLAR?<span class="rr-cnt">' + nSel + ' / ' + list.length + ' maç</span></div>' +
+    '<div class="rr-modes"><label class="rr-mode' + (all ? ' on' : '') + '"><input type="radio" name="rrW" value="all"' + (all ? ' checked' : '') + '><span><b>Bütün maçlar</b><small>Takımın sonradan eklenen maçları da otomatik girer</small></span></label>' +
+      '<label class="rr-mode' + (all ? '' : ' on') + '"><input type="radio" name="rrW" value="sel"' + (all ? '' : ' checked') + '><span><b>Sadece seçtiğim maçlar</b><small>Aşağıdan istediğin maçları işaretle</small></span></label></div>' +
+    (list.length ? '<div class="rr-ml' + (all ? ' dis' : '') + '">' + (all ? '' : '<div class="rr-mlh"><button type="button" class="lnk" data-rrall="1">hepsini seç</button><span class="mut">·</span><button type="button" class="lnk" data-rrnone="1">hiçbiri</button></div>') +
+      list.map(m => '<label class="pk"><input type="checkbox" data-rrm="' + m.id + '"' + (all || RAU.sel.has(m.id) ? ' checked' : '') + (all ? ' disabled' : '') + '><span><b>' + esc(fdate(m.match_date)) + '</b>  ' + esc(m.title) + (m.score ? '  <span class="mut">' + esc(m.score) + '</span>' : '') + (m.group_id ? '  <span class="mut">· ' + esc(gName(m.group_id)) + '</span>' : '') + '</span></label>').join('') + '</div>' : '') +
+    '<div class="rr-act"><button type="button" class="btn red" data-act="rrsave"' + (RAU.tkey ? '' : ' disabled') + '>' + (ex ? 'Güncelle' : 'İzni kaydet') + '</button>' + (ex ? '<button type="button" class="btn ghost" data-act="rrdel">Bu izni kaldır</button>' : '') +
+      '<span class="mut">' + (ex ? 'Bu grup için bu takıma zaten izin var — değiştirip güncelleyebilirsin.' : '') + '</span></div></div>';
+  h += '<div class="card"><h2>Verilen izinler<span>' + RR.length + ' izin</span></h2>' + (RR.length ? '<div class="scroll"><table class="t"><tr><th>Kim görüyor (grup)</th><th>Takım</th><th>Maçlar</th><th></th></tr>' +
+    RR.slice().sort((a, b) => gName(a.group_id).localeCompare(gName(b.group_id), 'tr') || a.team_name.localeCompare(b.team_name, 'tr')).map(r => {
+      const i = RR.indexOf(r);
+      return '<tr' + (r.group_id === RAU.gid && r.team_key === RAU.tkey ? ' style="background:#FEF2F4"' : '') + '><td><b>' + esc(gName(r.group_id) || '?') + '</b></td><td>' + esc(r.team_name) + '</td><td>' + (r.all_matches ? 'Bütün maçlar (' + (r.match_ids || []).length + ')' : (r.match_ids || []).length + ' seçili maç') + '</td>' +
+        '<td style="text-align:right;white-space:nowrap"><button type="button" class="btn sm ghost" data-rre="' + i + '">Düzenle</button> <button type="button" class="btn sm ghost" data-rrd="' + i + '">Kaldır</button></td></tr>';
+    }).join('') + '</table></div>' : '<div class="empty">Henüz izin yok. Yukarıdan grup, takım ve maçları seçip kaydet.</div>') + '</div>';
+  $('main').innerHTML = h;
+}
+async function saveRepRule() {
+  const e = TCUR && TCUR.byKey[RAU.tkey]; if (!e) return;
+  const all = RAU.mode === 'all', listIds = teamMatchesOf(RAU.tkey).map(m => m.id);
+  const ids = all ? listIds : listIds.filter(id => RAU.sel.has(id));
+  if (!ids.length) { toast('En az bir maç seç'); return; }
+  const row = { group_id: RAU.gid, team_key: RAU.tkey, team_name: e.full || e.name, team_names: teamRawsOf(RAU.tkey), all_matches: all, match_ids: ids, updated_at: new Date().toISOString() };
+  const { error } = await sb.from('report_rules').upsert(row, { onConflict: 'group_id,team_key' });
+  if (error) { toast('Kaydedilemedi: ' + errTR(error)); return; }
+  const i = RR.findIndex(r => r.group_id === row.group_id && r.team_key === row.team_key); if (i >= 0) RR[i] = Object.assign(RR[i], row); else RR.push(row);
+  toast(gName(RAU.gid) + ' oyuncuları artık "' + row.team_name + '" sezon raporunu görebilir (' + (all ? 'bütün maçlar' : ids.length + ' maç') + ')');
+  renderRepRules();
+}
+async function delRepRule(r) {
+  const { error } = await sb.from('report_rules').delete().eq('group_id', r.group_id).eq('team_key', r.team_key);
+  if (error) { toast('Silinemedi: ' + errTR(error)); return; }
+  RR = RR.filter(x => x !== r); RAU.sel = null; toast('İzin kaldırıldı'); renderRepRules();
+}
+async function autoAddToRules(mid, d) {   // yeni maç eklenince "bütün maçlar" izinlerine otomatik eklenir
+  try {
+    const { data: rr, error } = await sb.from('report_rules').select('*').eq('all_matches', true); if (error || !rr) return;
+    const raws = [d.home.name, d.away.name];
+    for (const r of rr) {
+      const names = (r.team_names || []).concat(r.team_name);
+      if (raws.some(a => names.some(b => sameTeamRaw(a, b))) && (r.match_ids || []).indexOf(mid) < 0)
+        await sb.from('report_rules').update({ match_ids: (r.match_ids || []).concat(mid), updated_at: new Date().toISOString() }).eq('group_id', r.group_id).eq('team_key', r.team_key);
+    }
+  } catch (e) {}
 }
 
 /* ---------- oyuncu: izin verilen takımların sezon raporu ---------- */
-let RS = [], SP = { src: '', off: {} };   // RS: izinli takımlar (grup), SP: seçim
+let RS = [], SP = { src: '', off: {} };   // RS: izinli takım raporları, SP: seçim
 async function loadReportSources() {
   if (!ME || !ME.p || isCoach()) { RS = []; return; }
-  try { const { data, error } = await sb.rpc('my_report_sources'); RS = error ? [] : (data || []); } catch (e) { RS = []; }
+  try { const { data, error } = await sb.rpc('report_sources'); RS = error ? [] : (data || []); } catch (e) { RS = []; }
 }
-async function viewSeasonPlayer(gid) {
+function spSide(r) {   // raporu açılan takım bu maçta hangi tarafta?
+  const src = RS.find(x => x.team_key === SP.src); if (!src) return null;
+  const names = (src.team_names || []).concat(src.team_name), h = r.T['*'].name, a = r.T.a.name;
+  const eh = names.indexOf(h) >= 0, ea = names.indexOf(a) >= 0; if (eh !== ea) return eh ? '*' : 'a';
+  const sh = names.some(n => sameTeamRaw(n, h, true)), sa = names.some(n => sameTeamRaw(n, a, true)); if (sh !== sa) return sh ? '*' : 'a';
+  return null;
+}
+async function viewSeasonPlayer() {
   shell('sezon', '<div class="empty">Yükleniyor…</div>');
   await Promise.all([loadReportSources(), loadPMerge()]);
   if (!RS.length) { shell('sezon', miniHero('TVF ANALYSIS · SEZON RAPORU', 'Sezon Raporu', '') + '<div class="card empty">Henüz sana açılmış bir sezon raporu yok. Antrenörün izin verdiğinde burada görünecek.</div>'); return; }
   shell('sezon', '<div class="empty">Yükleniyor…</div>');
-  if (gid && RS.some(r => r.group_id === gid)) SP.src = gid;
-  else if (!RS.some(r => r.group_id === SP.src)) SP.src = RS[0].group_id;
-  const src = SP.src;
+  if (!RS.some(r => r.team_key === SP.src)) { SP.src = RS[0].team_key; SP.off = {}; }
+  const tkey = SP.src;
   try {
-    const { data: ms, error } = await sb.rpc('season_matches', { src }); if (error) throw error;
+    const { data: ms, error } = await sb.rpc('report_matches', { tkey }); if (error) throw error;
     const T = {}, miss = [];
     for (const m of ms || []) { if (DV[m.id]) { T[m.id] = DV[m.id]; continue; } const v = await idbGet(m.id); if (v) T[m.id] = DV[m.id] = v; else miss.push(m.id); }
     for (let i = 0; i < miss.length; i += 12) {
-      const { data, error: e2 } = await sb.rpc('season_dvw', { src, ids: miss.slice(i, i + 12) }); if (e2) throw e2;
+      const { data, error: e2 } = await sb.rpc('report_dvw', { tkey, ids: miss.slice(i, i + 12) }); if (e2) throw e2;
       (data || []).forEach(r => { if (r.dvw) { T[r.id] = DV[r.id] = r.dvw; idbPut(r.id, r.dvw); } });
     }
     SP.P = (ms || []).filter(m => T[m.id]).map(m => { try { return { m, d: pdOf(m.id, T[m.id]), text: T[m.id] }; } catch (e) { return null; } }).filter(Boolean);
@@ -3966,22 +4054,21 @@ async function viewSeasonPlayer(gid) {
   renderSeasonPlayer();
 }
 function renderSeasonPlayer() {
-  const src = RS.find(r => r.group_id === SP.src) || RS[0], P_ = SP.P || [];
+  const src = RS.find(r => r.team_key === SP.src) || RS[0], P_ = SP.P || [];
   const sel = P_.filter(x => !SP.off[x.m.id]);
-  const keepT = AN.t; AN.t = [];   // oyuncu ekranında takım = maçtaki bizim takım
-  const sd = sel.length ? computeSeasonData(sel) : null;
-  AN.t = keepT;
-  if (sd) sd.grpLbl = src.name;
+  const keepT = AN.t; AN.t = []; AN.sideFn = spSide;
+  let sd = null; try { sd = sel.length ? computeSeasonData(sel) : null; } finally { AN.t = keepT; AN.sideFn = null; }
+  if (sd) sd.grpLbl = 'Sezon raporu';
   const srcHtml = RS.length > 1 ? '<div class="an-frow"><span class="an-flbl">TAKIM</span><div class="an-gchips">' +
-    RS.map(r => '<span class="chip' + (r.group_id === SP.src ? ' on' : '') + '" data-sps="' + r.group_id + '">' + esc(r.name) + '</span>').join('') + '</div></div>' : '';
+    RS.map(r => '<span class="chip' + (r.team_key === SP.src ? ' on' : '') + '" data-sps="' + esc(r.team_key) + '">' + esc(r.team_name) + '</span>').join('') + '</div></div>' : '';
   const mch = P_.length ? '<div class="an-mwrap"' + (srcHtml ? '' : ' style="margin-top:0;padding-top:0;border-top:0"') + '><div class="an-mhd"><span class="an-flbl">MAÇLAR ' + sel.length + ' / ' + P_.length + '</span><button type="button" class="lnk" data-spall="1">tümü</button><span class="mut">·</span><button type="button" class="lnk" data-spnone="1">hiçbiri</button></div><div class="an-mchips">' +
     P_.map(x => {
-      let wl = ''; try { const r = repOf(x.m.id, x.text), s = x.m.team_name === r.T.a.name ? 'a' : '*', o = s === '*' ? 'a' : '*'; if (r.T[s].sets !== r.T[o].sets) wl = r.T[s].sets > r.T[o].sets ? ' w' : ' l'; } catch (e) {}
+      let wl = ''; try { const r = repOf(x.m.id, x.text), s = spSide(r) || (x.m.team_name === r.T.a.name ? 'a' : '*'), o = s === '*' ? 'a' : '*'; if (r.T[s].sets !== r.T[o].sets) wl = r.T[s].sets > r.T[o].sets ? ' w' : ' l'; } catch (e) {}
       return '<label class="mch' + (SP.off[x.m.id] ? '' : ' on' + wl) + '"><input type="checkbox" data-spm="' + x.m.id + '"' + (SP.off[x.m.id] ? '' : ' checked') + '><b>' + esc(fdate(x.m.match_date).slice(0, 5)) + '</b> ' + esc(x.m.title) + (x.m.score ? ' <small>' + esc(x.m.score) + '</small>' : '') + '</label>';
     }).join('') + '</div></div>' : '';
-  const panel = '<div class="an-panel noprint"><div class="an-top"><div class="an-tabs"><a class="on">Sezon raporu · ' + esc(src.name) + '</a></div><div class="an-acts"><button type="button" class="sr-btn-p" data-act="printrep"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7" rx="1"/></svg>Yazdır / PDF</button></div></div>' +
+  const panel = '<div class="an-panel noprint"><div class="an-top"><div class="an-tabs"><a class="on">Sezon raporu · ' + esc(src.team_name) + '</a></div><div class="an-acts"><button type="button" class="sr-btn-p" data-act="printrep"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7" rx="1"/></svg>Yazdır / PDF</button></div></div>' +
     (srcHtml || mch ? '<div class="an-sep"></div>' + srcHtml + mch : '') + '</div>';
-  $('main').innerHTML = '<div id="srHero">' + (sd ? seasonHeroHTML(sd) : miniHero('TVF ANALYSIS · SEZON RAPORU', src.name + ' — Sezon Raporu', '')) + '</div>' + panel +
+  $('main').innerHTML = '<div id="srHero">' + (sd ? seasonHeroHTML(sd) : miniHero('TVF ANALYSIS · SEZON RAPORU', src.team_name + ' — Sezon Raporu', '')) + '</div>' + panel +
     '<div id="anb">' + (sd ? seasonBodyHTML(sd) : '<div class="card empty">' + (P_.length ? 'Maç seç.' : 'Bu takımın henüz maçı yok.') + '</div>') + '</div>';
 }
 
@@ -4161,6 +4248,8 @@ document.addEventListener('click', async e => {
     if (act === 'printrep') { window.print(); return; }
     if (act === 'pmerge') { openPMergeDialog(); return; }
     if (act === 'tmerge') { openTMergeDialog(); return; }
+    if (act === 'rrsave') { a.disabled = true; await saveRepRule(); return; }
+    if (act === 'rrdel') { const r = RR.find(x => x.group_id === RAU.gid && x.team_key === RAU.tkey); if (!r) return; if (a.dataset.sure !== '1') { a.dataset.sure = '1'; a.textContent = 'Emin misin? Evet, kaldır'; a.classList.add('red'); return; } delRepRule(r); return; }
     if (act === 'home') { location.hash = '#'; route(); return; }
     if (act === 'pickdvw') { $('fDvw').click(); return; }
     if (act === 'cancelnew') { NEW = null; $('main').firstElementChild.outerHTML = newMatchCard(); return; }
@@ -4231,7 +4320,7 @@ document.addEventListener('click', async e => {
   }
   const hf = t.closest('[data-hf]'); if (hf) { HF = hf.getAttribute('data-hf'); renderHome(); return; }
   const ht = t.closest('[data-ht]'); if (ht) { const k = ht.getAttribute('data-ht'); if (!k) HT = []; else { const i = HT.indexOf(k); if (i >= 0) HT.splice(i, 1); else HT.push(k); } renderHome(); return; }
-  const sps = t.closest('[data-sps]'); if (sps) { SP.src = sps.getAttribute('data-sps'); SP.off = {}; location.hash = '#sezon/' + SP.src; return; }
+  const sps = t.closest('[data-sps]'); if (sps) { SP.src = sps.getAttribute('data-sps'); SP.off = {}; viewSeasonPlayer(); return; }
   if (t.closest('[data-spall]') || t.closest('[data-spnone]')) { const on = !!t.closest('[data-spall]'); (SP.P || []).forEach(x => { if (on) delete SP.off[x.m.id]; else SP.off[x.m.id] = true; }); renderSeasonPlayer(); return; }
   const ang = t.closest('[data-ang]'); if (ang) { AN.g = ang.getAttribute('data-ang'); viewAnaliz(AN.tab); return; }
   const ant = t.closest('[data-ant]'); if (ant) { const k = ant.getAttribute('data-ant'); if (!k) AN.t = []; else { const i = AN.t.indexOf(k); if (i >= 0) AN.t.splice(i, 1); else AN.t.push(k); } viewAnaliz(AN.tab); return; }
@@ -4247,7 +4336,11 @@ document.addEventListener('click', async e => {
   const ofb = t.closest('[data-of]'); if (ofb) { const v = ofb.getAttribute('data-of'), m = v[0], o = v[1], H = PROF.hide[m]; if (H[o]) delete H[o]; else H[o] = 1; renderProfile(); return; }
   const af = t.closest('[data-af]'); if (af) { AF = af.getAttribute('data-af'); viewActivity(); return; }
   const go = t.closest('[data-go]'); if (go && !t.closest('a')) { location.hash = go.getAttribute('data-go'); return; }
-  const ram = t.closest('[data-ram]'); if (ram) { raMatchDialog(ram.getAttribute('data-ram')); return; }
+  const rrgo = t.closest('[data-rrgo]'); if (rrgo) { RAU.gid = rrgo.getAttribute('data-rrgo'); RAU.sel = null; location.hash = '#analiz/izin'; return; }
+  const rug = t.closest('[data-rug]'); if (rug) { RAU.gid = rug.getAttribute('data-rug'); RAU.sel = null; renderRepRules(); return; }
+  if (t.closest('[data-rrall]') || t.closest('[data-rrnone]')) { const on = !!t.closest('[data-rrall]'); RAU.sel = new Set(on ? teamMatchesOf(RAU.tkey).map(m => m.id) : []); renderRepRules(); return; }
+  const rre = t.closest('[data-rre]'); if (rre) { const r = RR[+rre.getAttribute('data-rre')]; if (r) { RAU.gid = r.group_id; RAU.tkey = r.team_key; RAU.sel = null; renderRepRules(); window.scrollTo(0, 0); } return; }
+  const rrd = t.closest('[data-rrd]'); if (rrd) { const r = RR[+rrd.getAttribute('data-rrd')]; if (!r) return; if (rrd.dataset.sure !== '1') { rrd.dataset.sure = '1'; rrd.textContent = 'Emin misin?'; rrd.classList.add('red'); return; } delRepRule(r); return; }
   const ap = t.closest('[data-ap]'); if (ap) { updProfile(ap.getAttribute('data-ap'), { approved: true }, 'Onaylandı'); return; }
   const un = t.closest('[data-unap]'); if (un) { updProfile(un.getAttribute('data-unap'), { approved: false }, 'Onay kaldırıldı'); return; }
   const rl = t.closest('[data-role]'); if (rl) { const [id, role] = rl.getAttribute('data-role').split('|'); updProfile(id, { role }, role === 'coach' ? 'Antrenör yapıldı' : 'Oyuncu yapıldı'); return; }
@@ -4312,15 +4405,9 @@ document.addEventListener('change', async e => {
     if ($('gmN')) $('gmN').textContent = document.querySelectorAll('[data-gm]:checked').length + ' oyuncu';
     return;
   }
-  if (t.name === 'raW') { $('raL').style.display = t.value === 'sel' ? '' : 'none'; return; }
-  if (t.hasAttribute('data-ra') && gidm) {
-    const src = t.getAttribute('data-ra');
-    const { error } = t.checked ? await sb.from('report_access').upsert({ group_id: gidm, source_group_id: src }) : await sb.from('report_access').delete().eq('group_id', gidm).eq('source_group_id', src);
-    if (error) { toast('Kaydedilemedi: ' + errTR(error)); t.checked = !t.checked; return; }
-    toast(t.checked ? 'Bu grubun oyuncuları "' + gName(src) + '" sezon raporunu görebilir' : '"' + gName(src) + '" sezon raporu izni kaldırıldı');
-    viewGroup(gidm);
-    return;
-  }
+  if (t.name === 'rrW') { RAU.mode = t.value; renderRepRules(); return; }
+  if (t.id === 'rrTeam') { RAU.tkey = t.value; RAU.sel = null; renderRepRules(); return; }
+  if (t.hasAttribute('data-rrm')) { const id = t.getAttribute('data-rrm'); if (t.checked) RAU.sel.add(id); else RAU.sel.delete(id); const c = document.querySelector('.rr-cnt'); if (c) c.textContent = RAU.sel.size + ' / ' + document.querySelectorAll('[data-rrm]').length + ' maç'; return; }
   if (t.hasAttribute('data-gc') && gidm) {
     const uid = t.getAttribute('data-gc');
     const { error } = t.checked ? await sb.from('group_coaches').upsert({ group_id: gidm, user_id: uid }) : await sb.from('group_coaches').delete().eq('group_id', gidm).eq('user_id', uid);
