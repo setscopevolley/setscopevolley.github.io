@@ -414,6 +414,16 @@ details.adv>div,details.adv>.two{margin-bottom:8px}
 .rr-mlh .lnk{margin:0;color:#C8102E;font-weight:700;text-decoration:none}
 .rr-act{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
 @media (max-width:600px){ .rr-modes{grid-template-columns:1fr} }
+.lgsw{display:inline-flex;align-items:center;gap:2px;padding:2px;border-radius:9px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);flex:none}
+.lgsw button{border:0;background:none;color:#CBD5E1;font:700 11.5px/1 inherit;padding:5px 8px;border-radius:7px;cursor:pointer;letter-spacing:.04em}
+.lgsw button.on{background:#fff;color:#0F172A}
+.lgsw button:not(.on):hover{color:#fff;background:rgba(255,255,255,.12)}
+.lgl{display:flex;justify-content:flex-end;margin:-18px -16px 12px 0}
+.lgsw.lt{border-color:#D5DCE6;background:#F8FAFC}
+.lgsw.lt button{color:#64748B}
+.lgsw.lt button.on{background:#0F172A;color:#fff}
+.lgsw.lt button:not(.on):hover{color:#0F172A;background:#EEF2F7}
+@media (max-width:760px){ .lgl{margin:-8px -6px 8px 0} .who .lgsw button{padding:5px 7px} }
 .tchip.tmg{border-style:dashed;border-color:#CBD5E1;background:transparent;color:#C8102E}
 .tchip.tmg svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
 .tchip.tmg:hover{background:#FEF2F4;border-color:#F9CFD7;color:#C8102E}
@@ -1248,6 +1258,188 @@ const norm = s => (s || '')
   .toLocaleUpperCase('tr-TR').replace(/[ÇĞİIÖŞÜÂÎÛ]/g, c => ({ 'Ç': 'C', 'Ğ': 'G', 'İ': 'I', 'I': 'I', 'Ö': 'O', 'Ş': 'S', 'Ü': 'U', 'Â': 'A', 'Î': 'I', 'Û': 'U' }[c]))
   .replace(/[^A-Z ]/g, ' ').replace(/\s+/g, ' ').trim();
 
+/* ---------- dil seçimi (TR / EN) – yabancı oyuncular için ---------- */
+let LANG = (() => { try { const v = localStorage.getItem('mv_lang'); return v === 'en' || v === '"en"' ? 'en' : 'tr'; } catch (e) { return 'tr'; } })();
+const I18N = {
+  // giriş
+  'Maç video · klip · rapor': 'Match video · clips · reports', 'TVF Spor Lisesi — Maç video, klip, rapor': 'TVF Sports High School — match video, clips, reports',
+  'Giriş': 'Sign in', 'Kayıt ol': 'Sign up', 'E-POSTA': 'EMAIL', 'ŞİFRE': 'PASSWORD', 'Giriş yap': 'Sign in', 'Şifremi unuttum': 'Forgot password',
+  'Antrenörüne haber ver, sana yeni bir geçici şifre versin. O şifreyle girdikten sonra sağ üstteki': 'Ask your coach for a temporary password. After signing in with it, use the',
+  'Şifre': 'Password', 'düğmesinden kendi şifreni belirleyebilirsin.': 'button at the top right to set your own password.',
+  'Şifreyi göster': 'Show password', 'ornek@mail.com': 'example@mail.com', 'Şifreyi gizle': 'Hide password', 'AD SOYAD': 'FULL NAME', 'ŞİFRE (en az 6 karakter)': 'PASSWORD (at least 6 characters)',
+  'Kayıttan sonra antrenörün hesabını onaylaması gerekir.': 'After signing up, your coach needs to approve your account.', 'Adın ve soyadın': 'Your first and last name',
+  'Hesabın oluşturuldu. Antrenör onayladığında maçları görebileceksin.': 'Your account has been created. You will see the matches once your coach approves it.',
+  'Hesabın kaldırılmış. Antrenörle görüş.': 'Your account has been removed. Please talk to your coach.', 'Onaydan sonra bu sayfayı yenile.': 'Refresh this page after approval.',
+  'Yenile': 'Refresh', 'Çıkış': 'Sign out', 'Kayıt alındı. E-postana gelen onay bağlantısına tıkla, sonra giriş yap.': 'Sign-up received. Click the confirmation link in your email, then sign in.',
+  'E-posta ya da şifre yanlış.': 'Wrong email or password.', 'Bu e-posta ile zaten bir hesap var. Giriş yap.': 'An account with this email already exists. Please sign in.',
+  'Şifre en az 6 karakter olmalı.': 'Password must be at least 6 characters.', 'Çok fazla deneme yapıldı, biraz sonra tekrar dene.': 'Too many attempts, please try again later.',
+  'E-posta adresi geçersiz.': 'Invalid email address.', 'Yeni şifre eskisiyle aynı olamaz.': 'The new password cannot be the same as the old one.',
+  'Sunucuya ulaşılamadı. İnternet bağlantını kontrol et.': 'Could not reach the server. Check your internet connection.',
+  // üst çubuk, menü
+  'Maçlar': 'Matches', 'Ödevlerim': 'My assignments', 'Sezon Raporu': 'Season Report', 'Profilim': 'My profile', 'Ödevler': 'Assignments', 'Sezon': 'Season', 'Profil': 'Profile',
+  'Menü': 'Menu', 'Menüyü aç': 'Open menu', 'Uygulamayı telefona yükle': 'Install the app on your phone', 'Şifremi değiştir': 'Change my password',
+  'YENİ ŞİFRE (en az 6 karakter)': 'NEW PASSWORD (at least 6 characters)', 'YENİ ŞİFRE (TEKRAR)': 'NEW PASSWORD (AGAIN)', 'Vazgeç': 'Cancel', 'Kaydet': 'Save', 'Tamam': 'OK',
+  'İki şifre aynı değil.': 'The two passwords do not match.', 'Şifren değiştirildi': 'Your password has been changed', 'Yükleniyor…': 'Loading…', 'Hata:': 'Error:',
+  '1) Bu sayfayı': '1) Open this page in', "'da aç.": '.', "'de aç.": '.', '2) Sağ üstteki': '2) Tap the', 'menüsüne dokun.': 'menu at the top right.', '3)': '3) Choose',
+  'Uygulamayı yükle': 'Install app', 'ya da': 'or', 'Ana ekrana ekle': 'Add to Home screen', "'yi seç.": '.', '2) Alttaki': '2) Tap the', 'Paylaş': 'Share',
+  'düğmesine dokun (kare ve yukarı ok).': 'button (square with an up arrow).', 'Ana Ekrana Ekle': 'Add to Home Screen',
+  'Ana ekrandaki TVF ikonundan uygulama gibi tam ekran açılır.': 'It opens full screen like an app from the TVF icon on your home screen.',
+  // ana sayfa
+  'TVF ANALYSIS · MAÇ & VİDEO MERKEZİ': 'TVF ANALYSIS · MATCH & VIDEO CENTER', 'Maç video · klip · istatistik raporu': 'Match video · clips · statistics report',
+  'Maç': 'Matches', 'Video': 'Videos', 'Takım': 'Teams', 'Profilim & İstatistikler →': 'My profile & stats →', 'TAKIM': 'TEAM', 'Tümü': 'All', 'Takım filtresi': 'Team filter',
+  'video yok': 'no video', 'Diğer maçlar': 'Other matches',
+  'Henüz sana açılmış maç yok. Antrenör maç paylaştığında burada görünecek.': 'No matches have been shared with you yet. They will appear here when your coach shares them.',
+  'Seçili takımlara ait maç bulunamadı.': 'No matches found for the selected teams.',
+  // maç sayfası, klipler
+  'Maç yükleniyor…': 'Loading match…', 'Maçlara dön': 'Back to matches', 'Klipler': 'Clips', 'Maç Raporu': 'Match Report',
+  'Maç bulunamadı ya da bu maçı görme iznin yok.': 'Match not found, or you do not have permission to view it.', 'Maç dosyası okunamadı.': 'Could not read the match file.',
+  'Listeden bir klibe tıkla ya da ▶ Oynat ile baştan başla': 'Click a clip in the list or press ▶ Play to start from the beginning',
+  '▶ Oynat': '▶ Play', '❚❚ Duraklat': '❚❚ Pause', 'HIZ': 'SPEED', 'KAYDIRMA': 'OFFSET', 'ÖNCE': 'BEFORE', 'SONRA': 'AFTER', 'TEKRARLA': 'LOOP', 'OTOMATİK DEVAM': 'AUTO-PLAY NEXT',
+  'Tüm oyuncular': 'All players', 'BECERİ': 'SKILL', 'Servis': 'Serve', 'Karşılama': 'Reception', 'Atak': 'Attack', 'Blok': 'Block', 'Defans': 'Dig', 'Pas': 'Set', 'Free': 'Free ball',
+  'SONUÇ': 'RESULT', 'Rotasyon • Skor • Sahadan seç': 'Rotation • Score • Pick on court', 'ROTASYON': 'ROTATION', 'SKOR': 'SCORE', 'SAHADAN SEÇ': 'PICK ON COURT',
+  'Nereye': 'To', 'Nereden': 'From', 'FİLE': 'NET', 'Önceki (←)': 'Previous (←)', 'Sonraki (→)': 'Next (→)', 'Baştan (R)': 'Restart (R)', 'Pasörün bulunduğu bölge': "Setter's zone",
+  'Servisin düştüğü yer': 'Where the serve landed', 'Servis atılan yer': 'Where the serve was hit from', 'Atağın gittiği yer': 'Where the attack landed', 'Atak yapılan yer': 'Where the attack was hit from',
+  'Karşılanan yer': 'Where the ball was received', 'Servisin atıldığı yer': 'Where the serve was hit from', 'Defans yapılan yer': 'Where the dig was made', 'Atağın yapıldığı yer': 'Where the attack was hit from',
+  'Sahadan bölge seçmek için tek beceri seç: Servis, Atak, Karşılama ya da Defans.': 'To pick zones on the court, select a single skill: Serve, Attack, Reception or Dig.',
+  '🔗 Paylaş': '🔗 Share', 'Bu klibin linkini paylaş': 'Share a link to this clip', 'Bu seçimde klip yok.': 'No clips for this selection.',
+  'Video hazırlanıyor…': 'Preparing video…', 'Bu maçın videosu yok': 'This match has no video', 'Önce bir klip seç': 'Select a clip first',
+  'Klip linki kopyalandı. WhatsApp\'a yapıştırıp gönderebilirsin.': 'Clip link copied. You can paste it into WhatsApp.', 'Klip linki': 'Clip link', 'Linki kopyalayıp gönder:': 'Copy and send the link:',
+  'Linkteki klip bu maçta bulunamadı': 'The clip in the link was not found in this match', 'Bu maçın videosu henüz eklenmemiş': 'The video for this match has not been added yet',
+  'Video yükleniyor…': 'Loading video…', 'YouTube yüklenemedi': 'YouTube could not be loaded',
+  // maç raporu
+  'Yazdır / PDF': 'Print / PDF', 'Tarih': 'Date', 'Şehir': 'City', 'Saat': 'Time', 'Salon': 'Hall', 'Set': 'Set', 'Süre': 'Duration', 'Ara skorlar (8 / 16 / 21)': 'Partial scores (8 / 16 / 21)',
+  'Skor': 'Score', 'bizim takım': 'our team', 'SAYI': 'POINTS', 'SERVİS': 'SERVE', 'KARŞILAMA': 'RECEPTION', 'ATAK': 'ATTACK', 'BLOK': 'BLOCK', 'Top': 'Tot', 'K-K': 'W-L',
+  'Hata': 'Err', 'Poz%': 'Pos%', '(Mük%)': '(Exc%)', 'Mük%': 'Exc%', 'Sayı': 'Pts', 'Sayı%': 'Pts%', 'Oyuncular toplamı': 'Players total', 'Başantrenör:': 'Head coach:',
+  '•   Yardımcı:': '•   Assistant:', 'Rotasyon': 'Rotation', 'Fark': 'Diff', 'KARŞILAMADAN SAYI': 'POINTS AFTER RECEPTION',
+  'Pozitif karşılamadan (# +) sonraki 1. atak': '1st attack after a positive reception (# +)', 'Negatif karşılamadan (− !) sonraki 1. atak': '1st attack after a negative reception (− !)',
+  'Defanstan sonraki atak (kontra)': 'Attack after a dig (transition)', 'break point (kendi servisimizde alınan sayı)  •': 'break point (point won on our serve)  •',
+  'side-out (karşılamada alınan sayı)  •': 'side-out (point won on reception)  •', 'kazanılan − kaybedilen (sayı − servis/karşılama/atak hatası ve bloklanan atak)  •': 'won − lost (points − serve/reception/attack errors and blocked attacks)  •',
+  'pozitif (# +)  •': 'positive (# +)  •', 'mükemmel (#)  •': 'excellent (#)  •', 'ilk 6': 'starting 6', 'ilk 6 pasör': 'starting setter', 'Oyuna sonradan girdi': 'Came on as a substitute',
+  'Rapor oluşturulamadı:': 'Could not create the report:',
+  // ödevler
+  'TVF ANALYSIS · KLİP ÖDEVLERİ': 'TVF ANALYSIS · CLIP ASSIGNMENTS', 'yeni': 'new', 'devam ediyor': 'in progress', '✓ tamamlandı': '✓ completed', '← Ödevler': '← Assignments',
+  'Antrenör notu:': "Coach's note:", 'klip izlendi': 'clips watched', 'izlendi': 'watched', 'Ödevi tamamladın 👏': 'Assignment completed 👏', 'Bu ödevde klip yok.': 'This assignment has no clips.',
+  'Bu ödevde klip yok': 'This assignment has no clips', 'Ödev bulunamadı ya da bu ödev sana ait değil.': 'Assignment not found, or it is not yours.', 'Ödevlere dön': 'Back to assignments',
+  'Henüz ödevin yok. Antrenörün klip ödevi gönderdiğinde burada görünecek.': 'You have no assignments yet. They will appear here when your coach sends you clips.',
+  // profil
+  'SMÇ': 'OH', 'ÇPR': 'OPP', 'ORT': 'MB', 'PAS': 'S', 'LİB': 'L', 'Smaçör': 'Outside hitter', 'Pasör': 'Setter', 'Pasör çaprazı': 'Opposite', 'Orta oyuncu': 'Middle blocker',
+  'MAÇ': 'MATCHES', 'SET': 'SETS', 'SAYI/SET': 'PTS/SET', 'ATAK %': 'ATTACK %', 'KARŞ': 'REC', 'KARŞ. POZ': 'REC. POS', 'MÜK %': 'EXC %', 'DEFANS': 'DIGS',
+  'TOPLAM SAYI': 'TOTAL POINTS', 'SET BAŞINA SAYI': 'POINTS PER SET', 'BLOK SAYISI': 'BLOCK POINTS', 'Saha Haritası': 'Court Map', 'her top bir ok  •  nereden nereye gitti': 'one arrow per ball  •  where it went',
+  'SERVİSLERİN NEREYE GİTTİ': 'WHERE YOUR SERVES WENT', 'ATAKLARIN NEREYE GİTTİ': 'WHERE YOUR ATTACKS WENT', 'SERVİS ATILAN YER': 'SERVE POSITION', 'RAKİP SERVİS': 'OPPONENT SERVE',
+  'Oyunda': 'In play', 'Devam': 'Continued', 'Blok yedi': 'Blocked', 'Pozitif (# +)': 'Positive (# +)', 'Orta (!)': 'Medium (!)', 'Kötü (− /)': 'Poor (− /)',
+  'Altta bizim saha, üstte rakip saha. Her ok bir top; rengi sonucu gösterir. Renk düğmelerine basıp gizleyebilir, oka tıklayıp o anın klibini açabilirsin.':
+    "Our court is at the bottom, the opponent's at the top. Each arrow is one ball and its colour shows the result. Tap the colour buttons to hide them, or click an arrow to open that clip.",
+  'Maç maç gelişim': 'Match-by-match progress', 'noktanın üstüne gelince maç görünür': 'hover over a point to see the match', 'Sayı (maç başına)': 'Points (per match)', 'Atak sayı %': 'Attack kill %',
+  'Servis (ace + hatasız %)': 'Serve (ace + error-free %)', 'Sezon özeti ve maçlar': 'Season summary and matches', 'Satıra tıklayınca o maçın raporu açılır.': 'Click a row to open that match report.',
+  'Göster / gizle': 'Show / hide', 'Servis yönleri': 'Serve directions', 'Atak yönleri': 'Attack directions', 'Tıkla: klibi aç': 'Click: open clip',
+  'SON 3 MAÇ, SEZON ORTALAMASIYLA': 'LAST 3 MATCHES VS SEASON AVERAGE', 'Ölçü': 'Metric', 'Son 3 maç': 'Last 3 matches', 'Durum': 'Trend', 'Set başına sayı': 'Points per set',
+  'Karşılama poz %': 'Reception pos %', 'Servis hata %': 'Serve error %', '▲ iyileşme': '▲ improving', '▼ düşüş': '▼ declining', '= aynı': '= same',
+  'Henüz istatistik yok. Maç oynadıkça burada sezon özeti oluşacak.': 'No statistics yet. Your season summary will build up here as you play.',
+  'Maçlarda forma numarası eşleşmedi.': 'Your jersey number did not match in the matches.', 'Antrenörünün grupta forma numaranı girmesi gerekiyor.': 'Your coach needs to enter your jersey number in the group.',
+  // sezon raporu
+  'TAKIM VERİMİ': 'TEAM EFFICIENCY', 'SEZON TOPLAMI': 'SEASON TOTAL', 'TVF ANALYSIS · İSTATİSTİK MERKEZİ': 'TVF ANALYSIS · STATS CENTER', 'Bütün Takımlar — Sezon Raporu': 'All Teams — Season Report',
+  'GALİBİYET – MAĞL.': 'WINS – LOSSES', 'SET SKORU': 'SET SCORE', 'ATAK SAYI %': 'ATTACK KILL %', 'KARŞILAMA POZ %': 'RECEPTION POS %', 'ACE / BLOK': 'ACE / BLOCK',
+  'tümü': 'all', 'hiçbiri': 'none', 'EN SKORER': 'TOP SCORER', 'EN YÜKSEK ATAK %': 'BEST ATTACK %', 'KARŞILAMA LİDERİ': 'RECEPTION LEADER', 'SERVİS & BLOK': 'SERVE & BLOCK',
+  'MAÇ SONUÇLARI': 'MATCH RESULTS', 'Sezon Oyuncu İstatistikleri': 'Season Player Statistics', '← Tüm sütunları görmek için tabloyu sola kaydır →': '← Scroll the table sideways to see all columns →',
+  'OYUNCU KADROSU': 'ROSTER', 'OYUNCU': 'PLAYER', 'LİBERO': 'LIBERO', 'TAKIM TOPLAMI': 'TEAM TOTAL', 'RAKİPLER TOPLAMI': 'OPPONENTS TOTAL', 'ROTASYON FARKI': 'ROTATION DIFFERENCE',
+  'KARŞILAMA · SO': 'RECEPTION · SO', 'SERVİS · BREAK POINT': 'SERVE · BREAK POINT', 'Rakipler': 'Opponents', 'Veri yok': 'No data', 'Henüz sayı yok': 'No points yet',
+  'Atak kaydı yok': 'No attacks recorded', 'Karşılama kaydı yok': 'No receptions recorded', 'Ace / blok kaydı yok': 'No aces / blocks recorded',
+  'oynadığı maç  •': 'matches played  •', 'oynadığı set (ilk 6 ya da sonradan girdi)  •': 'sets played (starting 6 or substitute)  •', 'break point  •': 'break point  •', 'kazanılan − kaybedilen  •': 'won − lost  •',
+  'mükemmel (#)  •  Oyuncular isimleriyle birleştirildi (forma değişse de aynı oyuncu).  •  Rotasyon farkı ve karşılamadan sayı: seçilen maçların toplamı.':
+    'excellent (#)  •  Players merged by name (same player even if the jersey number changes).  •  Rotation difference and points after reception: total of the selected matches.',
+  'Maç seç.': 'Select a match.', 'Bu takımın henüz maçı yok.': 'This team has no matches yet.', 'Sezon raporu': 'Season report',
+  'Henüz sana açılmış bir sezon raporu yok. Antrenörün izin verdiğinde burada görünecek.': 'No season report has been shared with you yet. It will appear here once your coach gives permission.',
+  'Tüm gruplar': 'All groups', 'TVF ANALYSIS · SEZON RAPORU': 'TVF ANALYSIS · SEASON REPORT'
+};
+const pl = (n, a, b) => (+n === 1 ? a : b);
+const I18N_RX = [
+  [/^Hoş geldin, (.+)$/, 'Welcome, $1'],
+  [/^%([\d.,]+)$/, '$1%'], [/^Bölge (\d+)$/, 'Zone $1'],
+  [/^(Libero|Smaçör|Pasör çaprazı|Orta oyuncu|Pasör)( {2}• {2}.*)$/, (m, r, x) => I18N[r] + x],
+  [/^(.*) {2}• {2}(\d\d\.\d\d\.\d{4}) {2}• {2}(\d+) klip$/, (m, g, d, n) => g + '  •  ' + d + '  •  ' + n + pl(n, ' clip', ' clips')],
+  [/^(.+?)( \(karşı saha, bizim taraftan bakış\))?\. Bölgeye dokun, sadece oradaki klipler kalsın\.$/, (m, a, b) => (I18N[a] || a) + (b ? ' (opponent court, seen from our side)' : '') + '. Tap a zone to keep only the clips there.'],
+  [/^(\d+) Ödev$/, (m, n) => n + pl(n, ' Assignment', ' Assignments')],
+  [/^Ödevlerimi İzle \((\d+)\) →$/, 'Watch my assignments ($1) →'],
+  [/^(\d+) maç$/, (m, n) => n + pl(n, ' match', ' matches')],
+  [/^Bölge (\d+): (\d+) klip$/, (m, z, n) => 'Zone ' + z + ': ' + n + pl(n, ' clip', ' clips')],
+  [/^klip {2}• {2}yaklaşık (.+)$/, 'clips  •  about $1'], [/^klip {2}• {2}önizleme$/, 'clips  •  preview'],
+  [/^Klip (\d+) \/ (\d+)(.*)$/, (m, a, b, r) => 'Clip ' + a + ' / ' + b + trWords(r)],
+  [/^(\d+) dk$/, '$1 min'],
+  [/^kazanılan: (.*)$/, (m, r) => 'won: ' + r.replace(/servis/g, 'serve').replace(/atak/g, 'attack').replace(/blok/g, 'block').replace(/rakip hatası/g, 'opp. errors')],
+  [/^Karşılama (\d+)$/, 'Reception $1'], [/^Servis (\d+)$/, 'Serve $1'], [/^SO sayısı (\d+)$/, 'SO points $1'], [/^BP sayısı (\d+)$/, 'BP points $1'],
+  [/^her ([\d,]+) karşılamada 1 sayı$/, '1 point every $1 receptions'], [/^her ([\d,]+) serviste 1 break point$/, '1 break point every $1 serves'],
+  [/^sonradan girdi {2}• {2}set numarası daireli: o seti servisle başlayan takım {2}• {2}İstatistikçi: (.*)$/, 'substitute  •  circled set number: team that served first in that set  •  Statistician: $1'],
+  [/^sonradan girdi {2}• {2}set numarası daireli: o seti servisle başlayan takım$/, 'substitute  •  circled set number: team that served first in that set'],
+  [/^(\d+) ödev · (\d+) devam eden$/, (m, a, b) => a + pl(a, ' assignment', ' assignments') + ' · ' + b + ' in progress'],
+  [/^(\d+) \/ (\d+) klip izlendi(.*)$/, (m, a, b, r) => a + ' / ' + b + ' clips watched' + trWords(r)],
+  [/^(\d+) klip$/, (m, n) => n + pl(n, ' clip', ' clips')],
+  [/^(\d+) maç {2}• {2}(\d+) set {2}• {2}3B Performans Özeti$/, (m, a, b) => a + pl(a, ' match', ' matches') + '  •  ' + b + pl(b, ' set', ' sets') + '  •  Performance summary'],
+  [/^ATAK SAYI % \((\d+)\)$/, 'ATTACK KILL % ($1)'], [/^KARŞILAMA POZ % \((\d+)\)$/, 'RECEPTION POS % ($1)'], [/^SERVİS ACE \/ HATA \((\d+)\)$/, 'SERVE ACE / ERROR ($1)'],
+  [/^(\d+) maçta forma numarası eşleşmediği için o maçlar hesaba katılmadı\.$/, (m, n) => n + pl(n, ' match was', ' matches were') + ' not counted because your jersey number did not match.'],
+  [/^(\d+) servis {2}• {2}(\d+) ace$/, '$1 serves  •  $2 aces'], [/^(\d+) atak {2}• {2}(\d+)% sayı$/, '$1 attacks  •  $2% kills'],
+  [/^Toplam \((\d+) maç\)$/, 'Total ($1 matches)'],
+  [/^(\d+) \/ (\d+) atak$/, '$1 / $2 attacks'], [/^(\d+) \/ (\d+) karşılama$/, '$1 / $2 receptions'], [/^(\d+) karşılama$/, '$1 receptions'],
+  [/^(\d+) servis • (\d+) ace • (\d+) hata$/, '$1 serves • $2 aces • $3 errors'],
+  [/^Sayı \(maç başına\): (.*)$/, 'Points (per match): $1'], [/^Atak sayı %: (.*)$/, 'Attack kill %: $1'], [/^Servis \(ace \+ hatasız %\): (.*)$/, 'Serve (ace + error-free %): $1'],
+  [/^([+−-]?\d+) K-K$/, '$1 W-L'], [/^(\d+) SAYI$/, '$1 POINTS'],
+  [/^(.+) — Sezon Raporu$/, '$1 — Season Report'], [/^Sezon raporu · (.*)$/, 'Season report · $1'],
+  [/^MAÇLAR (\d+) \/ (\d+)$/, 'MATCHES $1 / $2'], [/^(\d+) Sayı$/, '$1 Points'],
+  [/^([+−.\d-]+) K-K {2}· {2}([\d,]+) sayı\/set$/, '$1 W-L  ·  $2 pts/set'], [/^([+−.\d-]+) K-K {2}· {2}(\d+) maç$/, '$1 W-L  ·  $2 matches'],
+  [/^(\d+) sayı \/ (\d+) atak$/, '$1 kills / $2 attacks'], [/^%(\d+) Poz$/, '$1% Pos'], [/^%(\d+) Mük {2}· {2}(\d+) top$/, '$1% Exc  ·  $2 balls'],
+  [/^(\d+) direkt sayı katkısı$/, '$1 direct points'], [/^(\d+)G$/, '$1W'], [/^(\d+)M$/, '$1L'],
+  [/^(.+) · SEZON TOPLAMI$/, '$1 · SEASON TOTAL'],
+  [/^Oyuncular isimleriyle birleştirildi · (\d+) maç · (\d+) set$/, 'Players merged by name · $1 matches · $2 sets'],
+  [/^([\d,–]+) karşılamada 1 sayı$/, '1 point per $1 receptions'], [/^([\d,–]+) serviste 1 BP$/, '1 BP per $1 serves'],
+  [/^(\d+) top · (\d+) hata · (\d+) blok$/, '$1 balls · $2 errors · $3 blocked'],
+  [/^Video açılamadı \(YouTube hata (.*)$/, 'Video could not be opened (YouTube error $1']
+];
+const I18N_W = [
+  [/(\d+)\. set\b/g, 'Set $1'], [/(\d+) Maç \((\d+) Set\)/g, '$1 Matches ($2 Sets)'], [/Sezon raporu/g, 'Season report'], [/Tüm gruplar/g, 'All groups'],
+  [/✓ tamamlandı/g, '✓ completed'], [/bizim takım/g, 'our team'], [/Pasör çaprazı/g, 'Opposite'], [/Orta oyuncu/g, 'Middle blocker'],
+  [/(?<!\p{L})Smaçör(?!\p{L})/gu, 'Outside hitter'], [/(?<!\p{L})Pasör(?!\p{L})/gu, 'Setter'],
+  [/(?<!\p{L})Servis(?!\p{L})/gu, 'Serve'], [/(?<!\p{L})Karşılama(?!\p{L})/gu, 'Reception'], [/(?<!\p{L})Atak(?!\p{L})/gu, 'Attack'], [/(?<!\p{L})Blok(?!\p{L})/gu, 'Block'],
+  [/(?<!\p{L})Defans(?!\p{L})/gu, 'Dig'], [/(?<!\p{L})Pas(?!\p{L})/gu, 'Set'], [/(\d)\. bölge/g, 'zone $1']
+];
+const I18N_OUT = ['Float', 'Jump', 'Season report', 'All groups', 'completed', 'our team', 'Middle blocker', 'Outside hitter', 'Opposite', 'Matches', 'Setter', 'Serve', 'Reception', 'Attack', 'Block', 'Dig', 'Sets', 'Set', 'zone'];
+function trWords(s) { let x = s; for (const [rx, rp] of I18N_W) x = x.replace(rx, rp); return x; }
+function trCore(k) {
+  let o = Object.prototype.hasOwnProperty.call(I18N, k) ? I18N[k] : null;
+  if (o == null) for (const [rx, rp] of I18N_RX) { if (rx.test(k)) { o = k.replace(rx, rp); break; } }
+  if (o == null) { const x = trWords(k); if (x !== k && !/\p{Ll}/u.test(I18N_OUT.reduce((a, w) => a.split(w).join(' '), x))) o = x; }
+  if (o == null && k.indexOf(' • ') > 0) { const p = k.split(/( +• +)/), q = p.map((t, i) => (i % 2 || !t ? t : (trCore(t.trim()) != null ? t.replace(t.trim(), trCore(t.trim())) : t))).join(''); if (q !== k) o = q; }
+  return o;
+}
+function trText(s) {
+  if (LANG !== 'en' || !s) return s;
+  const k = s.trim(); if (!k) return s;
+  const o = trCore(k);
+  if (o == null || o === k) return s;
+  const i = s.indexOf(k);
+  return s.slice(0, i) + o + s.slice(i + k.length);
+}
+const I18N_ATTR = ['placeholder', 'title', 'aria-label', 'data-tip'];
+function trAttr(el, a) { const v = el.getAttribute(a); if (!v) return; const t = v.split('\n').map(trText).join('\n'); if (t !== v) el.setAttribute(a, t); }
+function trTree(root) {
+  if (LANG !== 'en' || !root) return;
+  if (root.nodeType === 3) { if (root.parentElement && root.parentElement.closest('[translate=no]')) return; const t = trText(root.nodeValue); if (t !== root.nodeValue) root.nodeValue = t; return; }
+  if (root.nodeType !== 1 || /^(SCRIPT|STYLE|TEXTAREA)$/.test(root.tagName)) return;
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n;
+  while ((n = w.nextNode())) { if (n.parentElement && (/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentElement.tagName) || n.parentElement.closest('[translate=no]'))) continue; const t = trText(n.nodeValue); if (t !== n.nodeValue) n.nodeValue = t; }
+  I18N_ATTR.forEach(a => { if (root.hasAttribute && root.hasAttribute(a)) trAttr(root, a); root.querySelectorAll('[' + a + ']').forEach(el => trAttr(el, a)); });
+}
+function startI18n() {
+  document.documentElement.lang = LANG;
+  if (LANG !== 'en') return;
+  trTree(document.body);
+  new MutationObserver(ms => ms.forEach(m => {
+    if (m.type === 'childList') m.addedNodes.forEach(trTree);
+    else if (m.type === 'characterData') trTree(m.target);
+    else if (m.type === 'attributes') trAttr(m.target, m.attributeName);
+  })).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: I18N_ATTR });
+}
+function setLang(v) { lsSet('mv_lang', v === 'en' ? 'en' : 'tr'); location.reload(); }
+const langBtn = cls => '<span class="lgsw ' + (cls || '') + '" role="group" aria-label="Language"><button type="button" data-lang="tr" class="' + (LANG === 'tr' ? 'on' : '') + '">TR</button><button type="button" data-lang="en" class="' + (LANG === 'en' ? 'on' : '') + '">EN</button></span>';
+
 const SK = { S: 'Servis', R: 'Karşılama', A: 'Atak', B: 'Blok', D: 'Defans', E: 'Pas', F: 'Free' };
 const SKO = ['S', 'R', 'A', 'B', 'D', 'E', 'F'];
 const EVO = ['#', '+', '!', '-', '/', '='], EVL = { '#': '#', '+': '+', '!': '!', '-': '−', '/': '/', '=': '=' };
@@ -1340,7 +1532,7 @@ function loginShell(right) {
     '<div class="lga-m" aria-hidden="true"><div class="lga-ml"><div class="lga-mbr">' + TVF_LOGO + '<div><b>TVF SPOR LİSESİ</b><span>Maç video · klip · rapor</span></div></div>' +
     '<div class="lga-mic"><i>' + LGI.play + '</i><i>' + LGI.chart + '</i><i>' + LGI.clip + '</i></div></div>' +
     '<div class="lga-mb"><img src="mikasa-3d.png" alt="" onerror="this.style.display=\'none\'"></div></div></div>' +
-    '<div class="lgf">' + right + '</div></div></div>';
+    '<div class="lgf"><div class="lgl">' + langBtn('lt') + '</div>' + right + '</div></div></div>';
 }
 function renderLogin(mode) {
   mode = mode || 'in';
@@ -2565,8 +2757,8 @@ async function viewOdevler() {
     ODEV_N = rows.filter(r => r.d < r.n).length; updOdevBadge();
     $('main').innerHTML = miniHero('TVF ANALYSIS · KLİP ÖDEVLERİ', 'Ödevlerim', rows.length + ' ödev · ' + ODEV_N + ' devam eden') + (rows.length ? '<div class="olist">' + rows.map(r => {
       const fin = r.n && r.d >= r.n;
-      return '<div class="oc' + (fin ? ' fin' : '') + '" data-go="#odev/' + r.a.id + '"><div class="ot"><b>' + esc(r.a.title) + '</b>' + (fin ? '<span class="tag g">✓ tamamlandı</span>' : r.d ? '<span class="tag y">devam ediyor</span>' : '<span class="tag r">yeni</span>') + '</div>' +
-        '<div class="mut">' + esc(gName(r.a.group_id)) + '  •  ' + fdt(r.a.created_at) + '  •  ' + r.n + ' klip</div>' + (r.a.note ? '<div class="on">' + esc(r.a.note) + '</div>' : '') +
+      return '<div class="oc' + (fin ? ' fin' : '') + '" data-go="#odev/' + r.a.id + '"><div class="ot"><b translate="no">' + esc(r.a.title) + '</b>' + (fin ? '<span class="tag g">✓ tamamlandı</span>' : r.d ? '<span class="tag y">devam ediyor</span>' : '<span class="tag r">yeni</span>') + '</div>' +
+        '<div class="mut">' + esc(gName(r.a.group_id)) + '  •  ' + fdt(r.a.created_at) + '  •  ' + r.n + ' klip</div>' + (r.a.note ? '<div class="on" translate="no">' + esc(r.a.note) + '</div>' : '') +
         '<div class="pb"><i style="width:' + (r.n ? r.d / r.n * 100 : 0).toFixed(0) + '%"></i></div><div class="mut">' + r.d + ' / ' + r.n + ' klip izlendi</div></div>';
     }).join('') + '</div>' : '<div class="card empty">Henüz ödevin yok. Antrenörün klip ödevi gönderdiğinde burada görünecek.</div>');
     return;
@@ -2602,8 +2794,8 @@ async function viewOdev(id) {
       '<div class="card"><h2>Ödevi sil</h2><div class="row"><div class="mut">Ödev ve oyuncuların ilerlemesi silinir.</div><button class="btn sm ghost" data-act="delodev" data-id="' + id + '">Ödevi sil</button></div></div>';
   }
   CV = { mode: 'o', A: a, list: items, cur: -1, playing: false, vid: items.length ? items[0].y : null, done: new Set((prog || []).filter(p => p.user_id === ME.p.id).map(p => p.item)) };
-  $('main').innerHTML = '<div class="mh"><div><div class="t">' + esc(a.title) + '</div><div class="s">' + esc(gName(a.group_id)) + '  •  ' + fdt(a.created_at) + '  •  ' + items.length + ' klip</div></div>' +
-    '<div class="sets"><a class="btn sm ghost" href="#odev">← Ödevler</a></div></div>' + (a.note ? '<div class="onote"><b>Antrenör notu:</b> ' + esc(a.note) + '</div>' : '') +
+  $('main').innerHTML = '<div class="mh"><div><div class="t" translate="no">' + esc(a.title) + '</div><div class="s">' + esc(gName(a.group_id)) + '  •  ' + fdt(a.created_at) + '  •  ' + items.length + ' klip</div></div>' +
+    '<div class="sets"><a class="btn sm ghost" href="#odev">← Ödevler</a></div></div>' + (a.note ? '<div class="onote"><b>Antrenör notu:</b> <span translate="no">' + esc(a.note) + '</span></div>' : '') +
     '<div class="kl" style="margin-top:12px"><div>' + playerHTML() + '</div><div class="side"><div class="lh" id="lh"></div><div class="list" id="list"></div></div></div>' + staff;
   initCtl(); renderList(); renderNow();
   if (items.length) loadYT(items[0].y); else vmsg('<b>Bu ödevde klip yok</b>');
@@ -4114,6 +4306,7 @@ const IC = {
   menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
   dl: '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
   key: '<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/>',
   out: '<path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10"/>'
 };
 const ic = k => '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">' + IC[k] + '</svg>';
@@ -4140,7 +4333,7 @@ function shell(active, body) {
   app.innerHTML = '<div class="top"><div class="top-in"><div class="brand" data-act="home">' + TVF_LOGO + '<span class="brand-t"><b>TVF ANALYSIS</b></span></div><div class="nav">' +
     it.map(x => '<a href="' + x[1] + '" class="' + (active === x[0] ? 'on' : '') + '">' + ic(x[0]) + x[2] + badge(x[0]) + '</a>').join('') + '</div>' +
     '<div class="who"><span class="who-u" data-act="menu" role="button" tabindex="0" aria-label="Menüyü aç"><span class="who-av">' + esc(initialsOf(nm)) + '</span><span class="nm"><b>' + esc(nm) + '</b></span>' + (isAdmin() ? '<span class="role">YÖNETİCİ</span>' : isCoach() ? '<span class="role">ANTRENÖR</span>' : '') + '</span>' +
-    '<button class="top-pw" data-act="mypw">' + LGI.lock + 'Şifre</button><button class="top-out" data-act="logout">Çıkış</button></div></div></div><div class="wrap" id="main">' + body + '</div>' +
+    langBtn() + '<button class="top-pw" data-act="mypw">' + LGI.lock + 'Şifre</button><button class="top-out" data-act="logout">Çıkış</button></div></div></div><div class="wrap" id="main">' + body + '</div>' +
     '<nav class="bn">' + bot.map(k => { const x = it.find(y => y[0] === k); return '<a href="' + x[1] + '" class="' + (active === k ? 'on' : '') + '">' + ic(k) + '<span>' + SHORT[k] + '</span>' + badge(k) + '</a>'; }).join('') +
     '<button data-act="menu" class="' + (['grp', 'pl', 'act'].indexOf(active) >= 0 && bot.indexOf(active) < 0 ? 'on' : '') + '">' + ic('menu') + '<span>Menü</span>' + (isAdmin() && pendingCount ? '<span class="badge">' + pendingCount + '</span>' : '') + '</button></nav>';
   renderBk();
@@ -4162,6 +4355,7 @@ function openMenu() {
     items.map(x => '<a href="' + x[0] + '" data-close="1"><span class="sh-ic">' + ic(x[2]) + '</span><span>' + esc(x[1]) + '</span>' + (x[3] ? '<span class="sh-bdg">' + esc(x[3]) + '</span>' : '') + '</a>').join('') +
     '<div class="sh-sep"></div>' +
     (standalone() ? '' : '<button data-act="install"><span class="sh-ic">' + ic('dl') + '</span><span>Uygulamayı telefona yükle</span></button>') +
+    '<button data-lang="' + (LANG === 'en' ? 'tr' : 'en') + '"><span class="sh-ic">' + ic('globe') + '</span><span>' + (LANG === 'en' ? 'Türkçe' : 'English') + '</span></button>' +
     '<button data-act="mypw"><span class="sh-ic">' + ic('key') + '</span><span>Şifremi değiştir</span></button>' +
     '<button class="sh-out" data-act="logout"><span class="sh-ic">' + ic('out') + '</span><span>Çıkış</span></button></div></div>';
   document.body.appendChild(d);
@@ -4221,6 +4415,7 @@ document.addEventListener('click', async e => {
   }
   if (t.closest('[data-close]')) closeDlg();
   const pwb = t.closest('[data-pw]'); if (pwb) { coachPasswordDialog(pwb.getAttribute('data-pw'), pwb.getAttribute('data-pwn')); return; }
+  const lng = t.closest('[data-lang]'); if (lng) { if (lng.getAttribute('data-lang') !== LANG) setLang(lng.getAttribute('data-lang')); return; }
   const lm = t.closest('[data-lm]'); if (lm) { renderLogin(lm.getAttribute('data-lm')); return; }
   const a = t.closest('[data-act]');
   if (a) {
@@ -4451,6 +4646,7 @@ document.addEventListener('keydown', e => {
 });
 
 /* ---------- start ---------- */
+startI18n();
 if (!window.supabase || /BURAYA/.test(SUPABASE_URL + SUPABASE_KEY)) {
   app.innerHTML = '<div class="login"><div class="hd"><b>Ayar eksik</b><span>Supabase bilgileri girilmemiş</span></div><div class="bd" style="padding-top:16px">index.html içindeki SUPABASE_URL ve SUPABASE_KEY satırlarına Supabase "Connect" ekranındaki Project URL ve publishable key yazılmalı.</div></div>';
 } else {
