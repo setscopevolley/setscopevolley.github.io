@@ -399,6 +399,9 @@ details.adv>div,details.adv>.two{margin-bottom:8px}
 .tchip.sel{background:linear-gradient(180deg,#E31C45 0%,#C40F34 100%);border-color:#C40F34;color:#fff;box-shadow:0 6px 14px -6px rgba(217,22,54,.6)}
 .tchip.sel::before{content:"✓";font-size:11px;font-weight:800;line-height:1}
 .tchip.sel small{background:rgba(255,255,255,.22);color:#fff}
+.tchip.tmg{border-style:dashed;border-color:#CBD5E1;background:transparent;color:#C8102E}
+.tchip.tmg svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.tchip.tmg:hover{background:#FEF2F4;border-color:#F9CFD7;color:#C8102E}
 .mlist2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .mc2{background:#fff;border:1px solid #E4E9F2;box-shadow:0 10px 26px -12px rgba(15,23,42,.12),0 2px 5px rgba(15,23,42,.04);cursor:pointer;overflow:hidden;border-radius:16px;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;display:flex;flex-direction:column;font-family:"Inter","Segoe UI",-apple-system,BlinkMacSystemFont,sans-serif}
 .mc2:hover{transform:translateY(-4px);border-color:#CFD8E6;box-shadow:0 20px 36px -14px rgba(15,23,42,.22)}
@@ -1296,6 +1299,7 @@ async function boot(session) {
     startTracking();
     BASKET = isCoach() ? lsGet('mv_basket_' + p.id, []) : [];
     await countOdev();
+    await loadTMerge();
     if (!location.hash) {   // telefon siteyi arka planda kapatıp yeniden açtıysa son sayfaya dön (20 dk içinde)
       const L = lsGet('mv_last', null);
       if (L && L.u === p.id && L.h && Date.now() - L.t < 20 * 60 * 1000) history.replaceState(null, '', location.pathname + location.search + '#' + L.h);
@@ -1393,12 +1397,176 @@ let HOME_DATA = null;
 function teamKey(s) {
   return String(s || '').trim().replace(/\s+/g, ' ').toLocaleUpperCase('tr-TR');
 }
-function matchTeams(m) {
+/* ---------- takım adı birleştirme (otomatik akıllı eşleştirme + manuel birleştir / ayır) ---------- */
+const TM_NOISE = new Set('SPOR SPORT SPORTS KULUBU KULUP KLUBU SK GSK BSK JSK VK VB VOLEYBOL VOLEYBOLU VOLLEY VOLLEYBALL BELEDIYE BELEDIYESI BLD BEL BB BBSK BUYUKSEHIR AKADEMI AKADEMISI ACADEMY ANADOLU LISESI LISE KOLEJI KOLEJ OKULU OKULLARI GENCLIK DERNEGI TAKIMI LIG LIGI SEZON SPORKULUBU'.split(' '));
+const TM_CAT = new Set('GENC GENCLER YILDIZ YILDIZLAR KUCUK KUCUKLER MIDI MINIK MINI KADIN KADINLAR BAYAN ERKEK ERKEKLER II III'.split(' '));
+function teamNorm(s) {
+  let x = String(s || '')
+    .replace(/Ã§|Ã‡/g, 'C').replace(/ÄŸ|Äž|Ð|ð/g, 'G').replace(/Ä±|Ä°|Ý|ý/g, 'I').replace(/Ã¶|Ã–/g, 'O').replace(/ÅŸ|Åž|Þ|þ/g, 'S').replace(/Ã¼|Ãœ/g, 'U')
+    .toLocaleUpperCase('tr-TR').replace(/[ÇĞİIÖŞÜÂÎÛ]/g, c => ({ 'Ç': 'C', 'Ğ': 'G', 'İ': 'I', 'I': 'I', 'Ö': 'O', 'Ş': 'S', 'Ü': 'U', 'Â': 'A', 'Î': 'I', 'Û': 'U' }[c]));
+  x = x.replace(/\b(?:19|20)?\d\d\s*[-\/]\s*(?:19|20)?\d\d\b/g, ' ').replace(/\b(?:19|20)\d\d\b/g, ' ');   // sezon / yıl (26-27, 2025-2026)
+  return x.replace(/[^A-Z0-9]+/g, ' ').replace(/(\d)([A-Z])/g, '$1 $2').replace(/([A-Z])(\d)/g, '$1 $2').replace(/\s+/g, ' ').trim();
+}
+const TINF = {};
+function teamInfo(raw) {
+  const k = String(raw || '');
+  if (TINF[k]) return TINF[k];
+  const n = teamNorm(k), toks = n.split(' ').filter(Boolean), cat = [], core = [];
+  const isCat = t => /^\d+$/.test(t) || TM_CAT.has(t);
+  toks.forEach(t => { if (isCat(t)) { if (cat.indexOf(t) < 0) cat.push(t); } else if (t.length > 1 && !TM_NOISE.has(t) && core.indexOf(t) < 0) core.push(t); });
+  if (!core.length) toks.forEach(t => { if (!isCat(t) && t.length > 1 && core.indexOf(t) < 0) core.push(t); });
+  return (TINF[k] = { raw: k, n, core, cat: cat.sort().join(' ') });
+}
+const tmTokEq = (a, b) => a === b || (a.length >= 5 && b.length >= 5 && levDist(a, b) <= 1);
+function teamSimilar(A, B) {
+  if (!A.core.length || !B.core.length) return false;
+  if (A.core.join(' ') === B.core.join(' ')) return true;
+  const sh = A.core.length <= B.core.length ? A : B, lo = sh === A ? B : A;
+  if (!tmTokEq(sh.core[0], lo.core[0])) return false;                         // ilk kelime aynı olmalı (ör. GALATASARAY …)
+  if (sh.core.length === 1 && sh.core[0].length < 4 && lo.core.length > 1) return false;   // "GS" gibi kısaltmalar otomatik birleşmez
+  return sh.core.every(t => lo.core.some(u => tmTokEq(t, u)));
+}
+const tmPair = (a, b) => a < b ? a + '||' + b : b + '||' + a;
+/* kurallar Supabase'de (app_settings / team_merge) herkes için ortak; tablo yoksa bu cihazda saklanır */
+let TMS = null, TMS_OK = true;
+const tmNorm = v => { v = v || {}; return { join: Object.assign({}, v.join), split: Object.assign({}, v.split), pref: Object.assign({}, v.pref) }; };
+function getTMerge() { return tmNorm(TMS_OK && TMS ? TMS : lsGet('mv_tmerge', null)); }
+async function loadTMerge() {
+  if (!TMS_OK || !sb) return;
+  try {
+    const { data, error } = await sb.from('app_settings').select('value').eq('key', 'team_merge').maybeSingle();
+    if (error) { TMS_OK = false; return; }
+    TMS = tmNorm(data && data.value);
+    const loc = lsGet('mv_tmerge', null);   // bu cihazda daha önce yapılmış birleştirmeler bir kez ortak listeye taşınır
+    if (loc && isCoach() && (Object.keys(loc.join || {}).length || Object.keys(loc.split || {}).length)) {
+      const v = tmNorm(TMS); ['join', 'split', 'pref'].forEach(k => Object.assign(v[k], (loc || {})[k] || {}));
+      if (await saveTMerge(v)) { try { localStorage.removeItem('mv_tmerge'); } catch (e) {} }
+    }
+  } catch (e) { TMS_OK = false; }
+}
+async function saveTMerge(v) {
+  v = tmNorm(v);
+  if (!TMS_OK) { lsSet('mv_tmerge', v); return true; }
+  const { error } = await sb.from('app_settings').upsert({ key: 'team_merge', value: v, updated_at: new Date().toISOString(), updated_by: ME.p.id });
+  if (error) { toast('Takım birleştirme kaydedilemedi: ' + errTR(error)); return false; }
+  TMS = v; return true;
+}
+async function editTMerge(fn) { await loadTMerge(); const cur = getTMerge(); fn(cur); return saveTMerge(cur); }
+let TCUR = null;   // geçerli sayfanın takım kümeleri
+// items: [{ raw, mid, src: 't' (maç adı) | 'd' (.dvw) }]
+function setTeamIndex(items) {
+  const TM = getTMerge(), by = {};
+  items.forEach(it => {
+    const inf = teamInfo(it.raw); if (!inf.n || !inf.core.length) return;
+    const x = by[inf.n] = by[inf.n] || { n: inf.n, inf, raws: {}, mids: {}, t: 0, d: 0 };
+    x.raws[it.raw] = (x.raws[it.raw] || 0) + 1; if (it.mid) x.mids[it.mid] = 1;
+    if (it.src === 'd') x.d++; else x.t++;
+  });
+  const nodes = Object.values(by), par = {};
+  nodes.forEach(x => { par[x.n] = x.n; });
+  const find = k => { while (par[k] !== k) { par[k] = par[par[k]]; k = par[k]; } return k; };
+  const mem = r => nodes.filter(x => find(x.n) === r);
+  const sig = r => { const s = {}; mem(r).forEach(x => { if (x.inf.cat) s[x.inf.cat] = 1; }); return Object.keys(s); };
+  const unite = (a, b, force) => {
+    const ra = find(a), rb = find(b); if (ra === rb) return false;
+    const A = mem(ra), B = mem(rb);
+    for (const p of A) for (const q of B) if (TM.split[tmPair(p.n, q.n)]) return false;
+    if (!force) { const s = {}; sig(ra).concat(sig(rb)).forEach(v => { s[v] = 1; }); if (Object.keys(s).length > 1) return false; }
+    par[rb] = ra; return true;
+  };
+  Object.keys(TM.join).forEach(pk => { const v = TM.join[pk], arr = (Array.isArray(v) ? v : pk.split('||')).filter(n => par[n] != null); for (let i = 1; i < arr.length; i++) unite(arr[0], arr[i], true); });
+  const auto = {};
+  // 1) aynı kategori (1. Lig / 2. Lig / Genç …) ve benzer isim
+  for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {
+    const A = nodes[i], B = nodes[j];
+    if (A.inf.cat === B.inf.cat && teamSimilar(A.inf, B.inf) && unite(A.n, B.n)) auto[tmPair(A.n, B.n)] = 1;
+  }
+  // 2) sadece maç adında geçen kategorisiz kısa isim (ör. "TVF") -> tek bir kategorili .dvw takımına uyuyorsa
+  nodes.forEach(x => {
+    const r = find(x.n); if (sig(r).length || mem(r).some(y => y.d)) return;
+    const cand = {}; nodes.forEach(y => { if (y.d && y.inf.cat && teamSimilar(x.inf, y.inf)) cand[find(y.n)] = y; });
+    const ks = Object.keys(cand);
+    if (ks.length === 1 && unite(ks[0], x.n)) auto[tmPair(x.n, cand[ks[0]].n)] = 1;
+  });
+  const top = x => Object.keys(x.raws).sort((a, b) => x.raws[b] - x.raws[a] || a.length - b.length)[0];
+  const C = {}; nodes.forEach(x => { const r = find(x.n); (C[r] = C[r] || []).push(x); });
+  const of = {}, byKey = {}, list = [];
+  Object.keys(C).forEach(r => {
+    const ms = C[r];
+    const rep = ms.slice().sort((a, b) => a.inf.core.length - b.inf.core.length || a.n.length - b.n.length || a.n.localeCompare(b.n))[0];
+    const key = 'T:' + rep.n;
+    const pref = ms.find(x => TM.pref[x.n]), prefName = pref ? (typeof TM.pref[pref.n] === 'string' ? TM.pref[pref.n] : top(pref)) : '';
+    const shortN = pref || ms.slice().sort((a, b) => b.t - a.t || (b.t + b.d) - (a.t + a.d) || top(a).length - top(b).length)[0];
+    const dvs = ms.filter(x => x.d);
+    const fullN = pref || (dvs.length ? dvs.sort((a, b) => b.d - a.d || top(b).length - top(a).length)[0] : shortN);
+    const mids = {}; ms.forEach(x => Object.assign(mids, x.mids));
+    const e = { key, name: prefName || top(shortN), full: prefName || top(fullN), disp: shortN.n, nodes: ms.map(x => ({ n: x.n, raw: top(x), d: x.d })), m: Object.keys(mids).length };
+    ms.forEach(x => Object.keys(x.raws).forEach(w => { of[w] = key; }));
+    byKey[key] = e; list.push(e);
+  });
+  list.sort((a, b) => b.m - a.m || a.name.localeCompare(b.name, 'tr'));
+  TCUR = { of, byKey, list, auto };
+  return TCUR;
+}
+const teamKeyOf = raw => (TCUR && TCUR.of[raw]) || ('T:' + teamInfo(raw).n);
+const teamName = (k, fb) => (TCUR && TCUR.byKey[k] && TCUR.byKey[k].name) || fb || '';
+const teamFull = (k, fb) => (TCUR && TCUR.byKey[k] && TCUR.byKey[k].full) || fb || '';
+function titleParts(m) {
   const raw = String(m.title || '').trim();
   let parts = raw.split(/\s*[–—]\s*|\s+-\s+/).map(s => s.trim()).filter(Boolean);
   if (!parts.length && m.team_name) parts = [String(m.team_name).trim()];
-  const out = [], seen = {};
-  parts.forEach(p => { const k = teamKey(p); if (k && !seen[k]) { seen[k] = 1; out.push([k, p]); } });
+  return parts;
+}
+const titleItems = list => { const out = []; list.forEach(m => titleParts(m).forEach(p => out.push({ raw: p, mid: m.id, src: 't' }))); return out; };
+function openTMergeDialog() {
+  if (!TCUR) return;
+  const TM = getTMerge(), L = TCUR.list.slice().sort((a, b) => a.name.localeCompare(b.name, 'tr'));
+  const nm = k => { const e = TCUR.byKey[k]; return e ? e.name : k; };
+  const nodeRaw = {}; TCUR.list.forEach(e => e.nodes.forEach(x => { nodeRaw[x.n] = x.raw; }));
+  const opts = L.map(e => '<option value="' + esc(e.key) + '">' + esc(e.name) + ' (' + e.m + ' maç' + (e.nodes.length > 1 ? ' · ' + e.nodes.length + ' yazım' : '') + ')</option>').join('');
+  const grp = TCUR.list.filter(e => e.nodes.length > 1);
+  const autoHtml = grp.length ? '<div class="pm-list"><div class="lbl" style="margin-bottom:4px">BİRLEŞEN YAZIMLAR (' + grp.length + ' takım)</div>' +
+    grp.map(e => e.nodes.filter(x => x.n !== e.disp).map(x => '<div class="pm-row"><div><span>' + esc(x.raw) + '</span> → <b>' + esc(e.name) + '</b></div><button type="button" class="btn sm ghost" data-tsplit="' + esc(x.n) + '|' + esc(e.disp) + '">Ayır</button></div>').join('')).join('') + '</div>' : '';
+  const joins = Object.keys(TM.join), splits = Object.keys(TM.split);
+  const lab = n => esc(nodeRaw[n] || n);
+  const joinHtml = joins.length ? '<div class="pm-list"><div class="lbl" style="margin-bottom:4px">ELLE BİRLEŞTİRİLENLER (' + joins.length + ')</div>' +
+    joins.map(pk => { const ab = pk.split('||'); return '<div class="pm-row"><div><span>' + lab(ab[0]) + '</span> + <b>' + lab(ab[1]) + '</b></div><button type="button" class="btn sm ghost" data-tunjoin="' + esc(pk) + '">Geri al</button></div>'; }).join('') + '</div>' : '';
+  const splitHtml = splits.length ? '<div class="pm-list"><div class="lbl" style="margin-bottom:4px">AYRI TUTULANLAR (' + splits.length + ')</div>' +
+    splits.map(pk => { const ab = pk.split('||'); return '<div class="pm-row"><div><span>' + lab(ab[0]) + '</span> ≠ <span>' + lab(ab[1]) + '</span></div><button type="button" class="btn sm ghost" data-tunsplit="' + esc(pk) + '">Kaldır</button></div>'; }).join('') + '</div>' : '';
+  const where = TMS_OK ? '<div class="mut" style="margin:10px 0 0;color:#047857">✓ Birleştirmeler herkes için ortak kaydedilir (bütün antrenörler ve oyuncular aynı takım listesini görür).</div>'
+    : '<div class="err" style="margin:10px 0 0">Şu an sadece bu cihazda saklanıyor. Herkeste görünmesi için <b>takim_birlestirme.sql</b> Supabase\'de çalıştırılmalı.</div>';
+  const body = (L.length >= 2
+    ? '<div class="mut" style="margin-bottom:10px">Aynı takımın farklı yazımları (ör. GALATASARAY / GALATASARAY HDI SİGORTA) otomatik birleşir. Birleşmeyenleri buradan birleştirebilir, yanlış birleşeni ayırabilirsin.</div>' +
+      '<label class="f" for="tmKeep">ASIL TAKIM (KALACAK İSİM)</label><select class="in" id="tmKeep">' + opts + '</select>' +
+      '<label class="f" for="tmDrop">BİRLEŞTİRİLECEK DİĞER YAZIM</label><select class="in" id="tmDrop">' + opts + '</select>'
+    : '<div class="mut">Birleştirilecek en az 2 takım olmalı.</div>') + autoHtml + joinHtml + splitHtml + where;
+  dialog('Takım birleştir / ayır', body, async () => {
+    if (L.length < 2) return true;
+    const kk = $('tmKeep').value, dk = $('tmDrop').value;
+    if (!kk || !dk || kk === dk) return dErr('Farklı iki takım seç.');
+    const keep = TCUR.byKey[kk], drop = TCUR.byKey[dk]; if (!keep || !drop) return dErr('Seçim bulunamadı.');
+    const all = keep.nodes.concat(drop.nodes).map(x => x.n);   // bütün yazımlar saklanır: kural maç listesinde de, analizde de çalışır
+    const ok = await editTMerge(cur => {
+      cur.join[tmPair(keep.disp, drop.disp)] = all;
+      all.forEach(a => all.forEach(b => { if (a !== b) delete cur.split[tmPair(a, b)]; }));
+      all.forEach(n => { cur.pref[n] = keep.name; });
+    });
+    if (!ok) return false;
+    toast(drop.name + ' → ' + keep.name + ' birleştirildi' + (TMS_OK ? ' (herkeste geçerli)' : ''));
+    closeDlg(); await teamsChanged(); return false;
+  }, L.length >= 2 ? 'Birleştir' : 'Tamam');
+  if (L.length >= 2 && $('tmDrop') && $('tmDrop').options.length > 1) $('tmDrop').selectedIndex = 1;
+}
+async function teamsChanged(reopen) {
+  const h = location.hash.replace(/^#\/?/, '');
+  if (/^analiz/.test(h)) await viewAnaliz(AN.tab); else if (HOME_DATA && $('main')) renderHome();
+  if (reopen) openTMergeDialog();
+}
+const tmBtn = () => isCoach() ? '<button type="button" class="tchip tmg" data-act="tmerge" title="Aynı takımın farklı yazımlarını birleştir / ayır"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3l4 4-4 4M4 7h16M8 21l-4-4 4-4M20 17H4"/></svg>Birleştir</button>' : '';
+function matchTeams(m) {
+  const out = [], seen = {}, add = p => { const k = teamKeyOf(p); if (k && !seen[k]) { seen[k] = 1; out.push([k, teamName(k, p)]); } };
+  titleParts(m).forEach(add);
+  const dv = AN.dvn && AN.dvn[m.id]; if (dv && TCUR && TCUR.dv) dv.forEach(add);   // analizde .dvw takım adları da sayılır
   return out;
 }
 function buildTeamBar(list) {
@@ -1417,7 +1585,7 @@ function buildTeamBar(list) {
     '<div class="tm-chips">' +
       '<button type="button" class="tchip' + (!HT.length ? ' on' : '') + '" data-ht="">Tümü<small>' + list.length + '</small></button>' +
       teams.map(t => '<button type="button" class="tchip' + (HT.indexOf(t.key) >= 0 ? ' sel' : '') + '" data-ht="' + esc(t.key) + '">' + esc(t.name) + '<small>' + t.count + '</small></button>').join('') +
-    '</div></div>';
+      tmBtn() + '</div></div>';
 }
 function filterByTeams(list) {
   if (!HT.length) return list;
@@ -1462,6 +1630,7 @@ function homeHero(msAll) {
 function renderHome() {
   if (!HOME_DATA) return viewHome();
   const { msAll, cnt } = HOME_DATA;
+  setTeamIndex(titleItems(msAll));
   const hero = isAdmin() ? newMatchCard() : homeHero(msAll);
   if (isCoach()) {
     if (HF && HF !== '-' && !GR.some(g => g.id === HF)) HF = '';
@@ -1492,7 +1661,7 @@ async function viewHome() {
   shell('home', '<div class="empty">Yükleniyor…</div>');
   try {
     await loadPending();
-    await loadGroups();
+    await Promise.all([loadGroups(), loadTMerge()]);
     const { data: msAll, error } = await selectMatches();
     if (error) throw error;
     await fillSets(msAll);
@@ -2655,13 +2824,11 @@ function buildAnalizTeamBar(list) {
     '<div class="tm-chips">' +
       '<button type="button" class="tchip' + (!AN.t.length ? ' on' : '') + '" data-ant="">Tümü<small>' + list.length + '</small></button>' +
       teams.map(t => '<button type="button" class="tchip' + (AN.t.indexOf(t.key) >= 0 ? ' sel' : '') + '" data-ant="' + esc(t.key) + '">' + esc(t.name) + '<small>' + t.count + '</small></button>').join('') +
-    '</div></div>';
+      tmBtn() + '</div></div>';
 }
 function analizSide(r, m) {
   if (AN.t && AN.t.length === 1) {
-    const k = AN.t[0], kh = teamKey(r.T['*'].name), ka = teamKey(r.T.a.name);
-    const mh = kh === k || kh.indexOf(k) >= 0 || k.indexOf(kh) >= 0;
-    const ma = ka === k || ka.indexOf(k) >= 0 || k.indexOf(ka) >= 0;
+    const k = AN.t[0], mh = teamKeyOf(r.T['*'].name) === k, ma = teamKeyOf(r.T.a.name) === k;
     if (mh && !ma) return '*';
     if (ma && !mh) return 'a';
   }
@@ -2683,15 +2850,19 @@ function analizTeamName(sel) {
 async function viewAnaliz(tab) {
   if (!ANT.some(t => t[0] === tab)) tab = 'sezon';
   shell('an', '<div class="empty">Yükleniyor…</div>');
-  await loadGroups();
+  await Promise.all([loadGroups(), loadTMerge()]);
   const { data: ms, error } = await selectMatches();
   if (error) { $('main').innerHTML = '<div class="card">Hata: ' + esc(errTR(error)) + '</div>'; return; }
   if (AN.g && !GR.some(g => g.id === AN.g)) AN.g = '';
   const poolGrp = (ms || []).filter(m => !AN.g || m.group_id === AN.g);
+  let T = {};
+  try { T = await getDvws(poolGrp.map(m => m.id)); } catch (e) { $('main').innerHTML = '<div class="card">Hata: ' + esc(errTR(e)) + '</div>'; return; }
+  AN.dvn = {};
+  const tItems = titleItems(poolGrp);
+  poolGrp.forEach(m => { if (!T[m.id]) return; try { const d = pdOf(m.id, T[m.id]); AN.dvn[m.id] = [d.home.name, d.away.name]; tItems.push({ raw: d.home.name, mid: m.id, src: 'd' }, { raw: d.away.name, mid: m.id, src: 'd' }); } catch (e) {} });
+  setTeamIndex(tItems); TCUR.dv = true;
   const teamBar = buildAnalizTeamBar(poolGrp);
   const pool = AN.t.length ? poolGrp.filter(m => matchTeams(m).some(([k]) => AN.t.indexOf(k) >= 0)) : poolGrp;
-  let T = {};
-  try { T = await getDvws(pool.map(m => m.id)); } catch (e) { $('main').innerHTML = '<div class="card">Hata: ' + esc(errTR(e)) + '</div>'; return; }
   const P_ = pool.filter(m => T[m.id]).map(m => { try { return { m, d: pdOf(m.id, T[m.id]), text: T[m.id] }; } catch (e) { return null; } }).filter(Boolean);
   AN.tab = tab; AN.P = P_;
   const sel = P_.filter(x => !AN.off[x.m.id]);
@@ -2916,7 +3087,7 @@ function computeSeasonData(sel) {
   sel.slice().sort((a, b) => (a.m.match_date || '').localeCompare(b.m.match_date || '')).forEach(x => {
     let r; try { r = repOf(x.m.id, x.text); } catch (e) { return; }
     const s = analizSide(r, x.m), o = s === '*' ? 'a' : '*', n = r.sets.length;
-    names[r.T[s].name] = (names[r.T[s].name] || 0) + 1; ns += n;
+    const tnm = teamFull(teamKeyOf(r.T[s].name), r.T[s].name); names[tnm] = (names[tnm] || 0) + 1; ns += n;
     const seenInMatch = {};
     r.R[s].forEach(p => {
       const sp = setsPlayed(p, n), st = r.P[s][p.f]; if (!sp && !st) return;
@@ -3112,14 +3283,14 @@ function seasonBodyHTML(D) {
 function seasonHTML(sel) { return seasonBodyHTML(computeSeasonData(sel)); }
 
 /* rakip analizi */
-function rakipData(team) {
-  const ms = AN.P.filter(x => x.d.home.name === team || x.d.away.name === team);
+function rakipData(team) {   // team: takım anahtarı (birleşik yazımlar)
+  const ms = AN.P.filter(x => teamKeyOf(x.d.home.name) === team || teamKeyOf(x.d.away.name) === team);
   const sel = ms.filter(x => !AN.off[x.m.id]);
   const A = [], Sv = [], Rc = [], rl = [], names = {}, byPlActs = {}, setCnt = {}, ds = [];
   let W = 0, L = 0, sets = 0;
   const pm = getPMerge();
   sel.forEach(x => {
-    const d = x.d, s = d.home.name === team ? '*' : 'a', o = s === '*' ? 'a' : '*';
+    const d = x.d, s = teamKeyOf(d.home.name) === team ? '*' : 'a', o = s === '*' ? 'a' : '*';
     classify(d);
     if (x.m.match_date) ds.push(x.m.match_date);
     let rep = null; try { rep = repOf(x.m.id, x.text); } catch (e) {}
@@ -3463,8 +3634,9 @@ function rakipHeroHTML(team, D, weakRot, weakRec) {
 
 function renderRakip() {
   const P_ = AN.P, cnt = {}, ours = {};
-  P_.forEach(x => { [x.d.home.name, x.d.away.name].forEach(n => { cnt[n] = (cnt[n] || 0) + 1; }); ours[x.m.team_name] = 1; });
-  const teams = Object.keys(cnt).sort((a, b) => (!!ours[a] - !!ours[b]) || cnt[b] - cnt[a] || a.localeCompare(b, 'tr'));
+  P_.forEach(x => { new Set([teamKeyOf(x.d.home.name), teamKeyOf(x.d.away.name)]).forEach(k => { cnt[k] = (cnt[k] || 0) + 1; }); ours[teamKeyOf(x.m.team_name)] = 1; });
+  const tnm = k => teamFull(k, k.replace(/^T:/, ''));
+  const teams = Object.keys(cnt).sort((a, b) => (!!ours[a] - !!ours[b]) || cnt[b] - cnt[a] || tnm(a).localeCompare(tnm(b), 'tr'));
   if (!AN.opp || !cnt[AN.opp]) AN.opp = teams.find(t => !ours[t]) || teams[0];
   const D = rakipData(AN.opp);
   const by = arr => { const o = {}; arr.forEach(a => { (o[a.key] = o[a.key] || []).push(a); }); return Object.keys(o).map(k => ({ k, f: D.names[k].f, name: D.names[k].name, role: D.names[k].role, lib: D.names[k].lib, a: o[k] })).sort((x, y) => y.a.length - x.a.length); };
@@ -3489,19 +3661,20 @@ function renderRakip() {
   const bestRec = rcList.slice().sort((a, b) => b.posP - a.posP || b.n - a.n)[0] || null;
 
   if ($('srHero')) $('srHero').innerHTML = D.sel.length
-    ? rakipHeroHTML(AN.opp, D, weakRot, weakRec)
-    : miniHero('TVF ANALYSIS · RAKİP SCOUTING', AN.opp + ' — Rakip Analizi', 'Analiz etmek için aşağıdan en az bir maç seç');
+    ? rakipHeroHTML(tnm(AN.opp), D, weakRot, weakRec)
+    : miniHero('TVF ANALYSIS · RAKİP SCOUTING', tnm(AN.opp) + ' — Rakip Analizi', 'Analiz etmek için aşağıdan en az bir maç seç');
 
   // Opponent selector & match filter bar
   let h = '<div class="rk-ctrl noprint"><div class="rk-ctrl-top">' +
     '<div class="rk-selbox"><label for="anOpp">RAKİP TAKIM</label><select id="anOpp">' +
-      teams.map(t => '<option value="' + esc(t) + '"' + (t === AN.opp ? ' selected' : '') + '>' + esc(t) + '  (' + cnt[t] + ' maç)' + (ours[t] ? '  • bizim takım' : '') + '</option>').join('') +
+      teams.map(t => { const e = TCUR && TCUR.byKey[t], nv = e ? e.nodes.filter(x => x.d).length : 1;
+        return '<option value="' + esc(t) + '"' + (t === AN.opp ? ' selected' : '') + '>' + esc(tnm(t)) + '  (' + cnt[t] + ' maç)' + (nv > 1 ? '  · ' + nv + ' yazım birleşti' : '') + (ours[t] ? '  • bizim takım' : '') + '</option>'; }).join('') +
     '</select></div>' +
     '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="an-flbl">MAÇLAR ' + D.sel.length + ' / ' + D.ms.length + '</span>' +
       '<button type="button" class="lnk" style="margin:0;color:#C8102E;font-size:12px;font-weight:700" data-anrall="1">tümü</button><span class="mut">·</span>' +
       '<button type="button" class="lnk" style="margin:0;color:#C8102E;font-size:12px;font-weight:700" data-anrnone="1">hiçbiri</button></div></div>' +
     '<div class="rk-mchips">' + D.ms.map(x => {
-      const isHome = x.d.home.name === AN.opp, s = isHome ? 'ev' : 'dep';
+      const isHome = teamKeyOf(x.d.home.name) === AN.opp, s = isHome ? 'ev' : 'dep';
       const me = isHome ? x.d.home : x.d.away, op = isHome ? x.d.away : x.d.home;
       const wl = me.sets !== op.sets ? (me.sets > op.sets ? ' w' : ' l') : '';
       const on = !AN.off[x.m.id];
@@ -3860,7 +4033,7 @@ document.addEventListener('click', async e => {
   const a = t.closest('[data-act]');
   if (a) {
     const act = a.getAttribute('data-act');
-    if (act === 'logout') { closeDlg(); stopTracking(); stopClip(); history.replaceState(null, '', location.pathname); [MC, RC, PD].forEach(o => { for (const k in o) delete o[k]; }); HOME_DATA = null; HT = []; AN.t = []; idbClear(); ODEV_N = 0; BASKET = []; try { localStorage.removeItem('mv_last'); } catch (x) {} if ($('bkbar')) $('bkbar').remove(); await sb.auth.signOut(); return; }
+    if (act === 'logout') { closeDlg(); stopTracking(); stopClip(); history.replaceState(null, '', location.pathname); [MC, RC, PD].forEach(o => { for (const k in o) delete o[k]; }); HOME_DATA = null; HT = []; AN.t = []; TMS = null; TMS_OK = true; TCUR = null; idbClear(); ODEV_N = 0; BASKET = []; try { localStorage.removeItem('mv_last'); } catch (x) {} if ($('bkbar')) $('bkbar').remove(); await sb.auth.signOut(); return; }
     if (act === 'menu') { openMenu(); return; }
     if (act === 'install') { installApp(); return; }
     if (act === 'share') { shareClip(); return; }
@@ -3882,6 +4055,7 @@ document.addEventListener('click', async e => {
     if (act === 'mypw') { myPasswordDialog(); return; }
     if (act === 'printrep') { window.print(); return; }
     if (act === 'pmerge') { openPMergeDialog(); return; }
+    if (act === 'tmerge') { openTMergeDialog(); return; }
     if (act === 'home') { location.hash = '#'; route(); return; }
     if (act === 'pickdvw') { $('fDvw').click(); return; }
     if (act === 'cancelnew') { NEW = null; $('main').firstElementChild.outerHTML = newMatchCard(); return; }
@@ -3922,6 +4096,13 @@ document.addEventListener('click', async e => {
     }
     return;
   }
+  const tsp = t.closest('[data-tsplit]');
+  if (tsp) { const ab = tsp.getAttribute('data-tsplit').split('|'); if (!await editTMerge(cur => { cur.split[tmPair(ab[0], ab[1])] = 1; delete cur.join[tmPair(ab[0], ab[1])]; delete cur.pref[ab[0]];
+    Object.keys(cur.join).forEach(pk => { const v = cur.join[pk]; if (Array.isArray(v) && v.indexOf(ab[0]) >= 0) { const r = v.filter(n => n !== ab[0]); if (r.length > 1) cur.join[pk] = r; else delete cur.join[pk]; } }); })) return; closeDlg(); toast('Takımlar ayrıldı'); await teamsChanged(true); return; }
+  const tuj = t.closest('[data-tunjoin]');
+  if (tuj) { const pk = tuj.getAttribute('data-tunjoin'); if (!await editTMerge(cur => { const v = cur.join[pk]; (Array.isArray(v) ? v : pk.split('||')).forEach(n => { delete cur.pref[n]; }); delete cur.join[pk]; })) return; closeDlg(); toast('Birleştirme geri alındı'); await teamsChanged(true); return; }
+  const tus = t.closest('[data-tunsplit]');
+  if (tus) { const pk = tus.getAttribute('data-tunsplit'); if (!await editTMerge(cur => { delete cur.split[pk]; })) return; closeDlg(); toast('Ayırma kaldırıldı'); await teamsChanged(true); return; }
   const spl = t.closest('[data-split]');
   if (spl) {
     const [k1, k2] = spl.getAttribute('data-split').split('|');
@@ -3954,7 +4135,7 @@ document.addEventListener('click', async e => {
   const anam = t.closest('[data-anam]'); if (anam) { AN.amode = anam.getAttribute('data-anam'); renderRakip(); return; }
   const anah = t.closest('[data-anah]'); if (anah) { const k = anah.getAttribute('data-anah'); if (AN.ahide[k]) delete AN.ahide[k]; else AN.ahide[k] = 1; renderRakip(); return; }
   const ansm = t.closest('[data-ansm]'); if (ansm) { AN.smode = ansm.getAttribute('data-ansm'); renderRakip(); return; }
-  if (t.closest('[data-anrall]') || t.closest('[data-anrnone]')) { const on = !!t.closest('[data-anrall]'); (AN.P || []).filter(x => x.d.home.name === AN.opp || x.d.away.name === AN.opp).forEach(x => { if (on) delete AN.off[x.m.id]; else AN.off[x.m.id] = true; }); renderRakip(); return; }
+  if (t.closest('[data-anrall]') || t.closest('[data-anrnone]')) { const on = !!t.closest('[data-anrall]'); (AN.P || []).filter(x => teamKeyOf(x.d.home.name) === AN.opp || teamKeyOf(x.d.away.name) === AN.opp).forEach(x => { if (on) delete AN.off[x.m.id]; else AN.off[x.m.id] = true; }); renderRakip(); return; }
   const paz = t.closest('[data-paz]'); if (paz) { PROF.az = paz.getAttribute('data-paz'); renderProfile(); return; }
   const ofb = t.closest('[data-of]'); if (ofb) { const v = ofb.getAttribute('data-of'), m = v[0], o = v[1], H = PROF.hide[m]; if (H[o]) delete H[o]; else H[o] = 1; renderProfile(); return; }
   const af = t.closest('[data-af]'); if (af) { AF = af.getAttribute('data-af'); viewActivity(); return; }
