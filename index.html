@@ -1827,13 +1827,19 @@ async function viewGroup(id) {
   const gms = (ms || []).filter(m => m.group_id === id);
   let raCard = '';
   if (isAdmin()) {   // bu grubun oyuncuları hangi takımların (grupların) sezon raporunu görebilir
-    const { data: ra, error: raErr } = await sb.from('report_access').select('source_group_id').eq('group_id', id);
+    let { data: ra, error: raErr } = await sb.from('report_access').select('source_group_id,match_ids').eq('group_id', id), mOK = true;
+    if (raErr && /match_ids/.test(raErr.message || '')) { mOK = false; ({ data: ra, error: raErr } = await sb.from('report_access').select('source_group_id').eq('group_id', id)); }
     if (raErr) raCard = '<div class="card"><h2>Sezon raporu izni</h2><div class="mut">Bu özellik için <b>sezon_raporu_izin.sql</b> dosyasının Supabase\'de çalıştırılması gerekiyor.</div></div>';
     else {
-      const S = new Set((ra || []).map(x => x.source_group_id)), mmc = {}; (ms || []).forEach(m => { if (m.group_id) mmc[m.group_id] = (mmc[m.group_id] || 0) + 1; });
-      raCard = '<div class="card"><h2>Sezon raporu izni<span id="raN">' + S.size + ' takım</span></h2><div class="mut" style="margin-bottom:8px">Bu grubun oyuncuları işaretlediğin takımların sezon raporunu görür (menülerinde <b>Sezon Raporu</b> çıkar). Hiçbiri işaretli değilse sezon raporu görmezler. Maçların kendisi ve klipler yine sadece kendi gruplarında görünür.</div>' +
-        '<div class="scroll"><table class="t acc"><tr><th style="width:40px">İzin</th><th>Takım (grup)</th><th>Maç</th></tr>' +
-        GR.map(x => '<tr><td><input type="checkbox" class="sw" data-ra="' + x.id + '"' + (S.has(x.id) ? ' checked' : '') + '></td><td><b>' + esc(x.name) + '</b>' + (x.id === id ? '  <span class="mut">(kendi takımı)</span>' : '') + '</td><td>' + (mmc[x.id] || 0) + '</td></tr>').join('') + '</table></div></div>';
+      const RA = {}, mmc = {}; (ra || []).forEach(x => { RA[x.source_group_id] = x; }); (ms || []).forEach(m => { if (m.group_id) mmc[m.group_id] = (mmc[m.group_id] || 0) + 1; });
+      GRA = { gid: id, RA, ms: ms || [], mOK };
+      const lbl = x => { const r = RA[x.id], tot = mmc[x.id] || 0; if (!r) return '<span class="mut">izin yok</span>';
+        if (!Array.isArray(r.match_ids)) return '<b>Bütün maçlar</b> (' + tot + ')  <span class="mut">· yeni eklenenler de girer</span>';
+        const ok = (ms || []).filter(m => m.group_id === x.id && r.match_ids.indexOf(m.id) >= 0).length; return '<b>Seçili maçlar</b> (' + ok + ' / ' + tot + ')'; };
+      raCard = '<div class="card"><h2>Sezon raporu izni<span id="raN">' + Object.keys(RA).length + ' takım</span></h2><div class="mut" style="margin-bottom:8px">Bu grubun oyuncuları izin verdiğin takımların sezon raporunu görür (menülerinde <b>Sezon Raporu</b> çıkar). Kutuyu işaretlemek takımın <b>bütün maçlarına</b> izin verir; sadece bazı maçlar için <b>Maçları seç</b>\'e bas. Maçların videoları ve klipleri yine sadece kendi gruplarında görünür.</div>' +
+        '<div class="scroll"><table class="t acc"><tr><th style="width:40px">İzin</th><th>Takım (grup)</th><th>Rapora giren maçlar</th><th></th></tr>' +
+        GR.map(x => '<tr><td><input type="checkbox" class="sw" data-ra="' + x.id + '"' + (RA[x.id] ? ' checked' : '') + '></td><td><b>' + esc(x.name) + '</b>' + (x.id === id ? '  <span class="mut">(kendi takımı)</span>' : '') + '</td>' +
+          '<td>' + lbl(x) + '</td><td style="text-align:right">' + ((mmc[x.id] || 0) ? '<button type="button" class="btn sm ghost" data-ram="' + x.id + '">Maçları seç</button>' : '') + '</td></tr>').join('') + '</table></div></div>';
     }
   }
   let roster = {};
@@ -3911,6 +3917,28 @@ function renderRakip() {
   $('anb').innerHTML = h;
 }
 
+/* ---------- yönetici: sezon raporu izni maç maç ---------- */
+let GRA = null;
+function raMatchDialog(src) {
+  if (!GRA) return;
+  if (!GRA.mOK) { toast('Maç maç izin için sezon_raporu_izin.sql dosyasını Supabase\'de yeniden çalıştır'); return; }
+  const r = GRA.RA[src], list = GRA.ms.filter(m => m.group_id === src).sort((a, b) => (b.match_date || '').localeCompare(a.match_date || ''));
+  const all = !r || !Array.isArray(r.match_ids), S = new Set(r && Array.isArray(r.match_ids) ? r.match_ids : list.map(m => m.id));
+  const body = '<div class="mut" style="margin-bottom:8px"><b>' + esc(gName(GRA.gid)) + '</b> oyuncuları <b>' + esc(gName(src)) + '</b> sezon raporunda hangi maçları görsün?</div>' +
+    '<label class="chip" style="display:flex;gap:6px;margin-bottom:6px"><input type="radio" name="raW" value="all"' + (all ? ' checked' : '') + '>Bütün maçlar (sonradan eklenenler de otomatik girer)</label>' +
+    '<label class="chip" style="display:flex;gap:6px"><input type="radio" name="raW" value="sel"' + (all ? '' : ' checked') + '>Sadece seçtiğim maçlar</label>' +
+    '<div class="plist" id="raL" style="' + (all ? 'display:none' : '') + '">' + list.map(m => '<label class="pk"><input type="checkbox" data-ramid="' + m.id + '"' + (S.has(m.id) ? ' checked' : '') + '><span><b>' + esc(fdate(m.match_date)) + '</b>  ' + esc(m.title) + (m.score ? '  <span class="mut">' + esc(m.score) + '</span>' : '') + '</span></label>').join('') + '</div>';
+  dialog('Sezon raporu maçları', body, async () => {
+    const mode = (document.querySelector('input[name=raW]:checked') || {}).value;
+    let ids = null;
+    if (mode === 'sel') { ids = [...document.querySelectorAll('[data-ramid]:checked')].map(x => x.getAttribute('data-ramid')); if (!ids.length) return dErr('En az bir maç seç (ya da kutudaki izni kaldır).'); }
+    const { error } = await sb.from('report_access').upsert({ group_id: GRA.gid, source_group_id: src, match_ids: ids });
+    if (error) return dErr(/match_ids/.test(error.message || '') ? 'Önce sezon_raporu_izin.sql dosyasını Supabase\'de yeniden çalıştır.' : errTR(error));
+    toast(ids ? gName(src) + ': ' + ids.length + ' maç rapora açıldı' : gName(src) + ': bütün maçlar rapora açıldı');
+    viewGroup(GRA.gid); return true;
+  });
+}
+
 /* ---------- oyuncu: izin verilen takımların sezon raporu ---------- */
 let RS = [], SP = { src: '', off: {} };   // RS: izinli takımlar (grup), SP: seçim
 async function loadReportSources() {
@@ -4219,6 +4247,7 @@ document.addEventListener('click', async e => {
   const ofb = t.closest('[data-of]'); if (ofb) { const v = ofb.getAttribute('data-of'), m = v[0], o = v[1], H = PROF.hide[m]; if (H[o]) delete H[o]; else H[o] = 1; renderProfile(); return; }
   const af = t.closest('[data-af]'); if (af) { AF = af.getAttribute('data-af'); viewActivity(); return; }
   const go = t.closest('[data-go]'); if (go && !t.closest('a')) { location.hash = go.getAttribute('data-go'); return; }
+  const ram = t.closest('[data-ram]'); if (ram) { raMatchDialog(ram.getAttribute('data-ram')); return; }
   const ap = t.closest('[data-ap]'); if (ap) { updProfile(ap.getAttribute('data-ap'), { approved: true }, 'Onaylandı'); return; }
   const un = t.closest('[data-unap]'); if (un) { updProfile(un.getAttribute('data-unap'), { approved: false }, 'Onay kaldırıldı'); return; }
   const rl = t.closest('[data-role]'); if (rl) { const [id, role] = rl.getAttribute('data-role').split('|'); updProfile(id, { role }, role === 'coach' ? 'Antrenör yapıldı' : 'Oyuncu yapıldı'); return; }
@@ -4283,12 +4312,13 @@ document.addEventListener('change', async e => {
     if ($('gmN')) $('gmN').textContent = document.querySelectorAll('[data-gm]:checked').length + ' oyuncu';
     return;
   }
+  if (t.name === 'raW') { $('raL').style.display = t.value === 'sel' ? '' : 'none'; return; }
   if (t.hasAttribute('data-ra') && gidm) {
     const src = t.getAttribute('data-ra');
     const { error } = t.checked ? await sb.from('report_access').upsert({ group_id: gidm, source_group_id: src }) : await sb.from('report_access').delete().eq('group_id', gidm).eq('source_group_id', src);
     if (error) { toast('Kaydedilemedi: ' + errTR(error)); t.checked = !t.checked; return; }
     toast(t.checked ? 'Bu grubun oyuncuları "' + gName(src) + '" sezon raporunu görebilir' : '"' + gName(src) + '" sezon raporu izni kaldırıldı');
-    if ($('raN')) $('raN').textContent = document.querySelectorAll('[data-ra]:checked').length + ' takım';
+    viewGroup(gidm);
     return;
   }
   if (t.hasAttribute('data-gc') && gidm) {
