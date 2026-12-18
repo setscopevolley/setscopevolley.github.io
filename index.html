@@ -1299,7 +1299,7 @@ async function boot(session) {
     startTracking();
     BASKET = isCoach() ? lsGet('mv_basket_' + p.id, []) : [];
     await countOdev();
-    await loadTMerge();
+    await Promise.all([loadTMerge(), loadReportSources()]);
     if (!location.hash) {   // telefon siteyi arka planda kapatıp yeniden açtıysa son sayfaya dön (20 dk içinde)
       const L = lsGet('mv_last', null);
       if (L && L.u === p.id && L.h && Date.now() - L.t < 20 * 60 * 1000) history.replaceState(null, '', location.pathname + location.search + '#' + L.h);
@@ -1375,6 +1375,7 @@ function route() {
   if (h === 'odev') return viewOdevler();
   const od = /^odev\/([\w-]+)$/.exec(h); if (od) return viewOdev(od[1]);
   if (h === 'profil') return viewProfile(ME.p.id);
+  const sz = /^sezon(?:\/([\w-]+))?$/.exec(h); if (sz) { if (isCoach()) { location.hash = '#analiz/sezon'; return; } return viewSeasonPlayer(sz[1]); }
   const pf = /^profil\/([\w-]+)$/.exec(h); if (pf && (isCoach() || pf[1] === ME.p.id)) return viewProfile(pf[1]);
   const an = /^analiz(?:\/(\w+))?$/.exec(h); if (an && isCoach()) return viewAnaliz(an[1] || 'sezon');
   if (h === 'oyuncular' && isAdmin()) return viewPlayers();
@@ -1824,6 +1825,17 @@ async function viewGroup(id) {
     sb.from('group_members').select('*').eq('group_id', id), selectMatches()]);
   const G = {}; (gm || []).forEach(x => { G[x.user_id] = x; });
   const gms = (ms || []).filter(m => m.group_id === id);
+  let raCard = '';
+  if (isAdmin()) {   // bu grubun oyuncuları hangi takımların (grupların) sezon raporunu görebilir
+    const { data: ra, error: raErr } = await sb.from('report_access').select('source_group_id').eq('group_id', id);
+    if (raErr) raCard = '<div class="card"><h2>Sezon raporu izni</h2><div class="mut">Bu özellik için <b>sezon_raporu_izin.sql</b> dosyasının Supabase\'de çalıştırılması gerekiyor.</div></div>';
+    else {
+      const S = new Set((ra || []).map(x => x.source_group_id)), mmc = {}; (ms || []).forEach(m => { if (m.group_id) mmc[m.group_id] = (mmc[m.group_id] || 0) + 1; });
+      raCard = '<div class="card"><h2>Sezon raporu izni<span id="raN">' + S.size + ' takım</span></h2><div class="mut" style="margin-bottom:8px">Bu grubun oyuncuları işaretlediğin takımların sezon raporunu görür (menülerinde <b>Sezon Raporu</b> çıkar). Hiçbiri işaretli değilse sezon raporu görmezler. Maçların kendisi ve klipler yine sadece kendi gruplarında görünür.</div>' +
+        '<div class="scroll"><table class="t acc"><tr><th style="width:40px">İzin</th><th>Takım (grup)</th><th>Maç</th></tr>' +
+        GR.map(x => '<tr><td><input type="checkbox" class="sw" data-ra="' + x.id + '"' + (S.has(x.id) ? ' checked' : '') + '></td><td><b>' + esc(x.name) + '</b>' + (x.id === id ? '  <span class="mut">(kendi takımı)</span>' : '') + '</td><td>' + (mmc[x.id] || 0) + '</td></tr>').join('') + '</table></div></div>';
+    }
+  }
   let roster = {};
   if (gms.length) { try { const M = await getMatch(gms[0].id); roster = M.d.pl[M.side]; } catch (e) {} }
   const players = (ps || []).filter(p => p.role === 'player');
@@ -1846,7 +1858,7 @@ async function viewGroup(id) {
       players.map(p => { const x = G[p.id], f = x ? (x.forma || '') : (guessForma(p.full_name, roster) || '');
         return '<tr><td><input type="checkbox" class="sw" data-gm="' + p.id + '"' + (x ? ' checked' : '') + '></td><td><b>' + esc(p.full_name) + '</b>' + (x ? '  <a class="lnk" style="margin:0" href="#profil/' + p.id + '">profil ›</a>' : '') + '<div class="mut">' + esc(p.email) + '</div></td>' +
           '<td><input class="num" type="number" min="0" max="99" data-gf="' + p.id + '" value="' + f + '">' + (!x && f ? ' <span class="mut">tahmin</span>' : '') + '</td></tr>'; }).join('') + '</table></div>'
-      : '<div class="empty">Onaylı oyuncu yok.</div>') + '</div>' + coachCard;
+      : '<div class="empty">Onaylı oyuncu yok.</div>') + '</div>' + raCard + coachCard;
   $('main').dataset.gid = id;
 }
 async function setMember(gid, uid, on, forma) {
@@ -2850,7 +2862,7 @@ function analizTeamName(sel) {
 async function viewAnaliz(tab) {
   if (!ANT.some(t => t[0] === tab)) tab = 'sezon';
   shell('an', '<div class="empty">Yükleniyor…</div>');
-  await Promise.all([loadGroups(), loadTMerge()]);
+  await Promise.all([loadGroups(), loadTMerge(), loadPMerge()]);
   const { data: ms, error } = await selectMatches();
   if (error) { $('main').innerHTML = '<div class="card">Hata: ' + esc(errTR(error)) + '</div>'; return; }
   if (AN.g && !GR.some(g => g.id === AN.g)) AN.g = '';
@@ -2915,11 +2927,29 @@ function kaMount(el, ms, team) {
 window.addEventListener('message', e => { if (e.origin === location.origin && e.data && e.data.kaH && $('kaf')) $('kaf').style.height = Math.max(400, e.data.kaH) + 'px'; });
 
 /* oyuncu isim birleştirme (otomatik akıllı eşleştirme + kalıcı manuel birleştirme) */
-function getPMerge() {
-  const v = lsGet('mv_pmerge', null);
-  return (v && v.map && typeof v.map === 'object') ? { map: v.map, names: v.names || {}, labels: v.labels || {}, split: v.split || {} } : { map: {}, names: {}, labels: {}, split: {} };
+let PMS = null;   // ortak kayıt (Supabase app_settings: player_merge) – oyuncuların sezon raporunda da aynı birleştirmeler geçerli
+const pmNorm = v => (v && v.map && typeof v.map === 'object') ? { map: Object.assign({}, v.map), names: Object.assign({}, v.names), labels: Object.assign({}, v.labels), split: Object.assign({}, v.split) } : { map: {}, names: {}, labels: {}, split: {} };
+function getPMerge() { return pmNorm(TMS_OK && PMS ? PMS : lsGet('mv_pmerge', null)); }
+function savePMerge(pm) {
+  pm = pmNorm(pm);
+  if (!TMS_OK || !PMS) { lsSet('mv_pmerge', pm); return; }
+  PMS = pm;
+  sb.from('app_settings').upsert({ key: 'player_merge', value: pm, updated_at: new Date().toISOString(), updated_by: ME.p.id })
+    .then(({ error }) => { if (error) toast('İsim birleştirme kaydedilemedi: ' + errTR(error)); });
 }
-function savePMerge(pm) { lsSet('mv_pmerge', pm); }
+async function loadPMerge() {
+  if (!TMS_OK || !sb) return;
+  try {
+    const { data, error } = await sb.from('app_settings').select('value').eq('key', 'player_merge').maybeSingle();
+    if (error) { TMS_OK = false; return; }
+    PMS = pmNorm(data && data.value);
+    const loc = lsGet('mv_pmerge', null);   // bu cihazdaki eski birleştirmeler bir kez ortak listeye taşınır
+    if (loc && loc.map && isCoach() && (Object.keys(loc.map).length || Object.keys(loc.split || {}).length)) {
+      const v = pmNorm(PMS); ['map', 'names', 'labels', 'split'].forEach(k => Object.assign(v[k], loc[k] || {}));
+      savePMerge(v); try { localStorage.removeItem('mv_pmerge'); } catch (e) {}
+    }
+  } catch (e) { TMS_OK = false; }
+}
 function splitPairKey(a, b) { return a < b ? a + '||' + b : b + '||' + a; }
 function isSplitFrom(sk, qKeys, splitMap) {
   if (!splitMap) return false;
@@ -3124,7 +3154,7 @@ function seasonHeroHTML(D) {
   const tt = D.TT['*'], kk = tt.pts - tt.lost;
   const teamList = Object.keys(D.names);
   const allTeams = !AN.t.length && teamList.length > 1;
-  const grpLbl = AN.g ? gName(AN.g) : 'Tüm gruplar';
+  const grpLbl = D.grpLbl || (AN.g ? gName(AN.g) : 'Tüm gruplar');
   const heading = allTeams || teamList.length > 1
     ? 'Bütün Takımlar — Sezon Raporu'
     : (teamList[0] || 'TVF Spor Lisesi') + ' — Sezon Raporu';
@@ -3881,6 +3911,52 @@ function renderRakip() {
   $('anb').innerHTML = h;
 }
 
+/* ---------- oyuncu: izin verilen takımların sezon raporu ---------- */
+let RS = [], SP = { src: '', off: {} };   // RS: izinli takımlar (grup), SP: seçim
+async function loadReportSources() {
+  if (!ME || !ME.p || isCoach()) { RS = []; return; }
+  try { const { data, error } = await sb.rpc('my_report_sources'); RS = error ? [] : (data || []); } catch (e) { RS = []; }
+}
+async function viewSeasonPlayer(gid) {
+  shell('sezon', '<div class="empty">Yükleniyor…</div>');
+  await Promise.all([loadReportSources(), loadPMerge()]);
+  if (!RS.length) { shell('sezon', miniHero('TVF ANALYSIS · SEZON RAPORU', 'Sezon Raporu', '') + '<div class="card empty">Henüz sana açılmış bir sezon raporu yok. Antrenörün izin verdiğinde burada görünecek.</div>'); return; }
+  shell('sezon', '<div class="empty">Yükleniyor…</div>');
+  if (gid && RS.some(r => r.group_id === gid)) SP.src = gid;
+  else if (!RS.some(r => r.group_id === SP.src)) SP.src = RS[0].group_id;
+  const src = SP.src;
+  try {
+    const { data: ms, error } = await sb.rpc('season_matches', { src }); if (error) throw error;
+    const T = {}, miss = [];
+    for (const m of ms || []) { if (DV[m.id]) { T[m.id] = DV[m.id]; continue; } const v = await idbGet(m.id); if (v) T[m.id] = DV[m.id] = v; else miss.push(m.id); }
+    for (let i = 0; i < miss.length; i += 12) {
+      const { data, error: e2 } = await sb.rpc('season_dvw', { src, ids: miss.slice(i, i + 12) }); if (e2) throw e2;
+      (data || []).forEach(r => { if (r.dvw) { T[r.id] = DV[r.id] = r.dvw; idbPut(r.id, r.dvw); } });
+    }
+    SP.P = (ms || []).filter(m => T[m.id]).map(m => { try { return { m, d: pdOf(m.id, T[m.id]), text: T[m.id] }; } catch (e) { return null; } }).filter(Boolean);
+  } catch (e) { $('main').innerHTML = '<div class="card">Hata: ' + esc(errTR(e)) + '</div>'; return; }
+  renderSeasonPlayer();
+}
+function renderSeasonPlayer() {
+  const src = RS.find(r => r.group_id === SP.src) || RS[0], P_ = SP.P || [];
+  const sel = P_.filter(x => !SP.off[x.m.id]);
+  const keepT = AN.t; AN.t = [];   // oyuncu ekranında takım = maçtaki bizim takım
+  const sd = sel.length ? computeSeasonData(sel) : null;
+  AN.t = keepT;
+  if (sd) sd.grpLbl = src.name;
+  const srcHtml = RS.length > 1 ? '<div class="an-frow"><span class="an-flbl">TAKIM</span><div class="an-gchips">' +
+    RS.map(r => '<span class="chip' + (r.group_id === SP.src ? ' on' : '') + '" data-sps="' + r.group_id + '">' + esc(r.name) + '</span>').join('') + '</div></div>' : '';
+  const mch = P_.length ? '<div class="an-mwrap"' + (srcHtml ? '' : ' style="margin-top:0;padding-top:0;border-top:0"') + '><div class="an-mhd"><span class="an-flbl">MAÇLAR ' + sel.length + ' / ' + P_.length + '</span><button type="button" class="lnk" data-spall="1">tümü</button><span class="mut">·</span><button type="button" class="lnk" data-spnone="1">hiçbiri</button></div><div class="an-mchips">' +
+    P_.map(x => {
+      let wl = ''; try { const r = repOf(x.m.id, x.text), s = x.m.team_name === r.T.a.name ? 'a' : '*', o = s === '*' ? 'a' : '*'; if (r.T[s].sets !== r.T[o].sets) wl = r.T[s].sets > r.T[o].sets ? ' w' : ' l'; } catch (e) {}
+      return '<label class="mch' + (SP.off[x.m.id] ? '' : ' on' + wl) + '"><input type="checkbox" data-spm="' + x.m.id + '"' + (SP.off[x.m.id] ? '' : ' checked') + '><b>' + esc(fdate(x.m.match_date).slice(0, 5)) + '</b> ' + esc(x.m.title) + (x.m.score ? ' <small>' + esc(x.m.score) + '</small>' : '') + '</label>';
+    }).join('') + '</div></div>' : '';
+  const panel = '<div class="an-panel noprint"><div class="an-top"><div class="an-tabs"><a class="on">Sezon raporu · ' + esc(src.name) + '</a></div><div class="an-acts"><button type="button" class="sr-btn-p" data-act="printrep"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7" rx="1"/></svg>Yazdır / PDF</button></div></div>' +
+    (srcHtml || mch ? '<div class="an-sep"></div>' + srcHtml + mch : '') + '</div>';
+  $('main').innerHTML = '<div id="srHero">' + (sd ? seasonHeroHTML(sd) : miniHero('TVF ANALYSIS · SEZON RAPORU', src.name + ' — Sezon Raporu', '')) + '</div>' + panel +
+    '<div id="anb">' + (sd ? seasonBodyHTML(sd) : '<div class="card empty">' + (P_.length ? 'Maç seç.' : 'Bu takımın henüz maçı yok.') + '</div>') + '</div>';
+}
+
 /* ---------- maç kartları ---------- */
 function matchCard(m, o) {
   o = o || {};
@@ -3916,6 +3992,7 @@ const IC = {
   odev: '<path d="M10 6h10M10 12h10M10 18h10"/><path d="M3.5 6l1.5 1.5L7.5 5M3.5 12l1.5 1.5 2.5-2.5M3.5 18l1.5 1.5 2.5-2.5"/>',
   prof: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.2 4.4-6.2 8-6.2s7 2 8 6.2"/>',
   an: '<path d="M5 20V11M11 20V5M17 20v-6M3 20h18"/>',
+  sezon: '<path d="M5 20V11M11 20V5M17 20v-6M3 20h18"/>',
   act: '<path d="M2 12h4l3-7 5 14 3-7h5"/>',
   grp: '<circle cx="9" cy="9" r="3.3"/><circle cx="17" cy="10" r="2.6"/><path d="M3 20c.6-3.4 3-5.2 6-5.2s5.4 1.8 6 5.2M15 15.4c2.6-.4 5.2.9 6 4.6"/>',
   pl: '<circle cx="10" cy="8" r="4"/><path d="M3 21c.8-4 3.6-6 7-6 1.4 0 2.6.3 3.6.9M17 15v6M14 18h6"/>',
@@ -3928,7 +4005,7 @@ const ic = k => '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">' + IC[k
 function navItems() {
   const it = [['home', '#', 'Maçlar'], ['odev', '#odev', isCoach() ? 'Ödevler' : 'Ödevlerim']];
   if (isCoach()) { it.push(['an', '#analiz', 'Analiz']); if (isAdmin()) it.push(['pl', '#oyuncular', 'Oyuncular']); it.push(['grp', '#gruplar', 'Gruplar'], ['act', '#aktivite', 'Aktivite']); }
-  else it.push(['prof', '#profil', 'Profilim']);
+  else { if (RS.length) it.push(['sezon', '#sezon', 'Sezon Raporu']); it.push(['prof', '#profil', 'Profilim']); }
   return it;
 }
 function badge(k) {
@@ -3942,8 +4019,8 @@ function initialsOf(s) {
 }
 function shell(active, body) {
   document.body.classList.remove('lgm');
-  const it = navItems(), bot = isCoach() ? ['home', 'odev', 'an', 'act'] : ['home', 'odev', 'prof'];
-  const SHORT = { home: 'Maçlar', odev: 'Ödevler', an: 'Analiz', act: 'Aktivite', prof: 'Profil' };
+  const it = navItems(), bot = isCoach() ? ['home', 'odev', 'an', 'act'] : RS.length ? ['home', 'odev', 'sezon', 'prof'] : ['home', 'odev', 'prof'];
+  const SHORT = { home: 'Maçlar', odev: 'Ödevler', an: 'Analiz', act: 'Aktivite', prof: 'Profil', sezon: 'Sezon' };
   const nm = ME.p.full_name || ME.user.email;
   app.innerHTML = '<div class="top"><div class="top-in"><div class="brand" data-act="home">' + TVF_LOGO + '<span class="brand-t"><b>TVF ANALYSIS</b></span></div><div class="nav">' +
     it.map(x => '<a href="' + x[1] + '" class="' + (active === x[0] ? 'on' : '') + '">' + ic(x[0]) + x[2] + badge(x[0]) + '</a>').join('') + '</div>' +
@@ -4033,7 +4110,7 @@ document.addEventListener('click', async e => {
   const a = t.closest('[data-act]');
   if (a) {
     const act = a.getAttribute('data-act');
-    if (act === 'logout') { closeDlg(); stopTracking(); stopClip(); history.replaceState(null, '', location.pathname); [MC, RC, PD].forEach(o => { for (const k in o) delete o[k]; }); HOME_DATA = null; HT = []; AN.t = []; TMS = null; TMS_OK = true; TCUR = null; idbClear(); ODEV_N = 0; BASKET = []; try { localStorage.removeItem('mv_last'); } catch (x) {} if ($('bkbar')) $('bkbar').remove(); await sb.auth.signOut(); return; }
+    if (act === 'logout') { closeDlg(); stopTracking(); stopClip(); history.replaceState(null, '', location.pathname); [MC, RC, PD].forEach(o => { for (const k in o) delete o[k]; }); HOME_DATA = null; HT = []; AN.t = []; TMS = null; TMS_OK = true; TCUR = null; PMS = null; RS = []; SP = { src: '', off: {} }; idbClear(); ODEV_N = 0; BASKET = []; try { localStorage.removeItem('mv_last'); } catch (x) {} if ($('bkbar')) $('bkbar').remove(); await sb.auth.signOut(); return; }
     if (act === 'menu') { openMenu(); return; }
     if (act === 'install') { installApp(); return; }
     if (act === 'share') { shareClip(); return; }
@@ -4126,6 +4203,8 @@ document.addEventListener('click', async e => {
   }
   const hf = t.closest('[data-hf]'); if (hf) { HF = hf.getAttribute('data-hf'); renderHome(); return; }
   const ht = t.closest('[data-ht]'); if (ht) { const k = ht.getAttribute('data-ht'); if (!k) HT = []; else { const i = HT.indexOf(k); if (i >= 0) HT.splice(i, 1); else HT.push(k); } renderHome(); return; }
+  const sps = t.closest('[data-sps]'); if (sps) { SP.src = sps.getAttribute('data-sps'); SP.off = {}; location.hash = '#sezon/' + SP.src; return; }
+  if (t.closest('[data-spall]') || t.closest('[data-spnone]')) { const on = !!t.closest('[data-spall]'); (SP.P || []).forEach(x => { if (on) delete SP.off[x.m.id]; else SP.off[x.m.id] = true; }); renderSeasonPlayer(); return; }
   const ang = t.closest('[data-ang]'); if (ang) { AN.g = ang.getAttribute('data-ang'); viewAnaliz(AN.tab); return; }
   const ant = t.closest('[data-ant]'); if (ant) { const k = ant.getAttribute('data-ant'); if (!k) AN.t = []; else { const i = AN.t.indexOf(k); if (i >= 0) AN.t.splice(i, 1); else AN.t.push(k); } viewAnaliz(AN.tab); return; }
   if (t.closest('[data-anall]') || t.closest('[data-annone]')) { const on = !!t.closest('[data-anall]'); (AN.P || []).forEach(x => { if (on) delete AN.off[x.m.id]; else AN.off[x.m.id] = true; }); viewAnaliz(AN.tab); return; }
@@ -4187,6 +4266,7 @@ document.addEventListener('change', async e => {
   if (t.id === 'nTeam' && NEW) { NEW.team = t.value; return; }
   if (t.id === 'oG') { fillMembers(t.value); return; }
   if (t.name === 'oW') { $('oP').style.display = t.value === 'sel' ? '' : 'none'; return; }
+  if (t.hasAttribute('data-spm')) { const id = t.getAttribute('data-spm'); if (t.checked) delete SP.off[id]; else SP.off[id] = true; renderSeasonPlayer(); return; }
   if (t.id === 'anOpp') { AN.opp = t.value; AN.srot = 'all'; renderRakip(); return; }
   if (t.hasAttribute('data-anm')) { const id = t.getAttribute('data-anm'); if (t.checked) delete AN.off[id]; else AN.off[id] = true; if (AN.tab === 'rakip') renderRakip(); else viewAnaliz(AN.tab); return; }
   const mid = $('tb') && $('tb').dataset.mid, M = mid && MC[mid];
@@ -4201,6 +4281,14 @@ document.addEventListener('change', async e => {
     const uid = t.getAttribute('data-gm'), fo = parseInt(document.querySelector('[data-gf="' + uid + '"]').value, 10) || 0;
     if (await setMember(gidm, uid, t.checked, fo)) toast(t.checked ? 'Gruba eklendi' : 'Gruptan çıkarıldı'); else t.checked = !t.checked;
     if ($('gmN')) $('gmN').textContent = document.querySelectorAll('[data-gm]:checked').length + ' oyuncu';
+    return;
+  }
+  if (t.hasAttribute('data-ra') && gidm) {
+    const src = t.getAttribute('data-ra');
+    const { error } = t.checked ? await sb.from('report_access').upsert({ group_id: gidm, source_group_id: src }) : await sb.from('report_access').delete().eq('group_id', gidm).eq('source_group_id', src);
+    if (error) { toast('Kaydedilemedi: ' + errTR(error)); t.checked = !t.checked; return; }
+    toast(t.checked ? 'Bu grubun oyuncuları "' + gName(src) + '" sezon raporunu görebilir' : '"' + gName(src) + '" sezon raporu izni kaldırıldı');
+    if ($('raN')) $('raN').textContent = document.querySelectorAll('[data-ra]:checked').length + ' takım';
     return;
   }
   if (t.hasAttribute('data-gc') && gidm) {
