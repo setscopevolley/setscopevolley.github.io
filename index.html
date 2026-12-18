@@ -665,13 +665,287 @@ svg .hit:hover path:last-of-type{stroke-width:1.8;stroke-opacity:1}
 .hlg button.off{opacity:.42;text-decoration:line-through}
 @media (max-width:1100px){ .kp3{grid-template-columns:repeat(3,1fr)} }
 @media (max-width:600px){ .ph3 h2{border-bottom:0;margin-bottom:0;padding-bottom:0} .ph3{border-bottom:2px solid var(--red)} .kp3{grid-template-columns:repeat(2,1fr)} .kp3 b{font-size:23px} .c3w{--s:180px;height:270px} .c3w.full{--s:150px;height:350px} .ph3 .h3sw{margin-left:0} .fcw{padding:6px 14px 16px} }
+/* ===== sezon raporu v4: 3B hero, liderler, modern DataVolley, rotasyon grafikleri ===== */
+.sr-hero{position:relative;border-radius:22px;overflow:hidden;margin-bottom:16px;padding:24px 28px;background:linear-gradient(108deg,#0A1120 0%,#121D35 54%,#3B1026 84%,#5E1128 100%);color:#fff;box-shadow:0 24px 48px -18px rgba(11,18,34,.36),inset 0 0 0 1px rgba(255,255,255,.12);font-family:"Inter","Segoe UI",-apple-system,BlinkMacSystemFont,sans-serif}
+.sr-hero .srh-bg{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.sr-hero .srh-lines{position:absolute;inset:0;width:100%;height:100%;opacity:.18}
+.sr-hero .srh-glow{position:absolute;right:110px;top:50%;width:360px;height:250px;transform:translateY(-50%);background:radial-gradient(circle,rgba(225,29,72,.4) 0%,transparent 70%)}
+.sr-hero .srh-in{position:relative;z-index:2;padding-right:340px}
+.sr-hero .srh-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:7px}
+.sr-hero .srh-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(217,22,54,.24);border:1px solid rgba(255,77,109,.48);color:#FDA4AF;font-size:10px;font-weight:700;letter-spacing:.06em;padding:3px 10px;border-radius:99px}
+.sr-hero .srh-pill i{width:6px;height:6px;border-radius:50%;background:#FF4D6D;flex:none}
+.sr-hero .srh-meta{color:#94A3B8;font-size:12px;font-weight:500}
+.sr-hero h1{margin:0 0 14px;color:#fff;font-size:25px;font-weight:700;letter-spacing:-.015em;line-height:1.2}
+.sr-kpis{display:flex;flex-wrap:wrap;gap:9px}
+.sr-kpi{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:12px;padding:8px 15px;min-width:108px}
+.sr-kpi b{display:block;font-size:18px;font-weight:700;line-height:1.15;color:#fff}
+.sr-kpi b em{font-style:normal;color:#94A3B8;font-size:15px;margin:0 2px}
+.sr-kpi b .kg{color:#4ADE80}.sr-kpi b .kr{color:#FB7185}.sr-kpi b .kb{color:#38BDF8}.sr-kpi b .ky{color:#FBBF24}.sr-kpi b .kv{color:#C4B5FD}
+.sr-kpi span{display:block;margin-top:2px;font-size:9.5px;font-weight:700;letter-spacing:.05em;color:#94A3B8}
+.sr-stage{position:absolute;right:26px;top:50%;transform:translateY(-50%);width:316px;height:152px;z-index:2;pointer-events:none;display:flex;align-items:center;justify-content:center}
+.sr-stage .sr-ring{position:absolute;width:228px;height:62px;border-radius:50%;border:2px solid rgba(255,59,102,.65);transform:rotate(-17deg);box-shadow:0 0 14px rgba(225,29,72,.52)}
+.sr-stage .sr-ring.r2{width:196px;height:48px;border-width:1px;border-color:rgba(255,153,178,.45);box-shadow:none}
+.sr-stage .sr-ref{position:absolute;bottom:2px;width:162px;height:24px;border-radius:50%;background:radial-gradient(ellipse,rgba(245,158,11,.4) 0%,rgba(217,22,54,.24) 52%,transparent 75%)}
+.sr-stage .sr-ball{position:relative;z-index:1;width:126px;height:126px;object-fit:contain;filter:drop-shadow(0 8px 22px rgba(217,22,54,.46));animation:hafl 5.5s ease-in-out infinite}
+.sr-stage .sr-arc{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.sr-stage .sr-fl{position:absolute;z-index:3;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:11px;padding:6px 11px;box-shadow:0 10px 22px rgba(0,0,0,.3);animation:hafl 6.4s ease-in-out infinite}
+.sr-stage .sr-fl b{display:block;font-size:12.5px;font-weight:700;line-height:1.15;color:#fff}
+.sr-stage .sr-fl span{display:block;font-size:8.5px;font-weight:700;letter-spacing:.05em;color:#CBD5E1;margin-top:1px}
+.sr-stage .sr-fl.f1{left:0;top:12px;animation-delay:-1.3s}
+.sr-stage .sr-fl.f1 b.pos{color:#4ADE80}.sr-stage .sr-fl.f1 b.neg{color:#FB7185}
+.sr-stage .sr-fl.f2{right:0;bottom:10px;animation-delay:-3.1s}
+.sr-stage .sr-fl.f2 span{color:#FDA4AF}
+@media (prefers-reduced-motion:reduce){.sr-stage .sr-ball,.sr-stage .sr-fl{animation:none}}
+/* analiz üst filtre & sekme kartı */
+.an-panel{background:#fff;border:1px solid #E3E9F2;border-radius:18px;padding:16px 18px;margin-bottom:16px;box-shadow:0 16px 36px -20px rgba(15,23,42,.12),0 2px 6px rgba(15,23,42,.04);font-family:"Inter","Segoe UI",-apple-system,BlinkMacSystemFont,sans-serif}
+.an-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.an-tabs{display:inline-flex;align-items:center;gap:4px;background:#F1F5F9;border:1px solid #E2E8F0;border-radius:12px;padding:4px;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.an-tabs::-webkit-scrollbar{display:none}
+.an-tabs a{display:inline-flex;align-items:center;gap:7px;padding:7px 15px;border-radius:9px;font-size:13px;font-weight:600;color:#475569;text-decoration:none;white-space:nowrap;transition:all .15s}
+.an-tabs a:hover{color:#0F172A;background:rgba(255,255,255,.65)}
+.an-tabs a.on{background:#0F172A;color:#fff;font-weight:700;box-shadow:0 4px 12px -4px rgba(15,23,42,.45)}
+.an-tabs a.on::before{content:"";width:6px;height:6px;border-radius:50%;background:#E11D48;flex:none}
+.an-acts{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sr-btn-m,.sr-btn-p{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 14px;border-radius:10px;font:700 12.5px/1 inherit;cursor:pointer;white-space:nowrap;transition:all .15s}
+.sr-btn-m{background:#F8FAFC;border:1px solid #D5DFEC;color:#1E293B}
+.sr-btn-m:hover{background:#F1F5F9;border-color:#CBD5E1;color:#0F172A}
+.sr-btn-m em{font-style:normal;background:#FEF2F4;border:1px solid #F9CFD7;color:#C8102E;font-size:11px;padding:2px 7px;border-radius:99px}
+.sr-btn-p{border:1px solid #C40F34;background:linear-gradient(180deg,#E61E48 0%,#C40F34 100%);color:#fff;box-shadow:0 8px 18px -6px rgba(217,22,54,.55)}
+.sr-btn-p:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.sr-btn-m svg,.sr-btn-p svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.an-sep{height:1px;background:#EEF2F7;margin:12px 0}
+.an-frow{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}
+.an-flbl{font-size:10.5px;font-weight:700;letter-spacing:.06em;color:#64748B;white-space:nowrap}
+.an-gchips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.an-gchips .chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:8px;border:1px solid #DCE3ED;background:#F8FAFC;color:#475569;font-size:12px;font-weight:600;transition:all .15s}
+.an-gchips .chip:hover{background:#F1F5F9;color:#0F172A}
+.an-gchips .chip.on{background:#0F172A;border-color:#0F172A;color:#fff;font-weight:700}
+.an-gchips .chip.on::before{content:"";width:5px;height:5px;border-radius:50%;background:#E11D48;flex:none}
+.an-panel .tm-bar{margin:10px 0 0;padding:8px 10px;border-radius:12px}
+.an-mwrap{margin-top:10px;padding-top:10px;border-top:1px solid #EEF2F7}
+.an-mhd{display:flex;align-items:center;gap:10px;margin-bottom:7px;flex-wrap:wrap}
+.an-mhd .lnk{margin:0;color:#C8102E;font-size:12px;font-weight:700;text-decoration:none}
+.an-mhd .lnk:hover{text-decoration:underline}
+.an-mchips{display:flex;flex-wrap:wrap;gap:6px}
+.an-mchips .mch{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:8px;border:1px solid #DCE3ED;background:#F8FAFC;color:#475569;font-size:12px;font-weight:600;cursor:pointer;transition:all .15s}
+.an-mchips .mch input{accent-color:#C8102E;margin:0}
+.an-mchips .mch small{font-weight:700;opacity:1}
+.an-mchips .mch.on.w{background:#ECFDF5;border-color:#A7F3D0;color:#065F46}
+.an-mchips .mch.on.w input{accent-color:#059669}
+.an-mchips .mch.on.l{background:#FEF2F2;border-color:#FECACA;color:#991B1B}
+.an-mchips .mch.on:not(.w):not(.l){background:#0F172A;border-color:#0F172A;color:#fff}
+/* sezon liderleri + maç sonuçları */
+.sr-topgrid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;margin-bottom:16px;align-items:stretch;font-family:"Inter","Segoe UI",-apple-system,BlinkMacSystemFont,sans-serif}
+.sr-leaders{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.sr-ld{background:#fff;border:1px solid #E3E9F2;border-radius:16px;overflow:hidden;box-shadow:0 16px 34px -18px rgba(15,23,42,.13),0 2px 6px rgba(15,23,42,.04);display:flex;flex-direction:column;transition:transform .16s ease,box-shadow .16s ease}
+.sr-ld:hover{transform:translateY(-2px);box-shadow:0 22px 40px -18px rgba(15,23,42,.2)}
+.sr-ld::before{content:"";display:block;height:4px;background:var(--ac,#D91636)}
+.sr-ld-in{padding:13px 15px 14px;display:flex;flex-direction:column;flex:1}
+.sr-ld-top{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px}
+.sr-ld-k{font-size:10px;font-weight:700;letter-spacing:.06em;color:var(--ac,#C8102E)}
+.sr-ld-no{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:6px;background:var(--abg,#FEF2F4);color:var(--ac,#C8102E)}
+.sr-ld-v{font-size:22px;font-weight:700;color:#0F172A;line-height:1.15;letter-spacing:-.015em}
+.sr-ld-n{font-size:13px;font-weight:600;color:#334155;margin:3px 0 9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sr-ld-sub{display:inline-flex;align-self:flex-start;padding:4px 8px;border-radius:7px;background:var(--sbg,#F1F5F9);color:var(--sfg,#334155);font-size:11px;font-weight:700;margin-bottom:10px}
+.sr-ld-bar{margin-top:auto;height:5px;border-radius:99px;background:#F1F5F9;overflow:hidden}
+.sr-ld-bar i{display:block;height:100%;border-radius:99px;background:var(--ac,#D91636)}
+.sr-mcard{background:#fff;border:1px solid #E3E9F2;border-radius:16px;padding:13px 16px;box-shadow:0 16px 34px -18px rgba(15,23,42,.13),0 2px 6px rgba(15,23,42,.04);display:flex;flex-direction:column}
+.sr-mcard-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.sr-mcard-hd b{font-size:12px;font-weight:700;letter-spacing:.04em;color:#0F172A}
+.sr-mcard-wl{display:flex;gap:5px}
+.sr-mcard-wl span{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:6px}
+.sr-mcard-wl .gw{background:#ECFDF5;color:#047857}.sr-mcard-wl .gl{background:#FEF2F2;color:#B91C1C}
+.sr-mlist{overflow-y:auto;max-height:164px;padding-right:2px}
+.sr-mrow{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:8px;padding:5px 0;border-top:1px solid #F1F5F9;font-size:12px}
+.sr-mrow .d{color:#64748B;font-weight:600;font-size:11.5px}
+.sr-mrow .o{color:#0F172A;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sr-mrow .sc{font-weight:700;font-size:11.5px;padding:2px 8px;border-radius:6px}
+.sr-mrow .sc.w{background:#ECFDF5;color:#047857}.sr-mrow .sc.l{background:#FEF2F2;color:#B91C1C}
+/* modern DataVolley sezon tablosu */
+.sr-tcard{background:#fff;border:1px solid #E3E9F2;border-radius:20px;padding:18px 20px;margin-bottom:16px;box-shadow:0 20px 44px -22px rgba(15,23,42,.14),0 2px 6px rgba(15,23,42,.04);font-family:"Inter","Segoe UI",-apple-system,BlinkMacSystemFont,sans-serif}
+.sr-thd{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.sr-thd-l{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sr-thd h2{margin:0;padding:0;border:0;font-size:18px;font-weight:700;color:#0F172A;letter-spacing:-.01em}
+.sr-thd-pill{background:#FEF2F4;border:1px solid #F9CFD7;color:#C8102E;font-size:10.5px;font-weight:700;letter-spacing:.03em;padding:3px 10px;border-radius:99px}
+.sr-thd-r{color:#64748B;font-size:12px}
+.sr-hint{display:none;font-size:11px;font-weight:600;color:#64748B;margin:-4px 0 8px}
+.sr-tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid #DCE4F0;border-radius:14px}
+table.sr-dv{width:100%;border-collapse:collapse;font-size:12.5px;min-width:980px;background:#fff}
+table.sr-dv thead tr.sr-gh th{background:linear-gradient(180deg,#0E162A 0%,#16223C 100%);color:#fff;font-size:11px;font-weight:700;letter-spacing:.05em;padding:9px 6px;text-align:center;border-bottom:0;white-space:nowrap}
+table.sr-dv thead tr.sr-gh th.tn{text-align:left;padding-left:14px;color:#CBD5E1;font-size:10.5px}
+table.sr-dv thead tr.sr-gh th.bl{border-left:1px solid #2A3955}
+table.sr-dv thead tr.sr-gh th.g-pts{box-shadow:inset 0 3px 0 #E11D48}
+table.sr-dv thead tr.sr-gh th.g-srv{box-shadow:inset 0 3px 0 #F59E0B}
+table.sr-dv thead tr.sr-gh th.g-rec{box-shadow:inset 0 3px 0 #38BDF8}
+table.sr-dv thead tr.sr-gh th.g-att{box-shadow:inset 0 3px 0 #22C55E}
+table.sr-dv thead tr.sr-gh th.g-blk{box-shadow:inset 0 3px 0 #A855F7}
+table.sr-dv thead tr.sr-sh th{background:#F1F5F9;color:#64748B;font-size:11px;font-weight:700;padding:7px 5px;text-align:center;border-bottom:1px solid #DCE4F0;white-space:nowrap}
+table.sr-dv thead tr.sr-sh th.l{text-align:left;padding-left:8px}
+table.sr-dv thead tr.sr-sh th.bl{border-left:1px solid #DCE4F0;color:#334155}
+table.sr-dv thead tr.sr-sh th.c-as{color:#B45309}
+table.sr-dv thead tr.sr-sh th.c-rp{color:#1D4ED8}
+table.sr-dv thead tr.sr-sh th.c-ap{color:#15803D}
+table.sr-dv thead tr.sr-sh th.c-bl{color:#6D28D9}
+table.sr-dv tbody td{padding:7px 5px;text-align:center;border-bottom:1px solid #EEF2F7;color:#334155;white-space:nowrap}
+table.sr-dv tbody tr.sr-pr:nth-child(even) td{background:#F8FAFC}
+table.sr-dv tbody tr.sr-pr:hover td{background:#F1F5FA}
+table.sr-dv td.bl{border-left:1px solid #E6ECF4}
+table.sr-dv td.no{width:46px;padding-left:10px}
+table.sr-dv .no-b{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:24px;padding:0 5px;border-radius:7px;background:#EFF3F9;border:1px solid #DCE4F0;color:#0F172A;font-size:12px;font-weight:700}
+table.sr-dv .no-b.lib{background:#FEF2F4;border-color:#F9C6D0;color:#C8102E}
+table.sr-dv td.nm{text-align:left;padding-left:8px;padding-right:12px;font-weight:600;color:#0F172A;font-size:13px}
+table.sr-dv .lib-tg{display:inline-block;background:#D91636;color:#fff;font-size:9px;font-weight:700;letter-spacing:.04em;padding:2px 6px;border-radius:4px;margin-left:7px;vertical-align:1px}
+table.sr-dv td.pt{font-weight:700;color:#0F172A}
+table.sr-dv td.as{font-weight:700;color:#B45309}
+table.sr-dv td.bk{font-weight:700;color:#6D28D9}
+table.sr-dv td.ex{color:#64748B;font-size:12px}
+table.sr-dv td.mut{color:#94A3B8}
+table.sr-dv .kk{display:inline-block;min-width:34px;padding:2px 7px;border-radius:6px;font-size:12px;font-weight:700}
+table.sr-dv .kk.p{background:#ECFDF5;border:1px solid #A7F3D0;color:#047857}
+table.sr-dv .kk.n{background:#FEF2F2;border:1px solid #FECACA;color:#B91C1C}
+table.sr-dv .hi-r{display:inline-block;padding:2px 7px;border-radius:6px;background:#EFF6FF;border:1px solid #BFDBFE;color:#1D4ED8;font-weight:700}
+table.sr-dv .hi-a{display:inline-block;padding:2px 7px;border-radius:6px;background:#ECFDF5;border:1px solid #A7F3D0;color:#047857;font-weight:700}
+table.sr-dv tr.tot td{background:#0F172A!important;color:#E2E8F0;font-weight:700;border-bottom:0;padding:10px 5px}
+table.sr-dv tr.tot td:first-child{text-align:left;padding-left:14px;color:#fff;letter-spacing:.03em}
+table.sr-dv tr.tot td.bl{border-left-color:#26334D}
+table.sr-dv tr.tot td.pt{color:#fff}
+table.sr-dv tr.tot .kk{background:transparent;border:0;padding:0}
+table.sr-dv tr.tot .kk.p{color:#4ADE80}table.sr-dv tr.tot .kk.n{color:#FB7185}
+table.sr-dv tr.tot td.as{color:#FBBF24}
+table.sr-dv tr.tot td.rp{color:#38BDF8}
+table.sr-dv tr.tot td.ap{color:#4ADE80}
+table.sr-dv tr.tot td.bk{color:#C4B5FD}
+table.sr-dv tr.tot td.ex{color:#94A3B8}
+table.sr-dv tr.opp td{background:#FFF5F6!important;color:#475569;font-weight:600;border-top:1px solid #F5D0D8;border-bottom:1px solid #F5D0D8;padding:8px 5px}
+table.sr-dv tr.opp td:first-child{text-align:left;padding-left:14px;color:#9F1239;font-weight:700;letter-spacing:.02em}
+table.sr-dv tr.opp td.bl{border-left-color:#F3DCE2}
+table.sr-dv tr.opp td.pt{color:#881337;font-weight:700}
+table.sr-dv tr.opp .kk{background:transparent;border:0;padding:0;color:#9F1239}
+table.sr-dv tr.ss td{font-size:12px;padding:6px 5px;color:#475569;background:#FAFBFD}
+table.sr-dv tr.ss:nth-child(even) td{background:#fff}
+table.sr-dv tr.ss td:first-child{text-align:left;padding-left:14px}
+table.sr-dv tr.ss .kk{background:transparent;border:0;padding:0}
+table.sr-dv tr.ss .kk.p{color:#059669}table.sr-dv tr.ss .kk.n{color:#DC2626}
+/* alt 3-sütun taktik analiz kartları */
+.sr-dvb{display:grid;grid-template-columns:1fr 1.28fr 1fr;gap:16px;margin-bottom:14px;font-family:"Inter","Segoe UI",-apple-system,BlinkMacSystemFont,sans-serif}
+.sr-card{background:#fff;border:1px solid #E3E9F2;border-radius:18px;overflow:hidden;box-shadow:0 16px 36px -20px rgba(15,23,42,.14),0 2px 6px rgba(15,23,42,.04);display:flex;flex-direction:column}
+.sr-card-hd{padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;background:linear-gradient(90deg,#0D1528 0%,#2B1228 100%);color:#fff}
+.sr-card-hd.opp{background:linear-gradient(90deg,#1F2937 0%,#374151 100%)}
+.sr-card-hd.mid{background:linear-gradient(90deg,#0D1528 0%,#1A2744 50%,#3B1026 100%)}
+.sr-card-hd b{font-size:13px;font-weight:700;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sr-card-hd span{font-size:10px;font-weight:700;letter-spacing:.06em;color:#FDA4AF;flex:none}
+.sr-card-hd.opp span{color:#CBD5E1}
+.sr-card-hd.mid .ml{font-size:11px;font-weight:700;color:#4ADE80;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sr-card-hd.mid .mc{font-size:12.5px;font-weight:700;color:#fff;flex:none;text-align:center}
+.sr-card-hd.mid .mr{font-size:11px;font-weight:700;color:#FDA4AF;flex:1;min-width:0;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sr-card-bd{padding:14px 16px 16px;display:flex;flex-direction:column;flex:1}
+.sr-rot-row{display:grid;grid-template-columns:38px 1fr 2px 1fr 44px;align-items:center;gap:4px;height:28px}
+.sr-rot-p{display:inline-flex;align-items:center;justify-content:center;width:30px;height:22px;border-radius:6px;background:#F1F5F9;border:1px solid #E2E8F0;color:#0F172A;font-size:11px;font-weight:700}
+.sr-rot-trk{height:12px;background:#F8FAFC;border-radius:4px;overflow:hidden;display:flex;align-items:center}
+.sr-rot-trk.l{justify-content:flex-end;border-radius:4px 0 0 4px}
+.sr-rot-trk.r{justify-content:flex-start;border-radius:0 4px 4px 0}
+.sr-rot-trk i{display:block;height:100%}
+.sr-rot-trk.l i{background:linear-gradient(90deg,#EF4444,#B91C1C);border-radius:4px 0 0 4px}
+.sr-rot-trk.r i{background:linear-gradient(90deg,#059669,#22C55E);border-radius:0 4px 4px 0}
+.sr-rot-ax{width:2px;height:20px;background:#CBD5E1;border-radius:1px}
+.sr-rot-v{text-align:right;font-size:12.5px;font-weight:700;color:#64748B}
+.sr-rot-v.p{color:#059669}.sr-rot-v.n{color:#DC2626}
+.sr-sobp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto;padding-top:12px}
+.sr-sbbox{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:11px;padding:9px 11px}
+.sr-sbbox small{display:block;font-size:9.5px;font-weight:700;letter-spacing:.05em;color:#64748B}
+.sr-sbbox b{display:block;font-size:13.5px;font-weight:700;color:#0F172A;margin:2px 0 1px}
+.sr-sbbox span{display:block;font-size:10.5px;font-weight:600;color:#475569}
+.sr-sbbox.g span{color:#059669}.sr-sbbox.r span{color:#C8102E}
+.sr-kor{background:#F8FAFC;border:1px solid #E6ECF4;border-radius:12px;padding:10px 13px;margin-bottom:10px}
+.sr-kor:last-child{margin-bottom:0}
+.sr-kor-t{text-align:center;font-size:11.5px;font-weight:700;color:#334155;margin-bottom:8px}
+.sr-kor-bar{display:grid;grid-template-columns:46px 1fr 10px 1fr 46px;align-items:center;gap:4px}
+.sr-kor-p{font-size:14.5px;font-weight:700;color:#475569}
+.sr-kor-p.l{text-align:left;color:var(--kc,#16A34A)}.sr-kor-p.r{text-align:right}
+.sr-kor-tr{height:10px;background:#E9EFF6;border-radius:99px;overflow:hidden;display:flex}
+.sr-kor-tr.l{justify-content:flex-end}.sr-kor-tr.r{justify-content:flex-start}
+.sr-kor-tr i{display:block;height:100%;border-radius:99px;background:#64748B}
+.sr-kor-tr.l i{background:var(--kc,#16A34A)}
+.sr-kor-ax{width:2px;height:16px;background:#CBD5E1;margin:0 auto;border-radius:1px}
+.sr-kor-m{display:flex;justify-content:space-between;gap:8px;margin-top:5px;font-size:10.5px;color:#64748B}
+.sr-lgd{background:#fff;border:1px solid #E6ECF4;border-radius:12px;padding:10px 16px;font-size:11.5px;color:#64748B;text-align:center;line-height:1.6;font-family:"Inter","Segoe UI",-apple-system,BlinkMacSystemFont,sans-serif}
+.sr-lgd b{color:#334155}
+@media (max-width:1180px){
+  .sr-topgrid{grid-template-columns:1fr}
+  .sr-dvb{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .sr-hero{padding:18px 16px;border-radius:18px;margin-bottom:12px}
+  .sr-hero .srh-in{padding-right:0}
+  .sr-hero .srh-top{padding-right:82px;gap:6px}
+  .sr-hero .srh-meta{font-size:11.5px}
+  .sr-hero h1{font-size:19px;padding-right:84px;margin-bottom:12px}
+  .sr-stage{right:10px;top:14px;transform:none;width:78px;height:78px}
+  .sr-stage .sr-ball{width:66px;height:66px}
+  .sr-stage .sr-ring{width:92px;height:26px;border-width:1.5px}
+  .sr-stage .sr-ring.r2,.sr-stage .sr-ref,.sr-stage .sr-fl,.sr-stage .sr-arc{display:none}
+  .sr-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .sr-kpi{min-width:0;padding:7px 9px;border-radius:10px}
+  .sr-kpi b{font-size:14.5px}
+  .sr-kpi span{font-size:8.5px}
+  .an-panel{padding:12px;border-radius:16px;margin-bottom:12px}
+  .an-top{flex-direction:column;align-items:stretch;gap:10px}
+  .an-tabs{width:100%}
+  .an-tabs a{flex:1;justify-content:center;padding:8px 10px;font-size:12.5px}
+  .an-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .sr-btn-m,.sr-btn-p{justify-content:center;width:100%;height:38px;font-size:12px;padding:0 10px}
+  .an-gchips,.an-mchips{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
+  .an-gchips::-webkit-scrollbar,.an-mchips::-webkit-scrollbar{display:none}
+  .an-gchips .chip,.an-mchips .mch{flex:0 0 auto;white-space:nowrap}
+  .sr-leaders{grid-template-columns:1fr 1fr;gap:10px}
+  .sr-ld-v{font-size:18.5px}
+  .sr-tcard{padding:14px 12px;border-radius:16px;margin-bottom:12px}
+  .sr-thd h2{font-size:16px}
+  .sr-hint{display:block}
+  table.sr-dv td.no,table.sr-dv thead tr.sr-sh th:first-child{position:sticky;left:0;z-index:2}
+  table.sr-dv td.nm,table.sr-dv thead tr.sr-sh th:nth-child(2){position:sticky;left:44px;z-index:2;box-shadow:3px 0 6px -4px rgba(15,23,42,.18)}
+  table.sr-dv tbody tr.sr-pr td.no,table.sr-dv tbody tr.sr-pr td.nm{background:#fff}
+  table.sr-dv tbody tr.sr-pr:nth-child(even) td.no,table.sr-dv tbody tr.sr-pr:nth-child(even) td.nm{background:#F8FAFC}
+  table.sr-dv thead tr.sr-sh th:first-child,table.sr-dv thead tr.sr-sh th:nth-child(2){background:#F1F5F9}
+  .sr-kor-m{flex-direction:column;gap:2px;text-align:center}
+  .sr-sobp{grid-template-columns:1fr}
+}
+@media (max-width:440px){
+  .sr-kpis{grid-template-columns:1fr 1fr}
+}
 @media print{
   @page{size:A4 portrait;margin:6mm}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   body{background:#fff}
-  .top,.mh,.mt,.noprint,#toast,.bn,#bkbar,.chips,.anm,#tip,.hero-add,.mini-hero{display:none!important}
+  .top,.mh,.mt,.noprint,#toast,.bn,#bkbar,.chips,.anm,#tip,.hero-add,.mini-hero,.an-panel,.sr-hint{display:none!important}
   body{padding-bottom:0!important}
   .wrap{padding:0;max-width:none}
+  .sr-hero{padding:10px 14px;border-radius:10px;margin-bottom:8px;box-shadow:none}
+  .sr-hero .srh-in{padding-right:0}.sr-hero .sr-stage{display:none!important}
+  .sr-hero h1{font-size:15px;margin-bottom:6px}.sr-hero .srh-meta{font-size:9px}.sr-hero .srh-pill{font-size:8px;padding:1px 7px}
+  .sr-kpis{gap:6px}.sr-kpi{padding:4px 9px;min-width:0;border-radius:7px}.sr-kpi b{font-size:11px}.sr-kpi span{font-size:7px}
+  .sr-topgrid{grid-template-columns:1.8fr 1fr;gap:8px;margin-bottom:8px;break-inside:avoid}
+  .sr-leaders{grid-template-columns:repeat(4,1fr);gap:6px}
+  .sr-ld,.sr-mcard,.sr-tcard,.sr-card,.sr-lgd{box-shadow:none;border-radius:8px}
+  .sr-ld-in{padding:6px 8px}.sr-ld-k,.sr-ld-no{font-size:7.5px}.sr-ld-v{font-size:13px}.sr-ld-n{font-size:9px;margin:1px 0 4px}.sr-ld-sub{font-size:7.5px;padding:2px 5px;margin-bottom:5px}.sr-ld-bar{height:3px}
+  .sr-mcard{padding:6px 8px}.sr-mlist{max-height:none;overflow:visible}.sr-mrow{font-size:8px;padding:2px 0}.sr-mrow .sc{font-size:8px;padding:1px 5px}
+  .sr-tcard{padding:8px 10px;margin-bottom:8px}.sr-thd{margin-bottom:6px}.sr-thd h2{font-size:12px}.sr-thd-pill,.sr-thd-r{font-size:8px}
+  .sr-tscroll{overflow:visible;border-radius:6px}
+  table.sr-dv{min-width:0;font-size:8.2px}
+  table.sr-dv thead tr.sr-gh th{font-size:7.8px;padding:4px 2px}
+  table.sr-dv thead tr.sr-sh th{font-size:7.5px;padding:3px 2px}
+  table.sr-dv tbody td{padding:3px 2px}
+  table.sr-dv .no-b{min-width:18px;height:15px;font-size:8px;border-radius:4px}
+  table.sr-dv td.nm{font-size:8.5px;padding-left:4px}.sr-dv .lib-tg{font-size:6.5px;padding:1px 3px}
+  table.sr-dv .kk,table.sr-dv .hi-r,table.sr-dv .hi-a{padding:0 3px;font-size:8px;border-radius:3px}
+  table.sr-dv tr.tot td,table.sr-dv tr.opp td,table.sr-dv tr.ss td{padding:3.5px 2px;font-size:8px}
+  .sr-dvb{grid-template-columns:1fr 1.28fr 1fr;gap:8px;margin-bottom:6px;break-inside:avoid}
+  .sr-card-hd{padding:5px 8px}.sr-card-hd b,.sr-card-hd.mid .mc{font-size:9px}.sr-card-hd span,.sr-card-hd.mid .ml,.sr-card-hd.mid .mr{font-size:7.5px}
+  .sr-card-bd{padding:6px 8px}
+  .sr-rot-row{height:16px;grid-template-columns:24px 1fr 1.5px 1fr 28px}.sr-rot-p{width:20px;height:14px;font-size:7.5px}.sr-rot-trk{height:7px}.sr-rot-ax{height:12px}.sr-rot-v{font-size:8.5px}
+  .sr-sobp{gap:5px;padding-top:6px}.sr-sbbox{padding:4px 6px;border-radius:6px}.sr-sbbox small{font-size:6.5px}.sr-sbbox b{font-size:9px}.sr-sbbox span{font-size:7.5px}
+  .sr-kor{padding:5px 7px;margin-bottom:5px;border-radius:6px}.sr-kor-t{font-size:8px;margin-bottom:3px}.sr-kor-p{font-size:9.5px}.sr-kor-tr{height:6px}.sr-kor-m{font-size:7px;margin-top:2px}
+  .sr-lgd{padding:4px 8px;font-size:7.5px}
   .dvr{box-shadow:none;padding:0;font-size:9px}
   table.dv{min-width:0;font-size:8.6px}
   table.dv th{font-size:7.8px}
@@ -2218,17 +2492,32 @@ async function viewAnaliz(tab) {
   let T = {};
   try { T = await getDvws(pool.map(m => m.id)); } catch (e) { $('main').innerHTML = '<div class="card">Hata: ' + esc(errTR(e)) + '</div>'; return; }
   const P_ = pool.filter(m => T[m.id]).map(m => { try { return { m, d: pdOf(m.id, T[m.id]), text: T[m.id] }; } catch (e) { return null; } }).filter(Boolean);
-  const head = miniHero('TVF ANALYSIS · İSTATİSTİK', 'Analiz', 'Sezon raporu · servis karşılama · rakip analizi') + '<div class="mt">' + ANT.map(t => '<a href="#analiz/' + t[0] + '" class="' + (t[0] === tab ? 'on' : '') + '">' + t[1] + '</a>').join('') + '</div>' +
-    (GR.length ? '<div class="chips" style="margin-bottom:10px"><span class="chip' + (!AN.g ? ' on' : '') + '" data-ang="">Tüm gruplar</span>' + GR.map(g => '<span class="chip' + (AN.g === g.id ? ' on' : '') + '" data-ang="' + g.id + '">' + esc(g.name) + '</span>').join('') + '</div>' : '') + teamBar;
   AN.tab = tab; AN.P = P_;
-  if (!P_.length) { $('main').innerHTML = head + '<div class="card empty">Bu seçimde maç yok.</div>'; return; }
-  if (tab === 'rakip') { $('main').innerHTML = head + '<div id="anb"></div>'; renderRakip(); return; }
   const sel = P_.filter(x => !AN.off[x.m.id]);
-  const chips = '<div class="card anm"><div class="lbl" style="margin-bottom:6px">MAÇLAR  ' + sel.length + ' / ' + P_.length + '  <button class="lnk sp" data-anall="1">tümü</button><button class="lnk sp" data-annone="1">hiçbiri</button></div><div class="chips">' +
-    P_.map(x => { const res = (x.m.score || ''); return '<label class="chip mch' + (AN.off[x.m.id] ? '' : ' on') + '"><input type="checkbox" data-anm="' + x.m.id + '"' + (AN.off[x.m.id] ? '' : ' checked') + '> <b>' + esc(fdate(x.m.match_date).slice(0, 5)) + '</b> ' + esc(x.m.title) + ' <small>' + esc(res) + '</small></label>'; }).join('') + '</div></div>';
-  $('main').innerHTML = head + chips + '<div id="anb"></div>';
+  const sd = (tab === 'sezon' && sel.length) ? computeSeasonData(sel) : null;
+  const heroHtml = '<div id="srHero">' + (sd ? seasonHeroHTML(sd) : miniHero('TVF ANALYSIS · İSTATİSTİK', 'Analiz', 'Sezon raporu · servis karşılama · rakip analizi')) + '</div>';
+  const tabsHtml = '<div class="an-tabs" role="tablist">' + ANT.map(t => '<a href="#analiz/' + t[0] + '" class="' + (t[0] === tab ? 'on' : '') + '">' + t[1] + '</a>').join('') + '</div>';
+  const actsHtml = tab === 'sezon' ? '<div class="an-acts" id="srAct">' + seasonActionsHTML(sd) + '</div>' : '';
+  const grpHtml = GR.length
+    ? '<div class="an-frow"><span class="an-flbl">GRUP</span><div class="an-gchips"><span class="chip' + (!AN.g ? ' on' : '') + '" data-ang="">Tüm gruplar</span>' +
+      GR.map(g => '<span class="chip' + (AN.g === g.id ? ' on' : '') + '" data-ang="' + g.id + '">' + esc(g.name) + '</span>').join('') + '</div></div>'
+    : '';
+  const mChipsHtml = (P_.length && tab !== 'rakip')
+    ? '<div class="an-mwrap"><div class="an-mhd"><span class="an-flbl">MAÇLAR ' + sel.length + ' / ' + P_.length + '</span><button type="button" class="lnk" data-anall="1">tümü</button><span class="mut">·</span><button type="button" class="lnk" data-annone="1">hiçbiri</button></div><div class="an-mchips">' +
+      P_.map(x => {
+        let wl = '';
+        try { const r = repOf(x.m.id, x.text), s = analizSide(r, x.m), o = s === '*' ? 'a' : '*'; if (r.T[s].sets !== r.T[o].sets) wl = r.T[s].sets > r.T[o].sets ? ' w' : ' l'; } catch (e) {}
+        const res = (x.m.score || '');
+        return '<label class="mch' + (AN.off[x.m.id] ? '' : ' on' + wl) + '"><input type="checkbox" data-anm="' + x.m.id + '"' + (AN.off[x.m.id] ? '' : ' checked') + '><b>' + esc(fdate(x.m.match_date).slice(0, 5)) + '</b> ' + esc(x.m.title) + (res ? ' <small>' + esc(res) + '</small>' : '') + '</label>';
+      }).join('') + '</div></div>'
+    : '';
+  const hasFilters = !!(grpHtml || teamBar || mChipsHtml);
+  const panelHtml = '<div class="an-panel noprint"><div class="an-top">' + tabsHtml + actsHtml + '</div>' + (hasFilters ? '<div class="an-sep"></div>' + grpHtml + teamBar + mChipsHtml : '') + '</div>';
+  if (!P_.length) { $('main').innerHTML = heroHtml + panelHtml + '<div class="card empty">Bu seçimde maç yok.</div>'; return; }
+  if (tab === 'rakip') { $('main').innerHTML = heroHtml + panelHtml + '<div id="anb"></div>'; renderRakip(); return; }
+  $('main').innerHTML = heroHtml + panelHtml + '<div id="anb"></div>';
   if (!sel.length) { $('anb').innerHTML = '<div class="card empty">Maç seç.</div>'; return; }
-  if (tab === 'sezon') $('anb').innerHTML = seasonHTML(sel);
+  if (tab === 'sezon') $('anb').innerHTML = seasonBodyHTML(sd);
   else kaMount($('anb'), sel.map(x => x.m), analizTeamName(sel));
 }
 function mostTeam(ms) { const c = {}; ms.forEach(m => { c[m.team_name] = (c[m.team_name] || 0) + 1; }); return Object.keys(c).sort((a, b) => c[b] - c[a])[0] || ''; }
@@ -2352,7 +2641,10 @@ function findSeasonSlot(PL, p, rawName, pm, seenInMatch, autoLog) {
 function refreshSeasonView() {
   if (AN.tab !== 'sezon' || !AN.P || !$('anb')) return;
   const sel = AN.P.filter(x => !AN.off[x.m.id]);
-  $('anb').innerHTML = sel.length ? seasonHTML(sel) : '<div class="card empty">Maç seç.</div>';
+  const sd = sel.length ? computeSeasonData(sel) : null;
+  if ($('srHero')) $('srHero').innerHTML = sd ? seasonHeroHTML(sd) : miniHero('TVF ANALYSIS · İSTATİSTİK', 'Analiz', 'Sezon raporu · servis karşılama · rakip analizi');
+  if ($('srAct')) $('srAct').innerHTML = seasonActionsHTML(sd);
+  $('anb').innerHTML = sd ? seasonBodyHTML(sd) : '<div class="card empty">Maç seç.</div>';
 }
 function openPMergeDialog() {
   const pls = AN.lastPls || [];
@@ -2409,7 +2701,7 @@ function openPMergeDialog() {
 }
 
 /* sezon raporu: seçilen maçların DataVolley raporlarının toplamı */
-function seasonHTML(sel) {
+function computeSeasonData(sel) {
   const pm = getPMerge();
   const PL = {}, autoLog = {}, TT = { '*': blankStat(), a: blankStat() }, rotd = { '*': {}, a: {} }, per = [], names = {};
   const kz = () => ({ pos: [0, 0, 0, 0], neg: [0, 0, 0, 0], dig: [0, 0, 0, 0] }), kor = { '*': kz(), a: kz() };
@@ -2434,27 +2726,176 @@ function seasonHTML(sel) {
   });
   const team = Object.keys(names).sort((a, b) => names[b] - names[a])[0] || '';
   const ds = per.map(p => p.m.match_date).filter(Boolean).sort();
-  const R_ = { T: { '*': { name: Object.keys(names).length > 1 ? 'Bizim takım' : team }, a: { name: 'Rakipler' } }, rotd, TT, kor };
+  const R_ = { T: { '*': { name: Object.keys(names).length > 1 ? 'Bizim takım' : (team || 'Takım') }, a: { name: 'Rakipler' } }, rotd, TT, kor };
   const pls = Object.values(PL).sort((a, b) => a.f - b.f || a.name.localeCompare(b.name, 'tr'));
   AN.lastPls = pls;
   AN.autoMerges = Object.values(autoLog);
   const mCnt = Object.keys(pm.map).length + Object.keys(pm.split || {}).length;
-  return '<div class="dvr" id="dvr"><div class="noprint" style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-bottom:10px"><button class="btn sm ghost" data-act="pmerge">İsim birleştir / ayır' + (mCnt ? ' (' + mCnt + ')' : '') + '</button><button class="btn sm" data-act="printrep">Yazdır / PDF</button></div>' +
-    '<div class="dvh"><div class="dvl"><div class="lg">Sezon Raporu</div><div class="ph">' + esc(AN.g ? gName(AN.g) : 'Tüm gruplar') + '</div><div class="ti">' + esc(Object.keys(names).join(' / ')) + '</div>' +
-    '<table class="inf"><tr><td>Tarih</td><td><b>' + (ds.length ? esc(fdate(ds[0])) + (ds.length > 1 ? ' – ' + esc(fdate(ds[ds.length - 1])) : '') : '–') + '</b></td></tr><tr><td>Maç</td><td><b>' + per.length + '</b>  (' + ns + ' set)</td></tr></table></div>' +
-    '<div class="dvsc"><div class="tr"><span>Galibiyet – Mağlubiyet</span><b>' + W + ' – ' + L + '</b></div><div class="tr"><span>Set</span><b>' + sw + ' – ' + sl + '</b></div>' +
-    '<table class="st"><tr><th>Tarih</th><th>Rakip</th><th>Sonuç</th></tr>' + per.map(p => '<tr><td>' + esc(fdate(p.m.match_date)) + '</td><td>' + esc(p.opp) + '</td><td><b class="' + (p.win ? 'g' : 'rr') + '">' + p.res + '</b></td></tr>').join('') + '</table></div></div>' +
-    '<div class="dvt"><table class="dv"><thead><tr><th class="tn" colspan="2">' + esc(R_.T['*'].name) + ' <span class="tg">sezon toplamı</span></th><th class="g">MAÇ</th><th class="g">SET</th>' + dvHead1 + '</tr>' +
-    '<tr><th></th><th></th><th></th><th></th>' + dvHead2 + '</tr></thead><tbody>' +
-    pls.map(p => '<tr><td class="no">' + p.f + (p.lib ? ' <i>L</i>' : '') + '</td><td class="nm">' + esc(p.name) + '</td><td>' + p.mp + '</td><td>' + p.sp + '</td>' + dvCells(p.s) + '</tr>').join('') +
-    '<tr class="tot"><td colspan="2">Takım toplamı</td><td>' + per.length + '</td><td>' + ns + '</td>' + dvCells(TT['*']) + '</tr>' +
-    '<tr class="ss"><td colspan="4"><b>Rakipler toplamı</b></td>' + dvCells(TT.a) + '</tr>' +
-    per.map(p => '<tr class="ss"><td colspan="4"><b>' + esc(fdate(p.m.match_date).slice(0, 5)) + '</b>  <span class="mut">' + esc(p.opp) + '</span> <b class="' + (p.win ? 'g' : 'rr') + '">' + p.res + '</b></td>' + dvCells(p.s) + '</tr>').join('') +
-    '</tbody></table></div>' +
-    '<div class="dvb">' + repSide(R_, '*') + repKor(R_, { side: '*' }) + repSide(R_, 'a') + '</div>' +
-    '<div class="lgd"><b>MAÇ</b> oynadığı maç  •  <b>SET</b> oynadığı set (ilk 6 ya da sonradan girdi)  •  <b>BP</b> break point  •  <b>K-K</b> kazanılan − kaybedilen  •  <b>Poz%</b> pozitif (# +)  •  <b>Mük%</b> mükemmel (#)  •  ' +
+  return { R_, pls, per, names, team, ds, W, L, sw, sl, ns, TT, rotd, kor, mCnt };
+}
+function seasonActionsHTML(sd) {
+  const mCnt = sd ? sd.mCnt : (Object.keys(getPMerge().map).length + Object.keys(getPMerge().split || {}).length);
+  return '<button type="button" class="sr-btn-m" data-act="pmerge">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3l4 4-4 4M4 7h16M8 21l-4-4 4-4M20 17H4"/></svg>' +
+      'İsim birleştir / ayır' + (mCnt ? '<em>' + mCnt + '</em>' : '') + '</button>' +
+    '<button type="button" class="sr-btn-p" data-act="printrep">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7" rx="1"/></svg>' +
+      'Yazdır / PDF</button>';
+}
+function seasonHeroHTML(D) {
+  const tt = D.TT['*'], kk = tt.pts - tt.lost;
+  const titleName = Object.keys(D.names).length > 1 ? Object.keys(D.names).join(' / ') : (D.team || 'TVF Spor Lisesi');
+  const dateRange = D.ds.length ? fdate(D.ds[0]) + (D.ds.length > 1 ? ' – ' + fdate(D.ds[D.ds.length - 1]) : '') : '';
+  const grpLbl = AN.g ? gName(AN.g) : 'Tüm gruplar';
+  const attP = tt.A[0] ? '%' + Math.round(tt.A[3] / tt.A[0] * 100) : '–';
+  const recP = tt.R[0] ? '%' + Math.round(tt.R[2] / tt.R[0] * 100) : '–';
+  return '<div class="sr-hero">' +
+    '<div class="srh-bg"><svg class="srh-lines" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true"><g stroke="#fff" stroke-width="1" fill="none"><line x1="620" y1="220" x2="860" y2="28"/><line x1="770" y1="220" x2="960" y2="28"/><line x1="920" y1="220" x2="1060" y2="28"/><line x1="590" y1="168" x2="1180" y2="168"/><line x1="660" y1="120" x2="1160" y2="120" stroke-dasharray="5 5"/></g></svg><div class="srh-glow"></div></div>' +
+    '<div class="sr-stage" aria-hidden="true"><div class="sr-ring"></div><div class="sr-ring r2"></div><div class="sr-ref"></div>' +
+      '<img class="sr-ball" src="mikasa-3d.png" alt="" onerror="this.style.display=\'none\'">' +
+      '<svg class="sr-arc" viewBox="0 0 316 152"><path d="M 52,110 C 110,132 204,104 258,62" fill="none" stroke="rgba(255,59,102,.9)" stroke-width="2.4" stroke-linecap="round"/><path d="M 70,108 C 122,126 196,100 242,68" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1" stroke-linecap="round"/></svg>' +
+      '<div class="sr-fl f1"><b class="' + (kk >= 0 ? 'pos' : 'neg') + '">' + (kk > 0 ? '+' + kk : kk) + ' K-K</b><span>TAKIM VERİMİ</span></div>' +
+      '<div class="sr-fl f2"><b>' + tt.pts + ' SAYI</b><span>SEZON TOPLAMI</span></div></div>' +
+    '<div class="srh-in">' +
+      '<div class="srh-top"><span class="srh-pill"><i></i>TVF ANALYSIS · İSTATİSTİK MERKEZİ</span><span class="srh-meta">' + esc(grpLbl) + (dateRange ? '  ·  ' + esc(dateRange) : '') + '  ·  ' + D.per.length + ' Maç (' + D.ns + ' Set)</span></div>' +
+      '<h1>' + esc(titleName) + ' — Sezon Raporu</h1>' +
+      '<div class="sr-kpis">' +
+        '<div class="sr-kpi"><b><span class="kg">' + D.W + '</span><em>–</em><span class="kr">' + D.L + '</span></b><span>GALİBİYET – MAĞL.</span></div>' +
+        '<div class="sr-kpi"><b>' + D.sw + '<em>–</em>' + D.sl + '</b><span>SET SKORU</span></div>' +
+        '<div class="sr-kpi"><b><span class="kg">' + attP + '</span></b><span>ATAK SAYI %</span></div>' +
+        '<div class="sr-kpi"><b><span class="kb">' + recP + '</span></b><span>KARŞILAMA POZ %</span></div>' +
+        '<div class="sr-kpi"><b><span class="ky">' + tt.S[2] + '</span><em>/</em><span class="kv">' + tt.B + '</span></b><span>AS / BLOK SAYISI</span></div>' +
+      '</div></div></div>';
+}
+function srCells(s, isPl) {
+  const kk = s.pts - s.lost;
+  const kkHtml = kk > 0 ? '<span class="kk p">+' + kk + '</span>' : kk < 0 ? '<span class="kk n">' + kk + '</span>' : '<span class="mut">.</span>';
+  const rpN = s.R[0] ? Math.round(s.R[2] / s.R[0] * 100) : 0;
+  const apN = s.A[0] ? Math.round(s.A[3] / s.A[0] * 100) : 0;
+  const rpTxt = dpc(s.R[2], s.R[0]);
+  const apTxt = dpc(s.A[3], s.A[0]);
+  const rpCell = (isPl && s.R[0] >= 20 && rpN >= 58) ? '<span class="hi-r">' + rpTxt + '</span>' : rpTxt;
+  const apCell = (isPl && s.A[0] >= 20 && apN >= 52) ? '<span class="hi-a">' + apTxt + '</span>' : apTxt;
+  return '<td class="pt bl">' + dz(s.pts) + '</td><td>' + dz(s.bp) + '</td><td>' + kkHtml + '</td>' +
+    '<td class="bl">' + dz(s.S[0]) + '</td><td>' + dz(s.S[1]) + '</td><td class="as">' + dz(s.S[2]) + '</td>' +
+    '<td class="bl">' + dz(s.R[0]) + '</td><td>' + dz(s.R[1]) + '</td><td class="rp">' + rpCell + '</td><td class="ex">' + dex(s.R[3], s.R[0]) + '</td>' +
+    '<td class="bl">' + dz(s.A[0]) + '</td><td>' + dz(s.A[1]) + '</td><td>' + dz(s.A[2]) + '</td><td class="pt">' + dz(s.A[3]) + '</td><td class="ap">' + apCell + '</td>' +
+    '<td class="bl bk">' + dz(s.B) + '</td>';
+}
+function srLeadersHTML(D) {
+  const pls = D.pls, tt = D.TT['*'];
+  const topPts = pls.slice().sort((a, b) => b.s.pts - a.s.pts || (b.s.pts - b.s.lost) - (a.s.pts - a.s.lost))[0];
+  const maxAtt = Math.max(0, ...pls.map(p => p.s.A[0]));
+  const minAtt = Math.min(15, Math.max(1, Math.floor(maxAtt * 0.25)));
+  const topAtt = pls.filter(p => p.s.A[0] >= minAtt).sort((a, b) => (b.s.A[3] / b.s.A[0]) - (a.s.A[3] / a.s.A[0]) || b.s.A[3] - a.s.A[3])[0]
+    || pls.filter(p => p.s.A[0] > 0).sort((a, b) => (b.s.A[3] / b.s.A[0]) - (a.s.A[3] / a.s.A[0]))[0];
+  const maxRec = Math.max(0, ...pls.map(p => p.s.R[0]));
+  const minRec = Math.min(15, Math.max(1, Math.floor(maxRec * 0.2)));
+  const topRec = pls.filter(p => p.s.R[0] >= minRec).sort((a, b) => (b.s.R[2] / b.s.R[0]) - (a.s.R[2] / a.s.R[0]) || b.s.R[0] - a.s.R[0])[0]
+    || pls.filter(p => p.s.R[0] > 0).sort((a, b) => (b.s.R[2] / b.s.R[0]) - (a.s.R[2] / a.s.R[0]))[0];
+  const topSB = pls.slice().sort((a, b) => (b.s.S[2] + b.s.B) - (a.s.S[2] + a.s.B) || b.s.B - a.s.B)[0];
+
+  const card = (ac, abg, sbg, sfg, label, no, val, name, sub, pctW) =>
+    '<div class="sr-ld" style="--ac:' + ac + ';--abg:' + abg + ';--sbg:' + sbg + ';--sfg:' + sfg + '"><div class="sr-ld-in">' +
+      '<div class="sr-ld-top"><span class="sr-ld-k">' + label + '</span>' + (no ? '<span class="sr-ld-no">' + esc(no) + '</span>' : '') + '</div>' +
+      '<div class="sr-ld-v">' + esc(val) + '</div><div class="sr-ld-n" title="' + esc(name) + '">' + esc(name) + '</div>' +
+      '<div class="sr-ld-sub">' + esc(sub) + '</div><div class="sr-ld-bar"><i style="width:' + Math.max(6, Math.min(100, Math.round(pctW))) + '%"></i></div></div></div>';
+
+  const c1 = (topPts && topPts.s.pts > 0)
+    ? card('#D91636', '#FEF2F4', '#ECFDF5', '#047857', 'EN SKORER', '#' + topPts.f + (topPts.lib ? ' L' : ''), topPts.s.pts + ' Sayı', topPts.name,
+        sgn(topPts.s.pts - topPts.s.lost) + ' K-K  ·  ' + (topPts.sp ? (topPts.s.pts / topPts.sp).toFixed(2).replace('.', ',') + ' sayı/set' : topPts.mp + ' maç'),
+        tt.pts ? (topPts.s.pts / tt.pts * 260) : 65)
+    : card('#D91636', '#FEF2F4', '#F1F5F9', '#64748B', 'EN SKORER', '', '–', 'Veri yok', 'Henüz sayı yok', 10);
+
+  const attPct = topAtt ? Math.round(topAtt.s.A[3] / topAtt.s.A[0] * 100) : 0;
+  const c2 = topAtt
+    ? card('#16A34A', '#ECFDF5', '#F1F5F9', '#334155', 'EN YÜKSEK ATAK %', '#' + topAtt.f, '%' + attPct, topAtt.name,
+        topAtt.s.A[3] + ' sayı / ' + topAtt.s.A[0] + ' atak', attPct)
+    : card('#16A34A', '#ECFDF5', '#F1F5F9', '#64748B', 'EN YÜKSEK ATAK %', '', '–', 'Veri yok', 'Atak kaydı yok', 10);
+
+  const recPct = topRec ? Math.round(topRec.s.R[2] / topRec.s.R[0] * 100) : 0;
+  const recMuk = topRec ? Math.round(topRec.s.R[3] / topRec.s.R[0] * 100) : 0;
+  const c3 = topRec
+    ? card('#2563EB', '#EFF6FF', '#EFF6FF', '#1D4ED8', 'KARŞILAMA LİDERİ', '#' + topRec.f + (topRec.lib ? ' L' : ''), '%' + recPct + ' Poz', topRec.name,
+        '%' + recMuk + ' Mük  ·  ' + topRec.s.R[0] + ' top', recPct)
+    : card('#2563EB', '#EFF6FF', '#F1F5F9', '#64748B', 'KARŞILAMA LİDERİ', '', '–', 'Veri yok', 'Karşılama kaydı yok', 10);
+
+  const sbTot = topSB ? (topSB.s.S[2] + topSB.s.B) : 0;
+  const teamSB = tt.S[2] + tt.B;
+  const c4 = (topSB && sbTot > 0)
+    ? card('#7C3AED', '#F5F3FF', '#F5F3FF', '#6D28D9', 'SERVİS & BLOK', '#' + topSB.f, topSB.s.S[2] + ' As · ' + topSB.s.B + ' Blk', topSB.name,
+        sbTot + ' direkt sayı katkısı', teamSB ? (sbTot / teamSB * 220) : 60)
+    : card('#7C3AED', '#F5F3FF', '#F1F5F9', '#64748B', 'SERVİS & BLOK', '', '–', 'Veri yok', 'As / blok kaydı yok', 10);
+
+  return '<div class="sr-leaders">' + c1 + c2 + c3 + c4 + '</div>';
+}
+function srRotCard(R_, side, isOpp) {
+  const rd = R_.rotd[side], tt = R_.TT[side], so = tt.pts - tt.bp;
+  const vals = [6, 5, 4, 3, 2, 1].map(k => rd[k] || 0);
+  const mx = Math.max(6, ...vals.map(v => Math.abs(v)));
+  const rows = [6, 5, 4, 3, 2, 1].map(k => {
+    const v = rd[k] || 0, w = v ? Math.max(8, Math.round(Math.abs(v) / mx * 100)) : 0;
+    return '<div class="sr-rot-row">' +
+      '<span class="sr-rot-p">P' + k + '</span>' +
+      '<div class="sr-rot-trk l">' + (v < 0 ? '<i style="width:' + w + '%"></i>' : '') + '</div>' +
+      '<div class="sr-rot-ax"></div>' +
+      '<div class="sr-rot-trk r">' + (v > 0 ? '<i style="width:' + w + '%"></i>' : '') + '</div>' +
+      '<span class="sr-rot-v' + (v > 0 ? ' p' : v < 0 ? ' n' : '') + '">' + sgn(v) + '</span></div>';
+  }).join('');
+  return '<div class="sr-card"><div class="sr-card-hd' + (isOpp ? ' opp' : '') + '"><b>' + esc(R_.T[side].name) + '</b><span>ROTASYON FARKI</span></div>' +
+    '<div class="sr-card-bd">' + rows +
+    '<div class="sr-sobp">' +
+      '<div class="sr-sbbox' + (isOpp ? '' : ' g') + '"><small>KARŞILAMA · SO</small><b>' + tt.R[0] + ' / ' + so + ' SO</b><span>' + ratio(tt.R[0], so) + ' karşılamada 1 sayı</span></div>' +
+      '<div class="sr-sbbox' + (isOpp ? '' : ' r') + '"><small>SERVİS · BREAK POINT</small><b>' + tt.S[0] + ' / ' + tt.bp + ' BP</b><span>' + ratio(tt.S[0], tt.bp) + ' serviste 1 BP</span></div>' +
+    '</div></div></div>';
+}
+function srKorCard(R_) {
+  const blk = (title, c, col) => {
+    const a = R_.kor['*'][c], b = R_.kor.a[c];
+    const ap = a[3] ? Math.round(a[2] / a[3] * 100) : 0;
+    const bp = b[3] ? Math.round(b[2] / b[3] * 100) : 0;
+    return '<div class="sr-kor" style="--kc:' + col + '"><div class="sr-kor-t">' + title + '</div>' +
+      '<div class="sr-kor-bar">' +
+        '<span class="sr-kor-p l">' + (a[3] ? '%' + ap : '–') + '</span>' +
+        '<div class="sr-kor-tr l"><i style="width:' + ap + '%"></i></div>' +
+        '<div class="sr-kor-ax"></div>' +
+        '<div class="sr-kor-tr r"><i style="width:' + bp + '%"></i></div>' +
+        '<span class="sr-kor-p r">' + (b[3] ? '%' + bp : '–') + '</span>' +
+      '</div>' +
+      '<div class="sr-kor-m"><span>' + a[3] + ' top · ' + a[0] + ' hata · ' + a[1] + ' blok</span><span>' + b[3] + ' top · ' + b[0] + ' hata · ' + b[1] + ' blok</span></div></div>';
+  };
+  return '<div class="sr-card"><div class="sr-card-hd mid"><span class="ml">' + esc(R_.T['*'].name) + '</span><span class="mc">KARŞILAMADAN SAYI</span><span class="mr">' + esc(R_.T.a.name) + '</span></div>' +
+    '<div class="sr-card-bd">' +
+      blk('Pozitif karşılamadan (# +) sonraki 1. atak', 'pos', '#16A34A') +
+      blk('Negatif karşılamadan (− !) sonraki 1. atak', 'neg', '#D97706') +
+      blk('Defanstan sonraki atak (kontra)', 'dig', '#D91636') +
+    '</div></div>';
+}
+function seasonBodyHTML(D) {
+  const mRows = D.per.slice().reverse().map(p =>
+    '<div class="sr-mrow"><span class="d">' + esc(fdate(p.m.match_date).slice(0, 5)) + '</span><span class="o" title="' + esc(p.opp) + '">' + esc(p.opp) + '</span><span class="sc ' + (p.win ? 'w' : 'l') + '">' + p.res + '</span></div>'
+  ).join('');
+  return '<div id="dvr">' +
+    '<div class="sr-topgrid">' + srLeadersHTML(D) +
+      '<div class="sr-mcard"><div class="sr-mcard-hd"><b>MAÇ SONUÇLARI</b><div class="sr-mcard-wl"><span class="gw">' + D.W + 'G</span><span class="gl">' + D.L + 'M</span></div></div><div class="sr-mlist">' + mRows + '</div></div>' +
+    '</div>' +
+    '<div class="sr-tcard">' +
+      '<div class="sr-thd"><div class="sr-thd-l"><h2>Sezon Oyuncu İstatistikleri</h2><span class="sr-thd-pill">' + esc(D.R_.T['*'].name) + ' · SEZON TOPLAMI</span></div><span class="sr-thd-r">Oyuncular isimleriyle birleştirildi · ' + D.per.length + ' maç · ' + D.ns + ' set</span></div>' +
+      '<div class="sr-hint">← Tüm sütunları görmek için tabloyu sola kaydır →</div>' +
+      '<div class="sr-tscroll"><table class="sr-dv"><thead>' +
+        '<tr class="sr-gh"><th class="tn" colspan="4">OYUNCU KADROSU</th><th class="bl g-pts" colspan="3">SAYI</th><th class="bl g-srv" colspan="3">SERVİS</th><th class="bl g-rec" colspan="4">KARŞILAMA</th><th class="bl g-att" colspan="5">ATAK</th><th class="bl g-blk">BLOK</th></tr>' +
+        '<tr class="sr-sh"><th>#</th><th class="l">OYUNCU</th><th>MAÇ</th><th>SET</th><th class="bl">Top</th><th>BP</th><th>K-K</th><th class="bl">Top</th><th>Hata</th><th class="c-as">As</th><th class="bl">Top</th><th>Hata</th><th class="c-rp">Poz%</th><th>(Mük%)</th><th class="bl">Top</th><th>Hata</th><th>Blok</th><th>Sayı</th><th class="c-ap">Sayı%</th><th class="bl c-bl">Sayı</th></tr>' +
+      '</thead><tbody>' +
+        D.pls.map(p => '<tr class="sr-pr"><td class="no"><span class="no-b' + (p.lib ? ' lib' : '') + '">' + p.f + '</span></td><td class="nm">' + esc(p.name) + (p.lib ? '<span class="lib-tg">LİBERO</span>' : '') + '</td><td>' + p.mp + '</td><td>' + p.sp + '</td>' + srCells(p.s, true) + '</tr>').join('') +
+        '<tr class="tot"><td colspan="2">TAKIM TOPLAMI</td><td>' + D.per.length + '</td><td>' + D.ns + '</td>' + srCells(D.TT['*'], false) + '</tr>' +
+        '<tr class="opp"><td colspan="4">RAKİPLER TOPLAMI</td>' + srCells(D.TT.a, false) + '</tr>' +
+        D.per.slice().reverse().map(p => '<tr class="ss"><td colspan="4"><b>' + esc(fdate(p.m.match_date).slice(0, 5)) + '</b>  <span class="mut">' + esc(p.opp) + '</span> <b class="' + (p.win ? 'g' : 'rr') + '">' + p.res + '</b></td>' + srCells(p.s, false) + '</tr>').join('') +
+      '</tbody></table></div></div>' +
+    '<div class="sr-dvb">' + srRotCard(D.R_, '*', false) + srKorCard(D.R_) + srRotCard(D.R_, 'a', true) + '</div>' +
+    '<div class="sr-lgd"><b>MAÇ</b> oynadığı maç  •  <b>SET</b> oynadığı set (ilk 6 ya da sonradan girdi)  •  <b>BP</b> break point  •  <b>K-K</b> kazanılan − kaybedilen  •  <b>Poz%</b> pozitif (# +)  •  <b>Mük%</b> mükemmel (#)  •  ' +
     'Oyuncular isimleriyle birleştirildi (forma değişse de aynı oyuncu).  •  Rotasyon farkı ve karşılamadan sayı: seçilen maçların toplamı.</div></div>';
 }
+function seasonHTML(sel) { return seasonBodyHTML(computeSeasonData(sel)); }
 
 /* rakip analizi */
 function rakipData(team) {
