@@ -512,8 +512,8 @@ table.dv tr.click:hover td{background:#F3F5F8}
 .anm .chip.mch input,.chip.mch input{accent-color:var(--red);margin:0 2px 0 0}
 .chip.mch.on{background:#fff;color:var(--navy);border-color:var(--navy)}
 .chip.mch:not(.on){opacity:.55}
-.kaw{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.1)}
-#kaf{display:block;width:100%;height:900px;border:0}
+.kaw{background:transparent;box-shadow:none;overflow:visible}
+#kaf{display:block;width:100%;height:960px;border:0;background:transparent}
 table.t.ctr td,table.t.ctr th{text-align:center}
 table.t.ctr td:first-child,table.t.ctr th:first-child{text-align:left}
 table.t td.g{color:#15803D;background:#E8F5EC}table.t td.y{color:#B45309;background:#FEF3C7}table.t td.rr{color:#C8102E;background:#FBE7EA}
@@ -2496,7 +2496,9 @@ async function viewAnaliz(tab) {
   AN.tab = tab; AN.P = P_;
   const sel = P_.filter(x => !AN.off[x.m.id]);
   const sd = (tab === 'sezon' && sel.length) ? computeSeasonData(sel) : null;
-  const heroHtml = '<div id="srHero">' + (sd ? seasonHeroHTML(sd) : miniHero('TVF ANALYSIS · İSTATİSTİK', 'Analiz', 'Sezon raporu · servis karşılama · rakip analizi')) + '</div>';
+  const heroHtml = tab === 'karsilama' && sel.length
+    ? '<div id="srHero"></div>'
+    : '<div id="srHero">' + (sd ? seasonHeroHTML(sd) : miniHero('TVF ANALYSIS · İSTATİSTİK', 'Analiz', 'Sezon raporu · servis karşılama · rakip analizi')) + '</div>';
   const tabsHtml = '<div class="an-tabs" role="tablist">' + ANT.map(t => '<a href="#analiz/' + t[0] + '" class="' + (t[0] === tab ? 'on' : '') + '">' + t[1] + '</a>').join('') + '</div>';
   const actsHtml = tab === 'sezon' ? '<div class="an-acts" id="srAct">' + seasonActionsHTML(sd) + '</div>' : '';
   const grpHtml = GR.length
@@ -2525,7 +2527,7 @@ function mostTeam(ms) { const c = {}; ms.forEach(m => { c[m.team_name] = (c[m.te
 
 /* karşılama analizi: ayrı sayfa (analiz.html) çerçeve içinde */
 function kaMount(el, ms, team) {
-  el.innerHTML = '<div class="kaw"><iframe id="kaf" title="Servis karşılama analizi" src="analiz.html?gomulu=1&v=4"></iframe></div>';
+  el.innerHTML = '<div class="kaw"><iframe id="kaf" title="Servis karşılama analizi" src="analiz.html?gomulu=1&v=5"></iframe></div>';
   const fr = $('kaf');
   fr.onload = async () => {
     try {
