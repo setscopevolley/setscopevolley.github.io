@@ -1392,6 +1392,37 @@ table.pl-tbl tbody tr.pl-warn td{background:#FFFDF5}
   .ak-ldr{grid-template-columns:1fr}
   .ak-ukpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 }
+.gr-mc-rm{border:0;background:transparent;color:#94A3B8;font:700 15px/1 inherit;width:24px;height:24px;border-radius:6px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .14s}
+.gr-mc-rm:hover{background:#FEF2F4;color:#C8102E}
+.gr-mrow-w{display:flex;align-items:center;gap:6px;border-bottom:1px solid #EEF2F7}
+.gr-mrow-w:last-child{border-bottom:0}
+.gr-mrow-w .gr-mrow{flex:1;min-width:0;border-bottom:0}
+.gr-mctrl{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.gr-mtrow{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:11px;background:#F8FAFC;border:1px solid #E6ECF4}
+.gr-mtlbl{font-size:10px;font-weight:700;letter-spacing:.08em;color:#64748B;padding-top:7px;flex-shrink:0}
+.gr-mtchips{display:flex;flex-wrap:wrap;gap:6px;flex:1;min-width:0}
+.gr-tchip{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:99px;border:1px solid #DCE4F0;background:#fff;color:#334155;font:600 11.5px/1.2 inherit;cursor:pointer;transition:all .14s}
+.gr-tchip:hover{border-color:#94A3B8;color:#0F172A;background:#F1F5F9}
+.gr-tchip.has{border-color:#A7F3D0;background:#ECFDF5;color:#047857}
+.gr-tchip.on{background:#0F172A;border-color:#0F172A;color:#fff}
+.gr-tchip small{font-size:10px;font-weight:700;opacity:.78;padding:1px 5px;border-radius:99px;background:rgba(15,23,42,.08)}
+.gr-tchip.has small{background:rgba(5,150,105,.15);color:#047857}
+.gr-tchip.on small{background:rgba(255,255,255,.22);color:#fff;opacity:1}
+.gr-mtools{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.gr-mbulk{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.gr-mbulk .pl-btn.add{background:#ECFDF5;border-color:#A7F3D0;color:#047857}
+.gr-mbulk .pl-btn.add:hover:not(:disabled){background:#D1FAE5;border-color:#6EE7B7}
+.gr-mbulk .pl-btn:disabled{opacity:.42;cursor:not-allowed}
+.gr-mtags{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.gr-mtag{display:inline-flex;align-items:center;padding:2px 8px;border-radius:99px;font-size:10.5px;font-weight:700;background:#F1F5F9;border:1px solid #DCE4F0;color:#475569;white-space:nowrap}
+.gr-mtag.cur{background:#ECFDF5;border-color:#A7F3D0;color:#047857}
+.gr-mtag.none{background:#FFFBEB;border-color:#FDE68A;color:#B45309}
+.gr-minfo{padding:9px 12px;border-radius:10px;background:#FFFBEB;border:1px solid #FDE68A;color:#92400E;font-size:12px;margin-bottom:12px;line-height:1.45}
+.gr-mglist{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.gr-mgchk{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:10px;border:1px solid #DCE4F0;background:#F8FAFC;font-size:12.5px;font-weight:600;color:#334155;cursor:pointer;transition:all .14s}
+.gr-mgchk:hover{border-color:#94A3B8;background:#fff}
+.gr-mgchk.on{background:#ECFDF5;border-color:#A7F3D0;color:#047857}
+.gr-mgchk input{margin:0;accent-color:#059669}
 @media print{
   @page{size:A4 portrait;margin:6mm}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -2024,7 +2055,9 @@ function openTMergeDialog() {
 }
 async function teamsChanged(reopen) {
   const h = location.hash.replace(/^#\/?/, '');
-  if (/^analiz/.test(h)) await viewAnaliz(AN.tab); else if (HOME_DATA && $('main')) renderHome();
+  if (/^analiz/.test(h)) await viewAnaliz(AN.tab);
+  else if (/^grup\//.test(h) && GD_ST.id) { setTeamIndex(titleItems(GD_ST.msAll || [])); renderGroupMatches(); }
+  else if (HOME_DATA && $('main')) renderHome();
   if (reopen) openTMergeDialog();
 }
 const tmBtn = () => isCoach() ? '<button type="button" class="tchip tmg" data-act="tmerge" title="Aynı takımın farklı yazımlarını birleştir / ayır"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3l4 4-4 4M4 7h16M8 21l-4-4 4-4M20 17H4"/></svg>Birleştir</button>' : '';
@@ -2099,21 +2132,21 @@ function renderHome() {
   const hero = isAdmin() ? newMatchCard() : homeHero(msAll);
   if (isCoach()) {
     if (HF && HF !== '-' && !GR.some(g => g.id === HF)) HF = '';
-    const msGrp = msAll.filter(m => !HF || (HF === '-' ? !m.group_id : m.group_id === HF));
+    const msGrp = msAll.filter(m => !HF || (HF === '-' ? !matchGroupIds(m).length : matchInGroup(m, HF)));
     const chips = GR.length ? '<div class="hm-chips"><span class="chip' + (!HF ? ' on' : '') + '" data-hf="">Tümü<small>' + msAll.length + '</small></span>' +
-      GR.map(g => '<span class="chip' + (HF === g.id ? ' on' : '') + '" data-hf="' + g.id + '">' + esc(g.name) + '<small>' + msAll.filter(m => m.group_id === g.id).length + '</small></span>').join('') +
-      (isAdmin() ? '<span class="chip' + (HF === '-' ? ' on' : '') + '" data-hf="-">Grupsuz<small>' + msAll.filter(m => !m.group_id).length + '</small></span>' : '') + '</div>' : '';
+      GR.map(g => '<span class="chip' + (HF === g.id ? ' on' : '') + '" data-hf="' + g.id + '">' + esc(g.name) + '<small>' + msAll.filter(m => matchInGroup(m, g.id)).length + '</small></span>').join('') +
+      (isAdmin() ? '<span class="chip' + (HF === '-' ? ' on' : '') + '" data-hf="-">Grupsuz<small>' + msAll.filter(m => !matchGroupIds(m).length).length + '</small></span>' : '') + '</div>' : '';
     const teamBar = buildTeamBar(msGrp);
     const ms = filterByTeams(msGrp);
     shell('home', hero + '<div class="hm-card"><div class="hm-hd"><div class="hm-ti"><div class="hm-ti-row"><h2>Maçlar</h2><span class="hm-cnt">' + ms.length + ' maç</span></div><div class="hm-bar"></div></div>' + chips + '</div>' + teamBar + (ms.length ?
-      '<div class="mlist2">' + ms.map(m => matchCard(m, { foot: '<div class="ft"><span>' + (m.group_id ? esc(gName(m.group_id)) : '<i>grupsuz</i>') + ' · ' + cnt(m) + ' oyuncu</span>' +
-        (isAdmin() ? '<a class="btn sm ghost" href="#mac/' + m.id + '/izin">İzinler</a>' : '') + '</div>' })).join('') + '</div>'
+      '<div class="mlist2">' + ms.map(m => { const gns = matchGroupNames(m); return matchCard(m, { foot: '<div class="ft"><span>' + (gns.length ? esc(gns.join(' · ')) : '<i>grupsuz</i>') + ' · ' + cnt(m) + ' oyuncu</span>' +
+        (isAdmin() ? '<a class="btn sm ghost" href="#mac/' + m.id + '/izin">İzinler</a>' : '') + '</div>' }); }).join('') + '</div>'
       : '<div class="empty">' + (HT.length ? 'Seçili takımlara ait maç bulunamadı. <button type="button" class="btn sm ghost" style="margin-left:8px" data-ht="">Tümü</button>' : (isAdmin() ? 'Henüz maç yok. Yukarıdan .dvw dosyası seçerek ilk maçı ekle.' : 'Sana atanmış grupta henüz maç yok.')) + '</div>') + '</div>');
   } else {
     const teamBar = buildTeamBar(msAll);
     const ms = filterByTeams(msAll);
-    const secs = GR.map(g => [g.name, ms.filter(m => m.group_id === g.id)]).filter(x => x[1].length);
-    const rest = ms.filter(m => !m.group_id || !GR.some(g => g.id === m.group_id));
+    const secs = GR.map(g => [g.name, ms.filter(m => matchInGroup(m, g.id))]).filter(x => x[1].length);
+    const rest = ms.filter(m => !GR.some(g => matchInGroup(m, g.id)));
     if (rest.length) secs.push([secs.length ? 'Diğer maçlar' : '', rest]);
     shell('home', hero +
       '<div class="hm-card"><div class="hm-hd"><div class="hm-ti"><div class="hm-ti-row"><h2>Maçlar</h2><span class="hm-cnt">' + ms.length + ' maç</span></div><div class="hm-bar"></div></div></div>' + teamBar +
@@ -2127,6 +2160,7 @@ async function viewHome() {
   try {
     await loadPending();
     await Promise.all([loadGroups(), loadTMerge()]);
+    await loadMatchGroups();
     const { data: msAll, error } = await selectMatches();
     if (error) throw error;
     await fillSets(msAll);
@@ -2135,7 +2169,7 @@ async function viewHome() {
       const [{ data: acc }, { data: gm }] = await Promise.all([sb.from('match_access').select('match_id,user_id'), GR_OK ? sb.from('group_members').select('group_id,user_id') : Promise.resolve({ data: [] })]);
       const U = {}; (acc || []).forEach(a => { (U[a.match_id] = U[a.match_id] || new Set()).add(a.user_id); });
       const GM = {}; (gm || []).forEach(x => { (GM[x.group_id] = GM[x.group_id] || []).push(x.user_id); });
-      cnt = m => { const s = new Set(U[m.id] || []); (GM[m.group_id] || []).forEach(u => s.add(u)); return s.size; };
+      cnt = m => { const s = new Set(U[m.id] || []); matchGroupIds(m).forEach(gid => (GM[gid] || []).forEach(u => s.add(u))); return s.size; };
     }
     HOME_DATA = { msAll, cnt };
     renderHome();
@@ -2190,6 +2224,11 @@ async function saveNew(btn) {
   const { data, error } = await sb.from('matches').insert(row).select('id').single();
   btn.disabled = false;
   if (error) { toast('Kaydedilemedi: ' + errTR(error)); return; }
+  if (gid && MG_OK) {
+    const { error: mgErr } = await sb.from('match_groups').upsert({ match_id: data.id, group_id: gid }, { onConflict: 'match_id,group_id' });
+    if (!mgErr) _mgLocalSet(data.id, gid, true);
+  }
+  HOME_DATA = null;
   if ($('nGroup')) lsSet('mv_lastgroup', gid);
   if (isAdmin()) await autoAddToRules(data.id, d);
   NEW = null; toast(gid ? 'Maç eklendi. "' + gName(gid) + '" grubundaki oyuncular maçı görebilir.' : 'Maç eklendi. Şimdi hangi oyuncuların göreceğini seç.');
@@ -2440,6 +2479,137 @@ async function loadGroups() {
   GR_OK = !error; GR = error ? [] : (data || []); return GR;
 }
 const gName = id => { const g = GR.find(x => x.id === id); return g ? g.name : ''; };
+let MG_OK = true, MG_BY_M = {}, MG_BY_G = {}, MG_LOADED = false;
+async function loadMatchGroups() {
+  if (!GR_OK) { MG_OK = false; MG_BY_M = {}; MG_BY_G = {}; MG_LOADED = true; return false; }
+  const { data, error } = await sb.from('match_groups').select('match_id,group_id');
+  if (error) { MG_OK = false; MG_BY_M = {}; MG_BY_G = {}; MG_LOADED = true; return false; }
+  MG_OK = true; MG_LOADED = true; MG_BY_M = {}; MG_BY_G = {};
+  (data || []).forEach(r => {
+    if (!r.match_id || !r.group_id) return;
+    (MG_BY_M[r.match_id] = MG_BY_M[r.match_id] || new Set()).add(r.group_id);
+    (MG_BY_G[r.group_id] = MG_BY_G[r.group_id] || new Set()).add(r.match_id);
+  });
+  return true;
+}
+function matchGroupIds(m) {
+  if (!m) return [];
+  const s = new Set();
+  if (MG_OK && MG_BY_M[m.id]) MG_BY_M[m.id].forEach(g => s.add(g));
+  if (m.group_id) s.add(m.group_id);
+  return Array.from(s);
+}
+function matchInGroup(m, gid) {
+  if (!m || !gid) return false;
+  if (MG_OK && MG_BY_M[m.id] && MG_BY_M[m.id].has(gid)) return true;
+  return m.group_id === gid;
+}
+function matchGroupNames(m) {
+  return matchGroupIds(m).map(id => gName(id)).filter(Boolean);
+}
+function _mgLocalSet(mid, gid, on) {
+  if (on) {
+    (MG_BY_M[mid] = MG_BY_M[mid] || new Set()).add(gid);
+    (MG_BY_G[gid] = MG_BY_G[gid] || new Set()).add(mid);
+  } else {
+    if (MG_BY_M[mid]) { MG_BY_M[mid].delete(gid); if (!MG_BY_M[mid].size) delete MG_BY_M[mid]; }
+    if (MG_BY_G[gid]) { MG_BY_G[gid].delete(mid); if (!MG_BY_G[gid].size) delete MG_BY_G[gid]; }
+  }
+}
+async function setMatchGroup(m, gid, on) {
+  if (!m || !gid) return false;
+  if (MG_OK) {
+    if (on) {
+      const rows = [{ match_id: m.id, group_id: gid }];
+      if (m.group_id && m.group_id !== gid && !(MG_BY_M[m.id] && MG_BY_M[m.id].has(m.group_id))) {
+        rows.push({ match_id: m.id, group_id: m.group_id });
+      }
+      const { error } = await sb.from('match_groups').upsert(rows, { onConflict: 'match_id,group_id' });
+      if (error) { toast('Kaydedilemedi: ' + errTR(error)); return false; }
+      rows.forEach(r => _mgLocalSet(r.match_id, r.group_id, true));
+      if (!m.group_id) {
+        const { error: e2 } = await sb.from('matches').update({ group_id: gid }).eq('id', m.id);
+        if (!e2) m.group_id = gid;
+      }
+    } else {
+      const { error } = await sb.from('match_groups').delete().eq('match_id', m.id).eq('group_id', gid);
+      if (error) { toast('Kaydedilemedi: ' + errTR(error)); return false; }
+      _mgLocalSet(m.id, gid, false);
+      if (m.group_id === gid) {
+        const rem = MG_BY_M[m.id] ? Array.from(MG_BY_M[m.id]) : [];
+        const nextG = rem[0] || null;
+        const { error: e2 } = await sb.from('matches').update({ group_id: nextG }).eq('id', m.id);
+        if (e2) { toast('Kaydedilemedi: ' + errTR(e2)); return false; }
+        m.group_id = nextG;
+      }
+    }
+  } else {
+    const nextG = on ? gid : (m.group_id === gid ? null : m.group_id);
+    if (nextG === m.group_id) return true;
+    const { error } = await sb.from('matches').update({ group_id: nextG }).eq('id', m.id);
+    if (error) { toast('Kaydedilemedi: ' + errTR(error)); return false; }
+    m.group_id = nextG;
+  }
+  delete MC[m.id];
+  HOME_DATA = null;
+  return true;
+}
+async function setMatchGroupsBulk(list, gid, on) {
+  const targets = (list || []).filter(m => on ? !matchInGroup(m, gid) : matchInGroup(m, gid));
+  if (!targets.length) return 0;
+  if (MG_OK) {
+    if (on) {
+      const rows = [];
+      targets.forEach(m => {
+        rows.push({ match_id: m.id, group_id: gid });
+        if (m.group_id && m.group_id !== gid && !(MG_BY_M[m.id] && MG_BY_M[m.id].has(m.group_id))) {
+          rows.push({ match_id: m.id, group_id: m.group_id });
+        }
+      });
+      const { error } = await sb.from('match_groups').upsert(rows, { onConflict: 'match_id,group_id' });
+      if (error) { toast('Kaydedilemedi: ' + errTR(error)); return -1; }
+      rows.forEach(r => _mgLocalSet(r.match_id, r.group_id, true));
+      const needPrimary = targets.filter(m => !m.group_id);
+      if (needPrimary.length) {
+        const { error: e2 } = await sb.from('matches').update({ group_id: gid }).in('id', needPrimary.map(m => m.id));
+        if (!e2) needPrimary.forEach(m => { m.group_id = gid; });
+      }
+    } else {
+      const ids = targets.map(m => m.id);
+      const { error } = await sb.from('match_groups').delete().eq('group_id', gid).in('match_id', ids);
+      if (error) { toast('Kaydedilemedi: ' + errTR(error)); return -1; }
+      targets.forEach(m => _mgLocalSet(m.id, gid, false));
+      const needNull = [], needSwap = {};
+      targets.forEach(m => {
+        if (m.group_id === gid) {
+          const rem = MG_BY_M[m.id] ? Array.from(MG_BY_M[m.id]) : [];
+          if (!rem.length) needNull.push(m);
+          else (needSwap[rem[0]] = needSwap[rem[0]] || []).push(m);
+        }
+      });
+      if (needNull.length) {
+        const { error: e2 } = await sb.from('matches').update({ group_id: null }).in('id', needNull.map(m => m.id));
+        if (e2) { toast('Kaydedilemedi: ' + errTR(e2)); return -1; }
+        needNull.forEach(m => { m.group_id = null; });
+      }
+      for (const nextG of Object.keys(needSwap)) {
+        const grpList = needSwap[nextG];
+        const { error: e2 } = await sb.from('matches').update({ group_id: nextG }).in('id', grpList.map(m => m.id));
+        if (e2) { toast('Kaydedilemedi: ' + errTR(e2)); return -1; }
+        grpList.forEach(m => { m.group_id = nextG; });
+      }
+    }
+  } else {
+    const ids = targets.map(m => m.id);
+    const nextG = on ? gid : null;
+    const { error } = await sb.from('matches').update({ group_id: nextG }).in('id', ids);
+    if (error) { toast('Kaydedilemedi: ' + errTR(error)); return -1; }
+    targets.forEach(m => { m.group_id = nextG; });
+  }
+  targets.forEach(m => { delete MC[m.id]; });
+  HOME_DATA = null;
+  return targets.length;
+}
 let SETS_OK = true;
 const MBASE = 'id,match_date,title,team_name,score,youtube_id,created_at,group_id';
 async function selectMatches() {
@@ -2488,6 +2658,7 @@ async function viewGroups() {
   shell('grp', '<div class="empty">Yükleniyor…</div>');
   await loadGroups();
   if (!GR_OK) { $('main').innerHTML = NOGRP; return; }
+  await loadMatchGroups();
   const tasks = [
     sb.from('group_members').select('group_id,user_id,forma'),
     selectMatches(),
@@ -2501,10 +2672,10 @@ async function viewGroups() {
   const GM = {}, GC = {}, MS = {}, RR_ = {};
   gm.forEach(x => { (GM[x.group_id] = GM[x.group_id] || []).push(x); });
   gc.forEach(x => { (GC[x.group_id] = GC[x.group_id] || []).push(x); });
-  ms.forEach(m => { if (m.group_id) (MS[m.group_id] = MS[m.group_id] || []).push(m); });
+  ms.forEach(m => { matchGroupIds(m).forEach(gid => { (MS[gid] = MS[gid] || []).push(m); }); });
   rr.forEach(r => { (RR_[r.group_id] = RR_[r.group_id] || []).push(r); });
 
-  const totMem = gm.length, totMatch = ms.filter(m => m.group_id && GR.some(g => g.id === m.group_id)).length, totCoach = gc.length;
+  const totMem = gm.length, totMatch = ms.filter(m => matchGroupIds(m).some(gid => GR.some(g => g.id === gid))).length, totCoach = gc.length;
   const repGrpCnt = GR.filter(g => (RR_[g.id] || []).length).length;
   const themes = [
     { ac: '#E11D48', bg: '#FEF2F4', bd: '#F9CFD7', fg: '#C8102E' },
@@ -2571,7 +2742,7 @@ async function viewGroups() {
               lmHtml +
             '</div>' +
             '<div class="gr-ft">' +
-              '<a class="pl-btn dk" href="#grup/' + g.id + '">Üyeler &amp; Formalar ›</a>' +
+              '<a class="pl-btn dk" href="#grup/' + g.id + '">Üyeler &amp; Maçlar ›</a>' +
               '<div class="gr-fta">' +
                 '<button type="button" class="pl-btn" data-gmac="' + g.id + '">Maçlar</button>' +
                 (isAdmin() ? '<button type="button" class="pl-btn dan" data-rrgo="' + g.id + '">Rapor İzni</button>' : '') +
@@ -2586,8 +2757,9 @@ async function viewGroups() {
       '<span class="rk-pill">' + GR.length + ' GRUP · ÇOKLU ÜYELİK DESTEKLİ</span></div>' + newBar + '</div>' + cardsHtml + '</div>' + leg;
 }
 
-let GD_ST = { id: '', g: null, players: [], G: {}, roster: {}, q: '', filt: 'all', gms: [], rr: [], rrErr: false, coaches: [], C: new Set() };
+let GD_ST = { id: '', g: null, players: [], G: {}, roster: {}, q: '', filt: 'all', msAll: [], gms: [], mt: '', mf: 'all', mq: '', rr: [], rrErr: false, coaches: [], C: new Set() };
 function gdMemberCount() { return GD_ST.players.filter(p => !!GD_ST.G[p.id]).length; }
+function gdSyncGms() { GD_ST.gms = (GD_ST.msAll || []).filter(m => matchInGroup(m, GD_ST.id)); }
 function gdUpdateCounters() {
   const mN = gdMemberCount(), tot = GD_ST.players.length;
   if ($('gmN')) $('gmN').textContent = mN + ' / ' + tot + ' OYUNCU SEÇİLİ';
@@ -2596,6 +2768,117 @@ function gdUpdateCounters() {
   if (f1) f1.textContent = tot;
   if (f2) f2.textContent = mN;
   if (f3) f3.textContent = tot - mN;
+  if ($('gdMPill')) $('gdMPill').textContent = GD_ST.gms.length + ' / ' + (GD_ST.msAll || []).length + ' MAÇ BU GRUPTA';
+}
+function gdMatchCardHTML() {
+  const id = GD_ST.id, gms = GD_ST.gms || [];
+  return '<div class="gr-shd lt"><b>BU GRUBA BAĞLI MAÇLAR</b>' +
+    (gms.length ? '<button type="button" class="lnk" style="margin:0;color:#C8102E;font-weight:700;font-size:11.5px;text-decoration:none" data-gmac="' + id + '">' + gms.length + ' MAÇ · Tümünü gör ›</button>' : '<span class="mut" style="font-size:11px">0 MAÇ</span>') +
+    '</div><div class="gr-sbd">' +
+    (gms.length ? gms.slice(0, 7).map(m => {
+      const sc = (m.score || '').split(/[–-]/).map(v => parseInt(v, 10)), okSc = sc.length === 2 && !isNaN(sc[0]) && !isNaN(sc[1]);
+      const wl = okSc ? (sc[0] > sc[1] ? ' w' : sc[0] < sc[1] ? ' l' : '') : '';
+      return '<div class="gr-mrow-w"><a class="gr-mrow" href="#mac/' + m.id + '/klip"><div class="l"><span class="d">' + esc(fdate(m.match_date).slice(0, 5)) + '</span><span class="t">' + esc(m.title) + '</span></div>' +
+        (m.score ? '<span class="sc' + wl + '">' + esc(m.score) + '</span>' : '') + '</a>' +
+        (isAdmin() ? '<button type="button" class="gr-mc-rm" data-gdmrm="' + m.id + '" title="Bu gruptan çıkar" aria-label="Bu gruptan çıkar">×</button>' : '') + '</div>';
+    }).join('')
+    : '<div class="mut" style="font-size:12px">Henüz bu gruba bağlı maç yok.' + (isAdmin() ? ' Aşağıdaki <b>Grup Maçları Yönetimi</b> bölümünden istediğin takımın maçlarını ekleyebilirsin.' : '') + '</div>') +
+    (isAdmin() ? '<button type="button" class="pl-btn pri" style="margin-top:10px;width:100%" data-act="gdjump">Maç Ekle / Çıkar ↓</button>' : '') +
+    '</div>';
+}
+function gdTeamPool() {
+  const all = GD_ST.msAll || [];
+  if (!GD_ST.mt) return all;
+  return all.filter(m => matchTeams(m).some(([k]) => k === GD_ST.mt));
+}
+function gdFilteredMatches() {
+  const pool = gdTeamPool(), gid = GD_ST.id;
+  const q = norm(GD_ST.mq || ''), qRaw = (GD_ST.mq || '').trim().toLocaleLowerCase('tr-TR');
+  return pool.filter(m => {
+    const inG = matchInGroup(m, gid);
+    if (GD_ST.mf === 'in' && !inG) return false;
+    if (GD_ST.mf === 'out' && inG) return false;
+    if (GD_ST.mf === 'none' && matchGroupIds(m).length) return false;
+    if (qRaw) {
+      const hay = norm((m.title || '') + ' ' + (m.team_name || '') + ' ' + matchGroupNames(m).join(' '));
+      const dt = fdate(m.match_date).toLocaleLowerCase('tr-TR');
+      if ((!q || hay.indexOf(q) < 0) && dt.indexOf(qRaw) < 0 && String(m.score || '').indexOf(qRaw) < 0) return false;
+    }
+    return true;
+  });
+}
+function gdMatchTeamChipsHTML() {
+  const all = GD_ST.msAll || [], gid = GD_ST.id;
+  if (GD_ST.mt && (!TCUR || !TCUR.byKey[GD_ST.mt])) GD_ST.mt = '';
+  const map = {};
+  all.forEach(m => {
+    const inG = matchInGroup(m, gid);
+    matchTeams(m).forEach(([k, name]) => {
+      if (!map[k]) map[k] = { k, name, tot: 0, inG: 0 };
+      map[k].tot++;
+      if (inG) map[k].inG++;
+    });
+  });
+  const teams = Object.values(map).sort((a, b) => (b.inG > 0 ? 1 : 0) - (a.inG > 0 ? 1 : 0) || b.tot - a.tot || a.name.localeCompare(b.name, 'tr'));
+  return '<button type="button" class="gr-tchip' + (!GD_ST.mt ? ' on' : '') + '" data-gdmt="">Tüm Takımlar<small>' + all.length + '</small></button>' +
+    teams.map(t => {
+      const on = GD_ST.mt === t.k, has = t.inG > 0;
+      const cnt = has ? (t.inG + '/' + t.tot) : String(t.tot);
+      return '<button type="button" class="gr-tchip' + (on ? ' on' : (has ? ' has' : '')) + '" data-gdmt="' + esc(t.k) + '">' + esc(t.name) + '<small>' + cnt + '</small></button>';
+    }).join('') + tmBtn();
+}
+function gdMatchStatusSegHTML() {
+  const pool = gdTeamPool(), gid = GD_ST.id;
+  const nAll = pool.length, nIn = pool.filter(m => matchInGroup(m, gid)).length, nOut = nAll - nIn, nNone = pool.filter(m => !matchGroupIds(m).length).length;
+  return '<button type="button" data-gdmf="all" class="' + (GD_ST.mf === 'all' ? 'on' : '') + '">Tümü<small>' + nAll + '</small></button>' +
+    '<button type="button" data-gdmf="in" class="' + (GD_ST.mf === 'in' ? 'on' : '') + '">Bu Grupta<small>' + nIn + '</small></button>' +
+    '<button type="button" data-gdmf="out" class="' + (GD_ST.mf === 'out' ? 'on' : '') + '">Grupta Değil<small>' + nOut + '</small></button>' +
+    '<button type="button" data-gdmf="none" class="' + (GD_ST.mf === 'none' ? 'on' : '') + '">Grupsuz<small>' + nNone + '</small></button>';
+}
+function gdMatchBulkHTML(shown) {
+  const gid = GD_ST.id;
+  const addN = shown.filter(m => !matchInGroup(m, gid)).length;
+  const remN = shown.filter(m => matchInGroup(m, gid)).length;
+  const tLbl = GD_ST.mt ? teamName(GD_ST.mt, 'Seçili') : 'Görünenleri';
+  return '<button type="button" class="pl-btn add" data-act="gdmadd"' + (addN ? '' : ' disabled') + '>✓ ' + esc(tLbl) + ' Gruba Ekle (' + addN + ')</button>' +
+    '<button type="button" class="pl-btn dan" data-act="gdmdel"' + (remN ? '' : ' disabled') + '>✕ ' + esc(tLbl) + ' Gruptan Çıkar (' + remN + ')</button>';
+}
+function gdMatchesTableHTML(shown) {
+  const gid = GD_ST.id, all = GD_ST.msAll || [];
+  if (!all.length) return '<div class="empty">Sistemde henüz maç yok.</div>';
+  if (!shown.length) return '<div class="empty">Bu filtreye uyan maç bulunamadı. <button type="button" class="pl-btn" style="margin-left:8px" data-gdmf="all" data-gdmt="">Filtreyi temizle</button></div>';
+  const rows = shown.map(m => {
+    const inG = matchInGroup(m, gid);
+    const gids = matchGroupIds(m);
+    const sc = (m.score || '').split(/[–-]/).map(v => parseInt(v, 10)), okSc = sc.length === 2 && !isNaN(sc[0]) && !isNaN(sc[1]);
+    const wl = okSc ? (sc[0] > sc[1] ? ' w' : sc[0] < sc[1] ? ' l' : '') : '';
+    const tags = gids.length
+      ? gids.map(x => '<span class="gr-mtag' + (x === gid ? ' cur' : '') + '">' + esc(gName(x) || 'Grup') + '</span>').join('')
+      : '<span class="gr-mtag none">Grupsuz</span>';
+    return '<tr class="' + (inG ? '' : 'pl-out') + '">' +
+      '<td class="l" style="width:52px"><input type="checkbox" class="sw" data-gdm="' + m.id + '"' + (inG ? ' checked' : '') + ' aria-label="' + esc(m.title) + '"></td>' +
+      '<td style="width:94px;white-space:nowrap;font-weight:700;color:#64748B;font-size:12px">' + esc(fdate(m.match_date)) + '</td>' +
+      '<td><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><b style="color:#0F172A;font-size:13px">' + esc(m.title) + '</b>' +
+        (m.score ? '<span class="sc' + wl + '" style="font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;background:' + (wl === ' w' ? '#ECFDF5;color:#047857' : wl === ' l' ? '#FEF2F4;color:#C8102E' : '#F1F5F9;color:#475569') + '">' + esc(m.score) + '</span>' : '') +
+      '</div></td>' +
+      '<td><div class="gr-mtags">' + tags + '</div></td>' +
+      '<td class="r" style="width:84px"><a class="pl-btn prof" href="#mac/' + m.id + '/klip">Aç ›</a></td></tr>';
+  }).join('');
+  return '<div class="rk-tscroll"><table class="pl-tbl" style="min-width:620px"><thead><tr>' +
+    '<th class="l ac-r" style="width:52px">GRUPTA</th><th class="ac-b" style="width:94px">TARİH</th><th class="ac-g">MAÇ</th><th class="ac-a">BAĞLI OLDUĞU GRUPLAR</th><th class="r" style="width:84px">İŞLEM</th></tr></thead><tbody>' +
+    rows + '</tbody></table></div>';
+}
+function renderGroupMatches(tableOnly) {
+  gdSyncGms();
+  const shown = gdFilteredMatches();
+  if (!tableOnly) {
+    if ($('gdMCard')) $('gdMCard').innerHTML = gdMatchCardHTML();
+    if ($('gdMTChips')) $('gdMTChips').innerHTML = gdMatchTeamChipsHTML();
+    if ($('gdMFilt')) $('gdMFilt').innerHTML = gdMatchStatusSegHTML();
+  }
+  if ($('gdMBulk')) $('gdMBulk').innerHTML = gdMatchBulkHTML(shown);
+  if ($('gdMBody')) $('gdMBody').innerHTML = gdMatchesTableHTML(shown);
+  gdUpdateCounters();
 }
 function gdMembersTableHTML() {
   const q = norm(GD_ST.q || ''), qRaw = (GD_ST.q || '').trim().toLocaleLowerCase('tr-TR');
@@ -2681,27 +2964,37 @@ function renderGroupDetail() {
       '<div class="mut" style="margin-top:10px;font-size:11px;line-height:1.45">İşaretli antrenör sadece bu grubun maçlarını, üyelerini ve aktivitesini yönetir; başka grupları göremez.</div></div></div>';
   }
 
-  const mCard = '<div class="gr-scard"><div class="gr-shd lt"><b>BU GRUBA BAĞLI MAÇLAR</b>' +
-    (GD_ST.gms.length ? '<button type="button" class="lnk" style="margin:0;color:#C8102E;font-weight:700;font-size:11.5px;text-decoration:none" data-gmac="' + id + '">' + GD_ST.gms.length + ' MAÇ · Tümünü gör ›</button>' : '<span class="mut" style="font-size:11px">0 MAÇ</span>') +
-    '</div><div class="gr-sbd">' +
-    (GD_ST.gms.length ? GD_ST.gms.slice(0, 7).map(m => {
-      const sc = (m.score || '').split(/[–-]/).map(v => parseInt(v, 10)), okSc = sc.length === 2 && !isNaN(sc[0]) && !isNaN(sc[1]);
-      const wl = okSc ? (sc[0] > sc[1] ? ' w' : sc[0] < sc[1] ? ' l' : '') : '';
-      return '<a class="gr-mrow" href="#mac/' + m.id + '/klip"><div class="l"><span class="d">' + esc(fdate(m.match_date).slice(0, 5)) + '</span><span class="t">' + esc(m.title) + '</span></div>' +
-        (m.score ? '<span class="sc' + wl + '">' + esc(m.score) + '</span>' : '') + '</a>';
-    }).join('')
-    : '<div class="mut" style="font-size:12px">Henüz bu gruba bağlı maç yok.' + (isAdmin() ? ' Maç eklerken ya da maçın "İzinler" sekmesinden bu grubu seçebilirsin.' : '') + '</div>') +
-    '</div></div>';
+  const mCard = '<div class="gr-scard" id="gdMCard">' + gdMatchCardHTML() + '</div>';
+
+  let matchSec = '';
+  if (isAdmin()) {
+    const shown = gdFilteredMatches();
+    matchSec = '<div class="rk-sec" id="gdMatches" style="margin-top:16px"><div class="rk-hd"><div class="rk-hdl"><span class="rk-num">03</span><h2>Grup Maçları Yönetimi</h2>' +
+      '<span class="rk-pill" id="gdMPill" style="background:#ECFDF5;border-color:#A7F3D0;color:#047857">' + GD_ST.gms.length + ' / ' + (GD_ST.msAll || []).length + ' MAÇ BU GRUPTA</span></div>' +
+      '<span class="rk-sub">Takım seçip topluca ekle/çıkar ya da maçları tek tek işaretle</span></div>' +
+      (!MG_OK ? '<div class="gr-minfo"><b>Tek grup modu:</b> Şu an bir maç aynı anda yalnızca 1 grupta görünebilir. Aynı maçı birden fazla grupta da göstermek için <b>mac_gruplari.sql</b> dosyasını Supabase SQL Editor\'de bir kez çalıştır.</div>' : '') +
+      '<div class="gr-mctrl">' +
+        '<div class="gr-mtrow"><span class="gr-mtlbl">TAKIM</span><div class="gr-mtchips" id="gdMTChips">' + gdMatchTeamChipsHTML() + '</div></div>' +
+        '<div class="gr-mtools">' +
+          '<div class="gr-mbar" style="margin-bottom:0;flex:1;min-width:260px"><div class="pl-sbox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>' +
+            '<input type="text" id="gdMSearch" value="' + esc(GD_ST.mq) + '" placeholder="Maç adı veya tarih ara…" autocomplete="off"></div>' +
+            '<div class="pl-rseg" id="gdMFilt" role="tablist">' + gdMatchStatusSegHTML() + '</div></div>' +
+          '<div class="gr-mbulk" id="gdMBulk">' + gdMatchBulkHTML(shown) + '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div id="gdMBody">' + gdMatchesTableHTML(shown) + '</div></div>';
+  }
 
   const leg = '<div class="sr-lgd"><b style="color:#0F172A">Çoklu Grup:</b> Bir oyuncu birden fazla grupta farklı forma numarasıyla yer alabilir  ·  <b style="color:#047857">Otomatik Erişim:</b> Gruba bağlanan maçlar tüm üyelere anında açılır  ·  <b style="color:#1D4ED8">Antrenör Yetkisi:</b> İşaretli antrenörler sadece bu grubun maçlarını, üyelerini ve aktivitesini görür</div>';
 
-  $('main').innerHTML = topBar + '<div class="gr-dgrid">' + leftCol + '<div>' + raCard + coachCard + mCard + '</div></div>' + leg;
+  $('main').innerHTML = topBar + '<div class="gr-dgrid">' + leftCol + '<div>' + raCard + coachCard + mCard + '</div></div>' + matchSec + leg;
   $('main').dataset.gid = id;
 }
 async function viewGroup(id) {
   shell('grp', '<div class="empty">Yükleniyor…</div>');
-  await loadGroups();
+  await Promise.all([loadGroups(), loadTMerge()]);
   if (!GR_OK) { $('main').innerHTML = NOGRP; return; }
+  await loadMatchGroups();
   const g = GR.find(x => x.id === id); if (!g) { $('main').innerHTML = '<div class="card">Grup bulunamadı. <a href="#gruplar">Gruplar</a></div>'; return; }
   const tasks = [
     sb.from('profiles').select('id,full_name,email,role,approved').eq('approved', true).order('full_name', { ascending: true }),
@@ -2712,14 +3005,15 @@ async function viewGroup(id) {
   ];
   const [psR, gmR, msR, rrR, gcR] = await Promise.all(tasks);
   const ps = (psR && psR.data) || [], gm = (gmR && gmR.data) || [], ms = (msR && msR.data) || [];
+  setTeamIndex(titleItems(ms));
   const G = {}; gm.forEach(x => { G[x.user_id] = x; });
-  const gms = ms.filter(m => m.group_id === id);
+  const gms = ms.filter(m => matchInGroup(m, id));
   let roster = {};
   if (gms.length) { try { const M = await getMatch(gms[0].id); roster = M.d.pl[M.side]; } catch (e) {} }
   const players = ps.filter(p => p.role === 'player');
   const coaches = ps.filter(p => p.role === 'coach').sort((a, b) => fmtPersonName(a.full_name, a.email).localeCompare(fmtPersonName(b.full_name, b.email), 'tr'));
   const C = new Set(((gcR && gcR.data) || []).map(x => x.user_id));
-  GD_ST = { id, g, players, G, roster, q: '', filt: 'all', gms, rr: (rrR && rrR.data) || [], rrErr: !!(rrR && rrR.error), coaches, C };
+  GD_ST = { id, g, players, G, roster, q: '', filt: 'all', msAll: ms, gms, mt: '', mf: 'all', mq: '', rr: (rrR && rrR.data) || [], rrErr: !!(rrR && rrR.error), coaches, C };
   renderGroupDetail();
 }
 async function setMember(gid, uid, on, forma) {
@@ -2745,7 +3039,15 @@ async function getMatch(id) {
   let forma = 0;
   if (!isCoach()) {
     const { data: a } = await sb.from('match_access').select('forma').eq('match_id', id).eq('user_id', ME.p.id).maybeSingle(); forma = (a && a.forma) || 0;
-    if (!forma && data.group_id) { const { data: g } = await sb.from('group_members').select('forma').eq('group_id', data.group_id).eq('user_id', ME.p.id).maybeSingle(); forma = (g && g.forma) || 0; }
+    if (!forma) {
+      if (GR_OK && !MG_LOADED) await loadMatchGroups();
+      const gids = matchGroupIds(data);
+      if (gids.length) {
+        const { data: gs } = await sb.from('group_members').select('group_id,forma').in('group_id', gids).eq('user_id', ME.p.id);
+        const hit = (gs || []).find(x => x.forma);
+        forma = hit ? hit.forma : 0;
+      }
+    }
   }
   return (MC[id] = { row: data, d, side, forma });
 }
@@ -2913,28 +3215,34 @@ function guessForma(name, roster) {
 async function viewAccess(M) {
   const tb = $('tb'); tb.innerHTML = '<div class="empty">Yükleniyor…</div>';
   await loadGroups();
-  const gid = M.row.group_id || '';
+  await loadMatchGroups();
+  const gids = matchGroupIds(M.row), gid = M.row.group_id || '';
   const [{ data: ps, error: e1 }, { data: acc, error: e2 }, { data: gm }] = await Promise.all([
     sb.from('profiles').select('id,full_name,email,role,approved').eq('approved', true).order('full_name', { ascending: true }),
     sb.from('match_access').select('*').eq('match_id', M.row.id),
-    gid ? sb.from('group_members').select('*').eq('group_id', gid) : Promise.resolve({ data: [] })]);
+    gids.length ? sb.from('group_members').select('*').in('group_id', gids) : Promise.resolve({ data: [] })]);
   if (e1 || e2) { tb.innerHTML = '<div class="card">Hata: ' + esc(errTR(e1 || e2)) + '</div>'; return; }
   const A = {}; (acc || []).forEach(a => { A[a.user_id] = a; });
-  const GMB = {}; (gm || []).forEach(x => { GMB[x.user_id] = x; });
+  const GMB = {}; (gm || []).forEach(x => { if (!GMB[x.user_id] || (!GMB[x.user_id].forma && x.forma)) GMB[x.user_id] = x; });
   const roster = M.d.pl[M.side], players = ps.filter(p => p.role === 'player');
   const opts = (sel) => '<option value="0">— forma seç —</option>' + Object.keys(roster).map(Number).sort((a, b) => a - b).map(f => '<option value="' + f + '"' + (f === sel ? ' selected' : '') + '>#' + f + '  ' + esc(roster[f]) + '</option>').join('');
+  const grpCard = GR_OK ? (MG_OK
+    ? '<div class="card"><h2>Gruplar</h2><div class="mut">Bu maçı hangi gruplarda göstermek istiyorsan işaretle. İşaretli grupların bütün üyeleri maçı otomatik görür.</div>' +
+      (GR.length ? '<div class="gr-mglist">' + GR.map(g => { const on = matchInGroup(M.row, g.id); return '<label class="gr-mgchk' + (on ? ' on' : '') + '"><input type="checkbox" data-amg="' + g.id + '"' + (on ? ' checked' : '') + '><span>' + esc(g.name) + '</span></label>'; }).join('') + '</div>' : '<div class="mut" style="margin-top:6px">Henüz grup yok. <a href="#gruplar">Gruplar</a> sayfasından oluşturabilirsin.</div>') +
+      '<div class="mut" style="margin-top:8px">' + (gids.length ? 'Seçili ' + gids.length + ' gruptan toplam ' + Object.keys(GMB).length + ' üye bu maçı otomatik görüyor.' : 'Hiçbir grup işaretli değil; sadece aşağıda tek tek seçtiğin oyuncular görür.') + '</div></div>'
+    : '<div class="card"><h2>Grup</h2><div class="row"><div><label class="f" for="aGroup">BU MAÇ HANGİ GRUBUN?</label><select class="in" id="aGroup">' + (isAdmin() ? '<option value="">— grup yok —</option>' : '') +
+      GR.map(g => '<option value="' + g.id + '"' + (g.id === gid ? ' selected' : '') + '>' + esc(g.name) + '</option>').join('') + '</select></div></div>' +
+      '<div class="mut" style="margin-top:6px">' + (gid ? 'Bu grubun ' + Object.keys(GMB).length + ' üyesi maçı otomatik görür. Gruba üye eklemek için <a href="#grup/' + gid + '">grup sayfasına</a> git.' : 'Grup seçersen o grubun bütün üyeleri maçı otomatik görür.') + '</div></div>') : '';
   tb.innerHTML = '<div class="card"><h2>Video</h2><div class="row"><div><label class="f" for="aYt">YOUTUBE LİNKİ</label><input type="url" id="aYt" value="' + (M.row.youtube_id ? 'https://youtu.be/' + esc(M.row.youtube_id) : '') + '" placeholder="https://youtu.be/..."></div>' +
     '<button class="btn" data-act="saveyt">Kaydet</button></div><div class="mut" style="margin-top:6px">Video kaydırması (± saniye) Klipler sekmesinde ayarlanır ve herkes için kaydedilir. Şu an: ' + (M.row.offset_sec || 0).toFixed(1) + ' s</div></div>' +
-    (GR_OK ? '<div class="card"><h2>Grup</h2><div class="row"><div><label class="f" for="aGroup">BU MAÇ HANGİ GRUBUN?</label><select class="in" id="aGroup">' + (isAdmin() ? '<option value="">— grup yok —</option>' : '') +
-      GR.map(g => '<option value="' + g.id + '"' + (g.id === gid ? ' selected' : '') + '>' + esc(g.name) + '</option>').join('') + '</select></div></div>' +
-      '<div class="mut" style="margin-top:6px">' + (gid ? 'Bu grubun ' + Object.keys(GMB).length + ' üyesi maçı otomatik görür. Gruba üye eklemek için <a href="#grup/' + gid + '">grup sayfasına</a> git.' : 'Grup seçersen o grubun bütün üyeleri maçı otomatik görür.') + '</div></div>' : '') +
+    grpCard +
     '<div class="card"><h2>Bu maçı kimler görebilir?<span id="accN">' + new Set(Object.keys(A).concat(Object.keys(GMB))).size + ' oyuncu</span></h2>' +
     (players.length ? '<div class="row" style="margin-bottom:8px"><div class="mut">Kutuyu işaretleyince oyuncu maçı görür. Forma numarası, oyuncunun kendi kliplerinin ve rapordaki satırının otomatik seçilmesi içindir.</div>' +
       '<button class="btn sm ghost" data-act="allacc">Hepsini işaretle</button></div><div class="scroll"><table class="t acc"><tr><th style="width:40px">Görür</th><th>Oyuncu</th><th>Bu maçtaki forması</th></tr>' +
       players.map(p => { const a = A[p.id], gmb = GMB[p.id]; const f = a ? (a.forma || 0) : guessForma(p.full_name, roster);
-        if (gmb && !a) return '<tr><td><span class="g" title="Grup üyesi">✓</span></td><td><b>' + esc(p.full_name) + '</b><div class="mut">' + esc(p.email) + '  •  grup üyesi</div></td>' +
+        if (gmb && !a) return '<tr><td><span class="g" title="Grup üyesi">✓</span></td><td><b>' + esc(fmtPersonName(p.full_name, p.email)) + '</b><div class="mut">' + esc(p.email) + '  •  grup üyesi</div></td>' +
           '<td>' + (gmb.forma ? '#' + gmb.forma + '  ' + esc(roster[gmb.forma] || '') : '<span class="mut">grupta forma girilmemiş</span>') + ' <span class="mut">(grup)</span></td></tr>';
-        return '<tr><td><input type="checkbox" class="sw" data-acc="' + p.id + '"' + (a ? ' checked' : '') + '></td><td><b>' + esc(p.full_name) + '</b><div class="mut">' + esc(p.email) + '</div></td>' +
+        return '<tr><td><input type="checkbox" class="sw" data-acc="' + p.id + '"' + (a ? ' checked' : '') + '></td><td><b>' + esc(fmtPersonName(p.full_name, p.email)) + '</b><div class="mut">' + esc(p.email) + '</div></td>' +
           '<td><select data-fo="' + p.id + '">' + opts(f) + '</select>' + (!a && f ? ' <span class="mut">tahmin</span>' : '') + '</td></tr>'; }).join('') + '</table></div>'
       : '<div class="empty">Onaylı oyuncu yok. Oyuncular kayıt olup sen "Oyuncular" sayfasından onayladığında burada listelenir.</div>') + '</div>' +
     '<div class="card"><h2>Maçı sil</h2><div class="row"><div class="mut">Maç, izinler ve rapor silinir. YouTube videosu silinmez.</div><button class="btn sm ghost" data-act="delmatch">Maçı sil</button></div></div>';
@@ -3717,11 +4025,16 @@ function lineChart(pts, o) {
 
 /* oyuncunun maçları: kendi izinleri + grup üyelikleri */
 async function playerMatches(uid) {
+  if (GR_OK && !MG_LOADED) await loadMatchGroups();
   const [{ data: ms, error }, { data: acc }, { data: gm }] = await Promise.all([selectMatches(), sb.from('match_access').select('match_id,forma').eq('user_id', uid), sb.from('group_members').select('group_id,forma').eq('user_id', uid)]);
   if (error) throw error;
   const A = {}; (acc || []).forEach(x => { A[x.match_id] = x.forma || 0; });
   const G = {}; (gm || []).forEach(x => { G[x.group_id] = x.forma || 0; });
-  return (ms || []).filter(m => m.id in A || (m.group_id && m.group_id in G)).map(m => ({ m, forma: A[m.id] || (m.group_id ? G[m.group_id] : 0) || 0 }));
+  return (ms || []).filter(m => m.id in A || matchGroupIds(m).some(gid => gid in G)).map(m => {
+    const gids = matchGroupIds(m);
+    const gHit = gids.find(gid => gid in G && G[gid]) || gids.find(gid => gid in G);
+    return { m, forma: A[m.id] || (gHit ? G[gHit] : 0) || 0 };
+  });
 }
 async function playerSeason(uid) {
   const list = await playerMatches(uid);
@@ -3939,10 +4252,11 @@ async function viewAnaliz(tab) {
   if (tab === 'izin') { AN.tab = tab; return viewRepRules(); }
   shell('an', '<div class="empty">Yükleniyor…</div>');
   await Promise.all([loadGroups(), loadTMerge(), loadPMerge()]);
+  await loadMatchGroups();
   const { data: ms, error } = await selectMatches();
   if (error) { $('main').innerHTML = '<div class="card">Hata: ' + esc(errTR(error)) + '</div>'; return; }
   if (AN.g && !GR.some(g => g.id === AN.g)) AN.g = '';
-  const poolGrp = (ms || []).filter(m => !AN.g || m.group_id === AN.g);
+  const poolGrp = (ms || []).filter(m => !AN.g || matchInGroup(m, AN.g));
   let T = {};
   try { T = await getDvws(poolGrp.map(m => m.id)); } catch (e) { $('main').innerHTML = '<div class="card">Hata: ' + esc(errTR(e)) + '</div>'; return; }
   AN.dvn = {};
@@ -5022,6 +5336,7 @@ function ruleMatchIds(r) {   // takımın şu anki bütün maçları (yeni eklen
 async function viewRepRules() {
   shell('an', '<div class="empty">Yükleniyor…</div>');
   await Promise.all([loadGroups(), loadTMerge()]);
+  await loadMatchGroups();
   const { data: ms, error } = await selectMatches();
   if (error) { $('main').innerHTML = '<div class="card">Hata: ' + esc(errTR(error)) + '</div>'; return; }
   let T = {};
@@ -5062,7 +5377,7 @@ function renderRepRules() {
     '<div class="rr-modes"><label class="rr-mode' + (all ? ' on' : '') + '"><input type="radio" name="rrW" value="all"' + (all ? ' checked' : '') + '><span><b>Bütün maçlar</b><small>Takımın sonradan eklenen maçları da otomatik girer</small></span></label>' +
       '<label class="rr-mode' + (all ? '' : ' on') + '"><input type="radio" name="rrW" value="sel"' + (all ? '' : ' checked') + '><span><b>Sadece seçtiğim maçlar</b><small>Aşağıdan istediğin maçları işaretle</small></span></label></div>' +
     (list.length ? '<div class="rr-ml' + (all ? ' dis' : '') + '">' + (all ? '' : '<div class="rr-mlh"><button type="button" class="lnk" data-rrall="1">hepsini seç</button><span class="mut">·</span><button type="button" class="lnk" data-rrnone="1">hiçbiri</button></div>') +
-      list.map(m => '<label class="pk"><input type="checkbox" data-rrm="' + m.id + '"' + (all || RAU.sel.has(m.id) ? ' checked' : '') + (all ? ' disabled' : '') + '><span><b>' + esc(fdate(m.match_date)) + '</b>  ' + esc(m.title) + (m.score ? '  <span class="mut">' + esc(m.score) + '</span>' : '') + (m.group_id ? '  <span class="mut">· ' + esc(gName(m.group_id)) + '</span>' : '') + '</span></label>').join('') + '</div>' : '') +
+      list.map(m => { const gns = matchGroupNames(m); return '<label class="pk"><input type="checkbox" data-rrm="' + m.id + '"' + (all || RAU.sel.has(m.id) ? ' checked' : '') + (all ? ' disabled' : '') + '><span><b>' + esc(fdate(m.match_date)) + '</b>  ' + esc(m.title) + (m.score ? '  <span class="mut">' + esc(m.score) + '</span>' : '') + (gns.length ? '  <span class="mut">· ' + esc(gns.join(', ')) + '</span>' : '') + '</span></label>'; }).join('') + '</div>' : '') +
     '<div class="rr-act"><button type="button" class="btn red" data-act="rrsave"' + (RAU.tkey ? '' : ' disabled') + '>' + (ex ? 'Güncelle' : 'İzni kaydet') + '</button>' + (ex ? '<button type="button" class="btn ghost" data-act="rrdel">Bu izni kaldır</button>' : '') +
       '<span class="mut">' + (ex ? 'Bu grup için bu takıma zaten izin var — değiştirip güncelleyebilirsin.' : '') + '</span></div></div>';
   h += '<div class="card"><h2>Verilen izinler<span>' + RR.length + ' izin</span></h2>' + (RR.length ? '<div class="scroll"><table class="t"><tr><th>Kim görüyor (grup)</th><th>Takım</th><th>Maçlar</th><th></th></tr>' +
@@ -5323,7 +5638,7 @@ document.addEventListener('click', async e => {
   const a = t.closest('[data-act]');
   if (a) {
     const act = a.getAttribute('data-act');
-    if (act === 'logout') { closeDlg(); stopTracking(); stopClip(); history.replaceState(null, '', location.pathname); [MC, RC, PD].forEach(o => { for (const k in o) delete o[k]; }); HOME_DATA = null; HT = []; AN.t = []; TMS = null; TMS_OK = true; TCUR = null; PMS = null; RS = []; SP = { src: '', off: {} }; PL_ST = { ps: [], UG: {}, act: {}, hasAct: false, q: '', role: '', grp: '', sort: 'name' }; ACT_ST = { rows: [], gmA: [], GM: {}, q: '', status: 'all', sort: 'seen' }; ACT_U = { uid: '', acts: [], M_: {}, f: 'all' }; idbClear(); ODEV_N = 0; BASKET = []; try { localStorage.removeItem('mv_last'); } catch (x) {} if ($('bkbar')) $('bkbar').remove(); await sb.auth.signOut(); return; }
+    if (act === 'logout') { closeDlg(); stopTracking(); stopClip(); history.replaceState(null, '', location.pathname); [MC, RC, PD].forEach(o => { for (const k in o) delete o[k]; }); HOME_DATA = null; HT = []; AN.t = []; TMS = null; TMS_OK = true; TCUR = null; PMS = null; RS = []; SP = { src: '', off: {} }; MG_OK = true; MG_BY_M = {}; MG_BY_G = {}; MG_LOADED = false; PL_ST = { ps: [], UG: {}, act: {}, hasAct: false, q: '', role: '', grp: '', sort: 'name' }; ACT_ST = { rows: [], gmA: [], GM: {}, q: '', status: 'all', sort: 'seen' }; ACT_U = { uid: '', acts: [], M_: {}, f: 'all' }; idbClear(); ODEV_N = 0; BASKET = []; try { localStorage.removeItem('mv_last'); } catch (x) {} if ($('bkbar')) $('bkbar').remove(); await sb.auth.signOut(); return; }
     if (act === 'menu') { openMenu(); return; }
     if (act === 'install') { installApp(); return; }
     if (act === 'share') { shareClip(); return; }
@@ -5376,7 +5691,19 @@ document.addEventListener('click', async e => {
     if (act === 'delgroup') {
       if (a.dataset.sure !== '1') { a.dataset.sure = '1'; a.textContent = 'Emin misin? Evet, sil'; a.classList.add('red'); return; }
       const { error } = await sb.from('groups').delete().eq('id', a.getAttribute('data-gid'));
-      if (error) toast('Silinemedi: ' + errTR(error)); else { for (const k in MC) delete MC[k]; toast('Grup silindi. Maçlar silinmedi, sadece grupsuz kaldı.'); location.hash = '#gruplar'; }
+      if (error) toast('Silinemedi: ' + errTR(error)); else { for (const k in MC) delete MC[k]; HOME_DATA = null; MG_LOADED = false; toast('Grup silindi. Maçlar silinmedi, sadece grupsuz kaldı.'); location.hash = '#gruplar'; }
+      return;
+    }
+    if (act === 'gdjump') { const el = $('gdMatches'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+    if (act === 'gdmadd' || act === 'gdmdel') {
+      if (!GD_ST.id) return;
+      const on = act === 'gdmadd', shown = gdFilteredMatches();
+      a.disabled = true;
+      try {
+        const n = await setMatchGroupsBulk(shown, GD_ST.id, on);
+        if (n > 0) toast(n + ' maç ' + (on ? '"' + GD_ST.g.name + '" grubuna eklendi' : '"' + GD_ST.g.name + '" grubundan çıkarıldı'));
+        renderGroupMatches();
+      } finally { if (a.isConnected) a.disabled = false; }
       return;
     }
     const mid = $('tb') && $('tb').dataset.mid, M = mid && MC[mid];
@@ -5452,6 +5779,20 @@ document.addEventListener('click', async e => {
   const aktf = t.closest('[data-aktf]'); if (aktf) { ACT_U.f = aktf.getAttribute('data-aktf'); document.querySelectorAll('[data-aktf]').forEach(b => b.classList.toggle('on', b.getAttribute('data-aktf') === ACT_U.f)); renderActivityTimeline(); return; }
   const gmac = t.closest('[data-gmac]'); if (gmac) { HF = gmac.getAttribute('data-gmac'); HT = []; location.hash = '#'; return; }
   const gdf = t.closest('[data-gdf]'); if (gdf) { GD_ST.filt = gdf.getAttribute('data-gdf'); document.querySelectorAll('[data-gdf]').forEach(b => b.classList.toggle('on', b.getAttribute('data-gdf') === GD_ST.filt)); renderGroupMembers(); return; }
+  const gdmt = t.closest('[data-gdmt]');
+  if (gdmt) {
+    const k = gdmt.getAttribute('data-gdmt');
+    if (gdmt.hasAttribute('data-gdmf')) { GD_ST.mt = ''; GD_ST.mf = gdmt.getAttribute('data-gdmf'); GD_ST.mq = ''; if ($('gdMSearch')) $('gdMSearch').value = ''; }
+    else GD_ST.mt = (!k || GD_ST.mt === k) ? '' : k;
+    renderGroupMatches(); return;
+  }
+  const gdmf = t.closest('[data-gdmf]'); if (gdmf) { GD_ST.mf = gdmf.getAttribute('data-gdmf'); renderGroupMatches(); return; }
+  const gdmrm = t.closest('[data-gdmrm]');
+  if (gdmrm && GD_ST.id) {
+    const mid = gdmrm.getAttribute('data-gdmrm'), m = (GD_ST.msAll || []).find(x => x.id === mid);
+    if (m && await setMatchGroup(m, GD_ST.id, false)) { toast('Maç gruptan çıkarıldı'); renderGroupMatches(); }
+    return;
+  }
   const rrgo = t.closest('[data-rrgo]'); if (rrgo) { RAU.gid = rrgo.getAttribute('data-rrgo'); RAU.sel = null; location.hash = '#analiz/izin'; return; }
   const go = t.closest('[data-go]'); if (go && !t.closest('a,button')) { location.hash = go.getAttribute('data-go'); return; }
   const rug = t.closest('[data-rug]'); if (rug) { RAU.gid = rug.getAttribute('data-rug'); RAU.sel = null; renderRepRules(); return; }
@@ -5531,9 +5872,26 @@ document.addEventListener('change', async e => {
     const v = t.value || null;
     const { error } = await sb.from('matches').update({ group_id: v }).eq('id', mid);
     if (error) { toast('Kaydedilemedi: ' + errTR(error)); return; }
-    M.row.group_id = v; toast(v ? 'Maç "' + gName(v) + '" grubuna bağlandı' : 'Maçın grubu kaldırıldı'); viewAccess(M); return;
+    M.row.group_id = v; HOME_DATA = null; toast(v ? 'Maç "' + gName(v) + '" grubuna bağlandı' : 'Maçın grubu kaldırıldı'); viewAccess(M); return;
+  }
+  if (t.hasAttribute('data-amg') && M) {
+    const gid = t.getAttribute('data-amg');
+    if (await setMatchGroup(M.row, gid, t.checked)) {
+      MC[mid] = M;
+      toast(t.checked ? 'Maç "' + gName(gid) + '" grubuna eklendi' : 'Maç "' + gName(gid) + '" grubundan çıkarıldı');
+      viewAccess(M);
+    } else t.checked = !t.checked;
+    return;
   }
   const gidm = $('main') && $('main').dataset.gid;
+  if (t.hasAttribute('data-gdm') && gidm && GD_ST.id === gidm) {
+    const midG = t.getAttribute('data-gdm'), m = (GD_ST.msAll || []).find(x => x.id === midG);
+    if (m && await setMatchGroup(m, gidm, t.checked)) {
+      renderGroupMatches();
+      toast(t.checked ? 'Maç gruba eklendi' : 'Maç gruptan çıkarıldı');
+    } else t.checked = !t.checked;
+    return;
+  }
   if (t.hasAttribute('data-gm') && gidm) {
     const uid = t.getAttribute('data-gm'), fEl = document.querySelector('[data-gf="' + uid + '"]'), fo = parseInt(fEl ? fEl.value : '', 10) || 0;
     if (await setMember(gidm, uid, t.checked, fo)) {
@@ -5587,6 +5945,7 @@ document.addEventListener('change', async e => {
 document.addEventListener('input', e => {
   if (e.target && e.target.id === 'plSearch') { PL_ST.q = e.target.value; renderPlayersTable(); }
   else if (e.target && e.target.id === 'gdSearch') { GD_ST.q = e.target.value; renderGroupMembers(); }
+  else if (e.target && e.target.id === 'gdMSearch') { GD_ST.mq = e.target.value; renderGroupMatches(true); }
   else if (e.target && e.target.id === 'akSearch') { ACT_ST.q = e.target.value; renderActivityTable(); }
 });
 document.addEventListener('toggle', e => { if (e.target.id === 'adv') { PREF.adv = e.target.open; lsSet('mv_pref', PREF); } }, true);
