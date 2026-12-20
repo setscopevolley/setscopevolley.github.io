@@ -1519,6 +1519,72 @@ table.pl-tbl tbody tr.pl-warn td{background:#FFFDF5}
   .ac-ytth{width:100%;height:140px}
   .mr-kpis{grid-template-columns:1fr}
 }
+/* oyuncu profili — FIFA kalkan kartı + modern performans hero */
+.pf-hero{position:relative;overflow:hidden;border-radius:22px;padding:24px 28px;margin-bottom:18px;background:radial-gradient(circle at 18% 48%,rgba(225,29,72,.26) 0%,transparent 48%),radial-gradient(circle at 86% 20%,rgba(245,158,11,.18) 0%,transparent 45%),linear-gradient(135deg,#080D1A 0%,#101A32 52%,#192544 100%);color:#fff;display:grid;grid-template-columns:292px minmax(0,1fr);gap:26px;align-items:center;box-shadow:0 26px 52px -24px rgba(8,13,26,.68);font-family:"Inter","Segoe UI",-apple-system,BlinkMacSystemFont,sans-serif}
+.pf-rays{position:absolute;left:-40px;top:-40px;width:420px;height:420px;background:repeating-conic-gradient(from 0deg,rgba(245,210,123,.06) 0deg 8deg,transparent 8deg 22deg);border-radius:50%;pointer-events:none}
+.fut-wrap{position:relative;z-index:2;display:flex;justify-content:center;align-items:center;padding:4px 0;perspective:900px}
+.fut-glow{position:absolute;width:236px;height:310px;border-radius:50%;background:radial-gradient(circle,var(--fglow1,rgba(245,200,90,.42)) 0%,var(--fglow2,rgba(225,29,72,.24)) 48%,transparent 74%);filter:blur(18px);pointer-events:none;transition:transform .25s ease}
+.fut{position:relative;width:262px;height:366px;filter:drop-shadow(0 22px 30px rgba(0,0,0,.62));transform-style:preserve-3d;transition:transform .16s ease-out;will-change:transform;cursor:default}
+.fut-svg-bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.fut-glare{position:absolute;inset:12px;border-radius:36px 36px 90px 90px;background:radial-gradient(circle at var(--gx,50%) var(--gy,30%),rgba(255,255,255,.22),transparent 58%);opacity:0;transition:opacity .2s;pointer-events:none;z-index:3}
+.fut:hover .fut-glare{opacity:1}
+.fut-in{position:relative;z-index:2;width:100%;height:100%;padding:22px 22px 28px;display:flex;flex-direction:column;color:var(--ftxt,#FBE9B7)}
+.fut-top{display:grid;grid-template-columns:68px 1fr;align-items:start;height:136px}
+.fut-left{display:flex;flex-direction:column;align-items:center;padding-top:4px;gap:2px}
+.fut-ovr{font-size:40px;font-weight:900;line-height:.92;letter-spacing:-.03em;background:linear-gradient(180deg,var(--fovr1,#FFF8DC) 0%,var(--fovr2,#F5CF6B) 55%,var(--fovr3,#C7922B) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))}
+.fut-pos{font-size:13px;font-weight:900;letter-spacing:.08em;color:var(--fsub,#F8DFA0)}
+.fut-sep{width:32px;height:1px;background:linear-gradient(90deg,transparent,var(--fline,rgba(245,207,107,.75)),transparent);margin:3px 0}
+.fut-flag{width:26px;height:18px;border-radius:3px;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.25)}
+.fut-crest{width:24px;height:24px;margin-top:2px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.45))}
+.fut-art{position:relative;height:132px;display:flex;align-items:center;justify-content:center}
+.fut-jersey{position:relative;width:114px;height:118px;display:flex;align-items:center;justify-content:center}
+.fut-ball{position:absolute;right:-6px;bottom:2px;width:48px;height:48px;object-fit:contain;filter:drop-shadow(0 8px 12px rgba(0,0,0,.65))}
+.fut-tag{position:absolute;top:0;right:0;background:var(--ftagbg,linear-gradient(135deg,#E11D48,#9F1239));color:#fff;font-size:8.5px;font-weight:900;letter-spacing:.08em;padding:2.5px 7px;border-radius:99px;border:1px solid rgba(255,255,255,.45);box-shadow:0 4px 10px rgba(0,0,0,.4)}
+.fut-namebox{text-align:center;margin-top:2px;padding:6px 4px 5px;border-top:1px solid var(--fline,rgba(245,207,107,.45));border-bottom:1px solid var(--fline,rgba(245,207,107,.45));background:linear-gradient(90deg,transparent,rgba(255,255,255,.08),transparent)}
+.fut-name{font-size:15.5px;font-weight:900;letter-spacing:.05em;color:#FFF7DB;text-transform:uppercase;text-shadow:0 2px 6px rgba(0,0,0,.5);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fut-sub{font-size:9px;font-weight:800;letter-spacing:.11em;color:var(--fsub,#E7C26B);margin-top:2px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fut-stats{display:grid;grid-template-columns:1fr 1px 1fr;gap:0 10px;margin-top:9px;padding:0 18px}
+.fut-col{display:flex;flex-direction:column;gap:4px}
+.fut-mid{background:linear-gradient(180deg,transparent,var(--fline,rgba(245,207,107,.55)),transparent)}
+.fut-row{display:flex;align-items:baseline;gap:6px;justify-content:center}
+.fut-row b{font-size:15.5px;font-weight:900;color:#FFF8DC;min-width:22px;text-align:right;font-variant-numeric:tabular-nums}
+.fut-row span{font-size:10.5px;font-weight:800;letter-spacing:.06em;color:var(--fsub,#DFBC66);min-width:28px}
+.fut-bot{margin-top:12px;text-align:center;font-size:8px;font-weight:800;letter-spacing:.16em;color:var(--fsub,rgba(245,207,107,.75));opacity:.78}
+.pf-right{position:relative;z-index:2;display:flex;flex-direction:column;gap:12px;min-width:0}
+.pf-top{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.pf-title{font-size:24px;font-weight:800;letter-spacing:-.02em;margin-top:5px;line-height:1.2}
+.pf-title small{font-size:13.5px;font-weight:600;color:#94A3B8;margin-left:8px}
+.pf-ovrpill{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:99px;font-size:11px;font-weight:800;letter-spacing:.05em;background:rgba(16,185,129,.18);border:1px solid rgba(52,211,153,.4);color:#6EE7B7}
+.pf-ovrpill.gld{background:rgba(245,158,11,.18);border-color:rgba(251,191,36,.42);color:#FDE68A}
+.pf-ovrpill.slv{background:rgba(148,163,184,.2);border-color:rgba(203,213,225,.42);color:#E2E8F0}
+.pf-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pf-kpi{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.11);border-radius:12px;padding:11px 14px}
+.pf-kpi b{display:block;font-size:20px;font-weight:800;line-height:1.15}
+.pf-kpi span{display:block;font-size:9.5px;font-weight:700;letter-spacing:.06em;color:#94A3B8;margin-top:3px}
+.pf-attrs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;background:rgba(8,13,26,.45);border:1px solid rgba(245,207,107,.22);border-radius:12px;padding:10px 12px}
+.pf-ab{text-align:center}
+.pf-ab small{display:block;font-size:9px;font-weight:800;letter-spacing:.05em;color:#E7C26B}
+.pf-ab b{display:block;font-size:16px;font-weight:900;color:#FFF8DC;margin:2px 0 4px}
+.pf-atrk{height:5px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.pf-atrk i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#F59E0B,#FDE68A)}
+.pf-trend{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pf-tbox{background:rgba(15,23,42,.58);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:8px 11px;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.pf-tbox small{display:block;font-size:9px;color:#94A3B8}
+.pf-tbox b{font-size:13px;color:#fff}
+.pf-tbdg{padding:2px 7px;border-radius:6px;font-size:10px;font-weight:800;white-space:nowrap}
+.pf-tbdg.up{background:rgba(16,185,129,.22);color:#34D399}
+.pf-tbdg.dn{background:rgba(244,63,94,.22);color:#FB7185}
+.pf-tbdg.eq{background:rgba(148,163,184,.2);color:#CBD5E1}
+@media (max-width:1040px){
+  .pf-hero{grid-template-columns:1fr;justify-items:center;padding:20px}
+  .pf-right{width:100%}
+  .pf-attrs{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .pf-trend{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:600px){
+  .pf-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pf-trend{grid-template-columns:1fr}
+}
 @media print{
   @page{size:A4 portrait;margin:6mm}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -4398,12 +4464,117 @@ function cardStats(S, tot, sp, dg) {
     : ['MAÇ', 'SAYI', 'SAYI/SET', 'ATAK %', tot.R[0] >= 10 ? 'KARŞ. POZ' : 'BLOK', 'ACE'];
   return keys.map(k => [k, st[k]]);
 }
-function playerCard(name, S, tot, sp, dg, grp) {
-  const role = S.lib ? 1 : S.role, nm = (name || S.dvName || '').toLocaleUpperCase('tr-TR').split(' ').filter(Boolean);
-  const last = nm.length > 1 ? nm.pop() : nm[0] || '', first = nm.length ? nm.join(' ') : '';
-  return '<div class="fcw"><div class="fc fc3d"><div class="fc-bg"></div><div class="fc-top"><div><div class="fc-no">' + (S.forma || '–') + '</div><div class="fc-pos">' + (ROLEK[role] || 'OYN') + '</div></div>' +
-    '<div class="fc-lg"><i></i>TVF</div></div><div class="fc-nm"><small>' + esc(first) + '</small>' + esc(last) + '</div><div class="fc-role">' + esc(ROLE[role] || 'Oyuncu') + (grp ? '  •  ' + esc(grp) : '') + '</div>' +
-    '<div class="fc-st">' + cardStats(S, tot, sp, dg).map(x => '<div><b>' + x[1] + '</b><span>' + x[0] + '</span></div>').join('') + '</div></div></div>';
+function calcFifaRatings(S, tot, sp, dg) {
+  const clamp = (v, lo, hi) => Math.max(lo || 60, Math.min(hi || 99, Math.round(v)));
+  const role = S.lib ? 1 : S.role;
+  const sDiv = Math.max(1, sp || 1);
+  // 1) ATK: atak sayı % ve verimlilik (az deneme varsa nötr 72'ye doğru yumuşatılır)
+  const aN = tot.A[0], aKill = aN ? tot.A[3] / aN : 0, aEff = aN ? (tot.A[3] - tot.A[1] - tot.A[2]) / aN : 0;
+  const aRaw = 54 + aKill * 76 + Math.max(-0.15, aEff) * 26;
+  const aW = Math.min(1, aN / 18);
+  const ATK = clamp(72 * (1 - aW) + aRaw * aW, 60, 99);
+  // 2) KRŞ: karşılama pozitif % + mükemmel %
+  const rN = tot.R[0], rPos = rN ? tot.R[2] / rN : 0, rMuk = rN ? tot.R[3] / rN : 0;
+  const rRaw = 52 + rPos * 56 + rMuk * 22;
+  const rW = Math.min(1, rN / 18);
+  const KRS = clamp(72 * (1 - rW) + rRaw * rW, 60, 99);
+  // 3) SYI: set başına sayı + K-K artı/eksi
+  const pps = tot.pts / sDiv, kkps = (tot.pts - tot.lost) / sDiv;
+  const syiRaw = role === 1 ? (66 + (rPos * 26) + Math.min(12, dg[0] / sDiv * 3)) : (62 + Math.min(28, pps * 6.8) + Math.max(-6, Math.min(12, kkps * 3.8)));
+  const SYI = clamp(syiRaw, 60, 99);
+  // 4) SRV: ace oranı - hata oranı
+  const sN = tot.S[0], sAce = sN ? tot.S[2] / sN : 0, sErr = sN ? tot.S[1] / sN : 0;
+  const sRaw = 74 + sAce * 145 - sErr * 48;
+  const sW = Math.min(1, sN / 16);
+  const SRV = clamp(73 * (1 - sW) + sRaw * sW, 60, 99);
+  // 5) BLK: set başına blok
+  const bps = tot.B / sDiv;
+  const BLK = clamp(role === 1 ? 62 : (64 + Math.min(34, bps * 36)), 60, 99);
+  // 6) DEF: set başına defans + pozitif defans oranı
+  const dps = dg[0] / sDiv, dPos = dg[0] ? dg[1] / dg[0] : 0;
+  const dW = Math.min(1, dg[0] / 12);
+  const dRaw = 64 + Math.min(24, dps * 8.5) + dPos * 14;
+  const DEF = clamp(72 * (1 - dW) + dRaw * dW, 60, 99);
+
+  // Pozisyona göre ağırlıklı OVR
+  let ovrRaw;
+  if (role === 1) ovrRaw = KRS * 0.44 + DEF * 0.34 + SYI * 0.14 + SRV * 0.08;
+  else if (role === 5) ovrRaw = DEF * 0.28 + SRV * 0.24 + BLK * 0.20 + SYI * 0.16 + ATK * 0.12;
+  else if (role === 4) ovrRaw = ATK * 0.34 + BLK * 0.34 + SYI * 0.18 + SRV * 0.08 + DEF * 0.06;
+  else if (role === 3) ovrRaw = ATK * 0.38 + SYI * 0.28 + SRV * 0.14 + BLK * 0.12 + DEF * 0.08;
+  else ovrRaw = ATK * 0.28 + KRS * 0.24 + SYI * 0.20 + SRV * 0.10 + BLK * 0.08 + DEF * 0.10;
+  const ovr = clamp(ovrRaw, 64, 99);
+
+  const tier = ovr >= 85
+    ? { key: 'elit', tag: 'TVF ELİT', pillCls: '', f1: '#FFF2B8', f2: '#E5B64C', f3: '#9A6B19', f4: '#F7D57E', b1: '#1E142C', b2: '#111C38', b3: '#2B1228', b4: '#0B1120', beam: '#E11D48', j1: '#F43F5E', j2: '#C8102E', j3: '#7F0B22', g1: 'rgba(245,200,90,.42)', g2: 'rgba(225,29,72,.28)', tbg: 'linear-gradient(135deg,#E11D48,#9F1239)', sub: '#E7C26B', ovr1: '#FFF8DC', ovr2: '#F5CF6B', ovr3: '#C7922B', line: 'rgba(245,207,107,.55)' }
+    : ovr >= 75
+      ? { key: 'altin', tag: 'TVF ALTIN', pillCls: ' gld', f1: '#FFF6CC', f2: '#EAB308', f3: '#A16207', f4: '#FDE047', b1: '#172554', b2: '#0F172A', b3: '#1E293B', b4: '#0B1120', beam: '#F59E0B', j1: '#2563EB', j2: '#1D4ED8', j3: '#1E3A8A', g1: 'rgba(250,204,21,.36)', g2: 'rgba(37,99,235,.24)', tbg: 'linear-gradient(135deg,#D97706,#92400E)', sub: '#FDE68A', ovr1: '#FFFBEB', ovr2: '#FCD34D', ovr3: '#CA8A04', line: 'rgba(250,204,21,.5)' }
+      : { key: 'gumus', tag: 'TVF GÜMÜŞ', pillCls: ' slv', f1: '#F8FAFC', f2: '#CBD5E1', f3: '#64748B', f4: '#E2E8F0', b1: '#1E293B', b2: '#0F172A', b3: '#1E293B', b4: '#0B1120', beam: '#38BDF8', j1: '#475569', j2: '#334155', j3: '#1E293B', g1: 'rgba(203,213,225,.32)', g2: 'rgba(56,189,248,.22)', tbg: 'linear-gradient(135deg,#475569,#1E293B)', sub: '#CBD5E1', ovr1: '#FFFFFF', ovr2: '#E2E8F0', ovr3: '#94A3B8', line: 'rgba(203,213,225,.48)' };
+
+  const attrs = [
+    { k: 'ATK', name: 'ATAK (ATK)', v: ATK, tip: 'Atak: ' + tot.A[3] + ' / ' + tot.A[0] + ' (' + pct(tot.A[3], tot.A[0]) + ')' },
+    { k: 'KRŞ', name: 'KARŞILAMA (KRŞ)', v: KRS, tip: 'Karşılama: ' + tot.R[2] + ' / ' + tot.R[0] + ' (' + pct(tot.R[2], tot.R[0]) + ' poz)' },
+    { k: 'SYI', name: 'SKOR ETKİ (SYI)', v: SYI, tip: 'Toplam ' + tot.pts + ' sayı · set başına ' + (sp ? (tot.pts / sp).toFixed(1).replace('.', ',') : '0') },
+    { k: 'SRV', name: 'SERVİS (SRV)', v: SRV, tip: 'Servis: ' + tot.S[0] + ' · ' + tot.S[2] + ' ace · ' + tot.S[1] + ' hata' },
+    { k: 'BLK', name: 'BLOK (BLK)', v: BLK, tip: 'Blok: ' + tot.B + ' (' + (sp ? (tot.B / sp).toFixed(2).replace('.', ',') : '0') + ' / set)' },
+    { k: 'DEF', name: 'DEFANS (DEF)', v: DEF, tip: 'Defans: ' + dg[0] + ' (' + dg[1] + ' pozitif)' }
+  ];
+  return { ovr, role, tier, attrs };
+}
+function playerCard(name, S, tot, sp, dg, grp, R) {
+  R = R || calcFifaRatings(S, tot, sp, dg);
+  const t = R.tier, role = R.role, dispName = fmtPersonName(name || S.dvName || '', 'Oyuncu');
+  const yr = new Date().getFullYear(), sez = (yr % 100 - 1) + '/' + (yr % 100);
+  const uid = 'fut' + (S.forma || 0);
+  const leftCols = R.attrs.slice(0, 3), rightCols = R.attrs.slice(3, 6);
+  const stStyle = '--fglow1:' + t.g1 + ';--fglow2:' + t.g2 + ';--ftagbg:' + t.tbg + ';--fsub:' + t.sub + ';--fovr1:' + t.ovr1 + ';--fovr2:' + t.ovr2 + ';--fovr3:' + t.ovr3 + ';--fline:' + t.line;
+  return '<div class="fut-wrap" style="' + stStyle + '"><div class="fut-glow"></div><div class="fut" id="futCard">' +
+    '<svg class="fut-svg-bg" viewBox="0 0 262 366" fill="none" aria-hidden="true">' +
+      '<defs>' +
+        '<linearGradient id="gf_' + uid + '" x1="0" y1="0" x2="262" y2="366" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="' + t.f1 + '"/><stop offset="28%" stop-color="' + t.f2 + '"/><stop offset="55%" stop-color="' + t.f3 + '"/><stop offset="82%" stop-color="' + t.f4 + '"/><stop offset="100%" stop-color="' + t.f3 + '"/></linearGradient>' +
+        '<linearGradient id="cb_' + uid + '" x1="20" y1="10" x2="245" y2="355" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="' + t.b1 + '"/><stop offset="38%" stop-color="' + t.b2 + '"/><stop offset="72%" stop-color="' + t.b3 + '"/><stop offset="100%" stop-color="' + t.b4 + '"/></linearGradient>' +
+        '<linearGradient id="bm_' + uid + '" x1="131" y1="0" x2="131" y2="210" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="' + t.beam + '" stop-opacity="0.42"/><stop offset="100%" stop-color="' + t.beam + '" stop-opacity="0"/></linearGradient>' +
+        '<linearGradient id="sh_' + uid + '" x1="0" y1="40" x2="262" y2="210" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FFF4C2" stop-opacity="0"/><stop offset="48%" stop-color="#FFF4C2" stop-opacity="0.14"/><stop offset="54%" stop-color="#FFF4C2" stop-opacity="0.03"/><stop offset="100%" stop-color="#FFF4C2" stop-opacity="0"/></linearGradient>' +
+      '</defs>' +
+      '<path d="M131 4 C162 4 188 18 226 24 C244 27 254 36 254 54 L254 252 C254 300 212 332 131 362 C50 332 8 300 8 252 L8 54 C8 36 18 27 36 24 C74 18 100 4 131 4 Z" fill="url(#gf_' + uid + ')"/>' +
+      '<path d="M131 11 C160 11 185 24 221 30 C237 33 246 40 246 56 L246 249 C246 293 207 323 131 352 C55 323 16 293 16 249 L16 56 C16 40 25 33 41 30 C77 24 102 11 131 11 Z" fill="url(#cb_' + uid + ')"/>' +
+      '<path d="M131 16 C159 16 183 28 218 34 C232 36 240 43 240 58 L240 247 C240 288 204 317 131 345 C58 317 22 288 22 247 L22 58 C22 43 30 36 44 34 C79 28 103 16 131 16 Z" stroke="url(#gf_' + uid + ')" stroke-opacity="0.45" stroke-width="1.2" fill="none"/>' +
+      '<path d="M131 16 C159 16 183 28 218 34 C232 36 240 43 240 58 L240 215 L22 215 L22 58 C22 43 30 36 44 34 C79 28 103 16 131 16 Z" fill="url(#bm_' + uid + ')"/>' +
+      '<polygon points="22,120 240,36 240,95 22,180" fill="url(#sh_' + uid + ')"/>' +
+      '<path d="M96 28 L96 172" stroke="' + t.f2 + '" stroke-opacity="0.18" stroke-width="1"/>' +
+    '</svg>' +
+    '<div class="fut-glare"></div>' +
+    '<div class="fut-in">' +
+      '<div class="fut-top">' +
+        '<div class="fut-left">' +
+          '<div class="fut-ovr">' + R.ovr + '</div>' +
+          '<div class="fut-pos">' + (ROLEK[role] || 'OYN') + '</div>' +
+          '<div class="fut-sep"></div>' +
+          '<svg class="fut-flag" viewBox="0 0 30 20" aria-label="TR"><rect width="30" height="20" fill="#E30A17"/><circle cx="12.5" cy="10" r="5" fill="#fff"/><circle cx="13.8" cy="10" r="4" fill="#E30A17"/><polygon points="18.5,10 20.6,10.7 19.3,9 19.3,11 20.6,9.3" fill="#fff"/></svg>' +
+          '<svg class="fut-crest" viewBox="0 0 36 36" aria-hidden="true"><polygon points="18,2 32,10 32,26 18,34 4,26 4,10" fill="#0F172A" stroke="' + t.f2 + '" stroke-width="2.2"/><path d="M18 4v14M6 11l12 7M30 11l-12 7" stroke="#E11D48" stroke-width="2.2"/></svg>' +
+        '</div>' +
+        '<div class="fut-art">' +
+          '<span class="fut-tag">' + t.tag + '</span>' +
+          '<div class="fut-jersey">' +
+            '<svg viewBox="0 0 130 136" style="width:112px;height:116px;filter:drop-shadow(0 12px 16px rgba(0,0,0,.55))" aria-hidden="true">' +
+              '<defs><linearGradient id="jr_' + uid + '" x1="20" y1="10" x2="110" y2="128" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="' + t.j1 + '"/><stop offset="55%" stop-color="' + t.j2 + '"/><stop offset="100%" stop-color="' + t.j3 + '"/></linearGradient></defs>' +
+              '<path d="M40 16 L54 12 C58 22 72 22 76 12 L90 16 L112 36 L100 56 L89 48 L89 124 C89 128 85 130 80 130 L50 130 C45 130 41 128 41 124 L41 48 L30 56 L18 36 Z" fill="url(#jr_' + uid + ')" stroke="' + t.f4 + '" stroke-width="2"/>' +
+              '<path d="M54 12 C58 22 72 22 76 12" fill="none" stroke="' + t.f1 + '" stroke-width="2.6"/>' +
+              '<path d="M41 56 L89 44 L89 54 L41 66 Z" fill="rgba(255,255,255,.14)"/>' +
+              '<text x="65" y="95" text-anchor="middle" font-size="42" font-weight="900" fill="#FFF8DC" font-family="Inter,Segoe UI,sans-serif">' + esc(S.forma || '–') + '</text>' +
+            '</svg>' +
+            '<img class="fut-ball" src="mikasa-3d.png" alt="" onerror="this.style.display=\'none\'">' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="fut-namebox"><div class="fut-name" translate="no">' + esc(dispName) + '</div><div class="fut-sub">' + esc(ROLE[role] || 'Oyuncu') + (grp ? ' · ' + esc(grp) : '') + '</div></div>' +
+      '<div class="fut-stats">' +
+        '<div class="fut-col">' + leftCols.map(a => '<div class="fut-row" data-tip="' + esc(a.tip) + '"><b>' + a.v + '</b><span>' + a.k + '</span></div>').join('') + '</div>' +
+        '<div class="fut-mid"></div>' +
+        '<div class="fut-col">' + rightCols.map(a => '<div class="fut-row" data-tip="' + esc(a.tip) + '"><b>' + a.v + '</b><span>' + a.k + '</span></div>').join('') + '</div>' +
+      '</div>' +
+      '<div class="fut-bot">TVF · ' + esc(sez) + '</div>' +
+    '</div></div></div>';
 }
 function heatCourt(acts, kind, mode, label) {
   const cnt = {}; let mx = 0;
@@ -4469,34 +4640,60 @@ async function viewProfile(uid) {
   shell(uid === ME.p.id ? 'prof' : 'grp', '<div class="empty">Yükleniyor…</div>');
   let pr = ME.p;
   if (uid !== ME.p.id) { const { data } = await sb.from('profiles').select('id,full_name,email').eq('id', uid).maybeSingle(); if (!data) { $('main').innerHTML = '<div class="card">Oyuncu bulunamadı.</div>'; return; } pr = data; }
-  let S; try { await loadGroups(); S = await playerSeason(uid); } catch (e) { $('main').innerHTML = '<div class="card">Hata: ' + esc(errTR(e)) + '</div>'; return; }
-  PROF.S = S; PROF.uid = uid; PROF.name = pr.full_name || pr.email;
+  let S, pGrp = '';
+  try {
+    await loadGroups();
+    const [sRes, gmRes] = await Promise.all([
+      playerSeason(uid),
+      GR_OK ? sb.from('group_members').select('group_id').eq('user_id', uid).then(r => r, () => ({ data: [] })) : Promise.resolve({ data: [] })
+    ]);
+    S = sRes;
+    const gids = ((gmRes && gmRes.data) || []).map(x => x.group_id).filter(id => gName(id));
+    pGrp = gids.length ? gName(gids[0]) : (GR.length === 1 ? GR[0].name : '');
+  } catch (e) { $('main').innerHTML = '<div class="card">Hata: ' + esc(errTR(e)) + '</div>'; return; }
+  PROF.S = S; PROF.uid = uid; PROF.name = fmtPersonName(pr.full_name, pr.email); PROF.grp = pGrp;
   renderProfile();
 }
 function cmpBox(rows) {
   if (rows.length < 4) return '';
   const agg = rs => { const t = blankStat(); let sp = 0; rs.forEach(r => { addStat(t, r.s); sp += r.sp; }); return { t, sp }; };
   const A = agg(rows), B = agg(rows.slice(-3));
-  const M = [['Set başına sayı', x => x.sp ? x.t.pts / x.sp : null, false, true], ['Atak sayı %', x => x.t.A[0] >= 8 ? x.t.A[3] / x.t.A[0] : null, true, true],
-    ['Karşılama poz %', x => x.t.R[0] >= 8 ? x.t.R[2] / x.t.R[0] : null, true, true], ['Servis hata %', x => x.t.S[0] >= 8 ? x.t.S[1] / x.t.S[0] : null, true, false]];
-  const fm = (v, p) => p ? Math.round(v * 100) + '%' : String(Math.round(v * 10) / 10).replace('.', ',');
-  const rs = M.map(m => { const a = m[1](A), b = m[1](B); if (a == null || b == null) return '';
+  const M = [['SAYI / SET', x => x.sp ? x.t.pts / x.sp : null, false, true], ['ATAK SAYI %', x => x.t.A[0] >= 8 ? x.t.A[3] / x.t.A[0] : null, true, true],
+    ['KARŞILAMA POZ', x => x.t.R[0] >= 8 ? x.t.R[2] / x.t.R[0] : null, true, true], ['SERVİS HATA %', x => x.t.S[0] >= 8 ? x.t.S[1] / x.t.S[0] : null, true, false]];
+  const fm = (v, p) => p ? '%' + Math.round(v * 100) : String(Math.round(v * 10) / 10).replace('.', ',');
+  const cards = M.map(m => {
+    const a = m[1](A), b = m[1](B); if (a == null || b == null) return '';
     const d = b - a, eps = m[2] ? 0.02 : 0.15, good = m[3] ? d > eps : d < -eps, bad = m[3] ? d < -eps : d > eps;
-    return '<tr><td>' + m[0] + '</td><td class="mut">' + fm(a, m[2]) + '</td><td><b>' + fm(b, m[2]) + '</b></td><td><span class="st3 ' + (good ? 'g' : bad ? 'r' : 'n') + '">' + (good ? '▲ iyileşme' : bad ? '▼ düşüş' : '= aynı') + '</span></td></tr>'; }).join('');
-  return rs ? '<div class="cmp"><div class="lbl">SON 3 MAÇ, SEZON ORTALAMASIYLA</div><table class="t ctr cmp3"><tr><th>Ölçü</th><th>Sezon</th><th>Son 3 maç</th><th>Durum</th></tr>' + rs + '</table></div>' : '';
+    const cls = good ? 'up' : bad ? 'dn' : 'eq';
+    const lbl = good ? '▲ İyi' : bad ? '▼ Düşüş' : '= Aynı';
+    return '<div class="pf-tbox"><div><small>SON 3 MAÇ · ' + m[0] + '</small><b>' + fm(b, m[2]) + '</b> <small style="display:inline">sez: ' + fm(a, m[2]) + '</small></div><span class="pf-tbdg ' + cls + '">' + lbl + '</span></div>';
+  }).filter(Boolean).join('');
+  return cards ? '<div class="pf-trend">' + cards + '</div>' : '';
+}
+function initFutTilt() {
+  const card = $('futCard'); if (!card) return;
+  card.onmousemove = e => {
+    const r = card.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    const rx = (0.5 - y) * 14, ry = (x - 0.5) * 18;
+    card.style.transform = 'rotateX(' + rx.toFixed(1) + 'deg) rotateY(' + ry.toFixed(1) + 'deg) scale(1.03)';
+    card.style.setProperty('--gx', Math.round(x * 100) + '%');
+    card.style.setProperty('--gy', Math.round(y * 100) + '%');
+  };
+  card.onmouseleave = () => { card.style.transform = ''; };
 }
 function renderProfile() {
   const S = PROF.S, rows = S.rows, tot = blankStat(); let sp = 0; const dg = [0, 0];
   rows.forEach(r => { addStat(tot, r.s); sp += r.sp; dg[0] += r.dg[0]; dg[1] += r.dg[1]; });
-  const own = PROF.uid === ME.p.id, grp = GR.length === 1 ? GR[0].name : '';
-  const back = own ? '' : '<span><a href="javascript:history.back()">← geri</a></span>';
+  const own = PROF.uid === ME.p.id, grp = PROF.grp || (GR.length === 1 ? GR[0].name : '');
+  const backBtn = own ? '' : '<a class="pl-btn" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.22);color:#fff" href="javascript:history.back()">← Geri</a>';
   if (!rows.length) {
-    $('main').innerHTML = '<div class="card"><h2>' + esc(PROF.name) + back + '</h2><div class="empty">' + (S.skipped.length ? 'Maçlarda forma numarası eşleşmedi. ' + (own ? 'Antrenörünün grupta forma numaranı girmesi gerekiyor.' : 'Grup sayfasında oyuncunun forma numarasını gir.') : 'Henüz istatistik yok. Maç oynadıkça burada sezon özeti oluşacak.') + '</div></div>';
+    $('main').innerHTML = '<div class="rk-sec"><div class="rk-hd"><div class="rk-hdl"><h2>' + esc(PROF.name) + '</h2></div>' + (own ? '' : '<a class="pl-btn" href="javascript:history.back()">← Geri</a>') + '</div><div class="empty">' + (S.skipped.length ? 'Maçlarda forma numarası eşleşmedi. ' + (own ? 'Antrenörünün grupta forma numaranı girmesi gerekiyor.' : 'Grup sayfasında oyuncunun forma numarasını gir.') : 'Henüz istatistik yok. Maç oynadıkça burada sezon özeti oluşacak.') + '</div></div>';
     return;
   }
   rows.forEach(r => r.acts.forEach(a => { a._mid = r.m.id; a._ml = fdate(r.m.match_date) + '  •  ' + r.opp; }));
   const all = [].concat(...rows.map(r => r.acts));
-  const srv = all.filter(a => a.k === 'S'), atk = all.filter(a => a.k === 'A' && (PROF.az === 'all' || agOf(a.sz) === PROF.az)), rec = all.filter(a => a.k === 'R');
+  const srv = all.filter(a => a.k === 'S'), atk = all.filter(a => a.k === 'A' && (PROF.az === 'all' || agOf(a.sz) === PROF.az));
   const atkAll = all.filter(a => a.k === 'A'), agc = {}; atkAll.forEach(a => { const g = agOf(a.sz); if (g) agc[g] = (agc[g] || 0) + 1; });
   const tp = r => fdate(r.m.match_date) + '  •  ' + r.opp + '  ' + r.res;
   const xl = r => fdate(r.m.match_date).slice(0, 5);
@@ -4510,17 +4707,36 @@ function renderProfile() {
     '<div class="seg2 full">' + [['all', 'Tümü']].concat(['4', '3', '2', '1', 'P'].filter(g => agc[g]).map(g => [g, g === '1' ? 'Arka' : g === 'P' ? 'Pipe' : g])).map(o => '<button data-paz="' + o[0] + '" class="' + (PROF.az === o[0] ? 'on' : '') + '">' + o[1] + (o[0] === 'all' ? '' : ' <small>' + agc[o[0]] + '</small>') + '</button>').join('') + '</div>' +
     courtHits(atk, 'A', dm) + '</div>');
   const ns = rows.length;
+  const R = calcFifaRatings(S, tot, sp, dg);
   const h3note = 'Altta bizim saha, üstte rakip saha. Her ok bir top; rengi sonucu gösterir. Renk düğmelerine basıp gizleyebilir, oka tıklayıp o anın klibini açabilirsin.';
-  $('main').innerHTML = '<div class="phd">' + playerCard(PROF.name, S, tot, sp, dg, grp) + '<div class="psum card"><div class="ph3"><h2>' + esc(PROF.name) + '</h2><span>' + ns + ' maç  •  ' + sp + ' set  •  3B Performans Özeti</span>' + back + '</div>' +
-    '<div class="kp3"><div><b>' + tot.pts + '</b><span>TOPLAM SAYI</span></div><div><b>' + (sp ? String(Math.round(tot.pts / sp * 10) / 10).replace('.', ',') : '–') + '</b><span>SET BAŞINA SAYI</span></div>' +
-    '<div><b>' + pct(tot.A[3], tot.A[0]) + '</b><span>ATAK SAYI % (' + tot.A[0] + ')</span></div><div><b>' + pct(tot.R[2], tot.R[0]) + '</b><span>KARŞILAMA POZ % (' + tot.R[0] + ')</span></div>' +
-    '<div><b>' + tot.S[2] + ' / ' + tot.S[1] + '</b><span>SERVİS ACE / HATA (' + tot.S[0] + ')</span></div><div><b>' + tot.B + '</b><span>BLOK SAYISI</span></div></div>' +
-    cmpBox(rows) + (S.skipped.length ? '<div class="mut" style="margin-top:8px">' + S.skipped.length + ' maçta forma numarası eşleşmediği için o maçlar hesaba katılmadı.</div>' : '') + '</div></div>' +
-    (heats.length ? '<div class="card h3card"><div class="ph3"><h2>Saha Haritası</h2><span>her top bir ok  •  nereden nereye gitti</span></div><div class="hcs3">' + heats.join('') + '</div><div class="h3ft"><span class="mut">' + h3note + '</span></div></div>' : '') +
-    '<div class="card"><h2>Maç maç gelişim<span>noktanın üstüne gelince maç görünür</span></h2><div class="lcs">' + charts.map(c => '<div class="lcw"><div class="h">' + c[0] + '</div>' + lineChart(c[1], { pct: c[2], label: c[0] }) + '</div>').join('') + '</div></div>' +
-    '<div class="card"><h2>Sezon özeti ve maçlar</h2><div class="dvt"><table class="dv"><thead><tr><th class="tn" colspan="2">Maç</th><th class="g">SET</th>' + dvHead1 + '</tr><tr><th></th><th></th><th></th>' + dvHead2 + '</tr></thead><tbody>' +
-    rows.slice().reverse().map(r => '<tr class="click" data-go="#mac/' + r.m.id + '/rapor"><td class="no" style="color:var(--mut);font-weight:400;width:70px">' + esc(fdate(r.m.match_date)) + '</td><td class="nm">' + esc(r.opp) + ' <span class="' + (r.win ? 'g' : 'rr') + '">' + r.res + '</span></td><td>' + r.sp + '</td>' + dvCells(r.s) + '</tr>').join('') +
-    '<tr class="tot"><td colspan="2">Toplam (' + ns + ' maç)</td><td>' + sp + '</td>' + dvCells(tot) + '</tr></tbody></table></div><div class="mut" style="margin-top:6px">Satıra tıklayınca o maçın raporu açılır.</div></div>';
+
+  const hero = '<div class="pf-hero"><div class="pf-rays"></div><div class="srh-glow"></div>' +
+    playerCard(PROF.name, S, tot, sp, dg, grp, R) +
+    '<div class="pf-right">' +
+      '<div class="pf-top"><div><span class="srh-pill"><i></i>TVF ANALYSIS · OYUNCU PERFORMANS KARTI</span>' +
+        '<div class="pf-title">' + esc(PROF.name) + '<small>' + (S.forma ? '#' + S.forma + ' · ' : '') + ns + ' Maç · ' + sp + ' Set</small></div></div>' +
+        '<div style="display:flex;align-items:center;gap:8px">' + backBtn + '<span class="pf-ovrpill' + R.tier.pillCls + '">' + R.tier.tag + ' · ' + R.ovr + ' OVR</span></div></div>' +
+      '<div class="pf-kpis">' +
+        '<div class="pf-kpi"><b>' + tot.pts + '</b><span>TOPLAM SAYI</span></div>' +
+        '<div class="pf-kpi"><b class="kb">' + (sp ? String(Math.round(tot.pts / sp * 10) / 10).replace('.', ',') : '–') + '</b><span>SET BAŞINA SAYI</span></div>' +
+        '<div class="pf-kpi"><b class="kg">' + pct(tot.A[3], tot.A[0]) + '</b><span>ATAK SAYI % (' + tot.A[0] + ')</span></div>' +
+        '<div class="pf-kpi"><b class="kg">' + pct(tot.R[2], tot.R[0]) + '</b><span>KARŞILAMA POZ % (' + tot.R[0] + ')</span></div>' +
+        '<div class="pf-kpi"><b class="ky">' + tot.S[2] + ' / ' + tot.S[1] + '</b><span>SERVİS ACE / HATA (' + tot.S[0] + ')</span></div>' +
+        '<div class="pf-kpi"><b class="kr">' + tot.B + '</b><span>BLOK SAYISI</span></div>' +
+      '</div>' +
+      '<div class="pf-attrs">' + R.attrs.map(a => '<div class="pf-ab" data-tip="' + esc(a.tip) + '"><small>' + a.name + '</small><b>' + a.v + '</b><div class="pf-atrk"><i style="width:' + a.v + '%"></i></div></div>').join('') + '</div>' +
+      cmpBox(rows) +
+      (S.skipped.length ? '<div style="font-size:11.5px;color:#FCA5A5">' + S.skipped.length + ' maçta forma numarası eşleşmediği için o maçlar hesaba katılmadı.</div>' : '') +
+    '</div></div>';
+
+  $('main').innerHTML = hero +
+    (heats.length ? '<div class="rk-sec"><div class="rk-hd"><div class="rk-hdl"><span class="rk-num">01</span><h2>Saha Haritası — Yön Analizi</h2><span class="rk-pill">HER OK BİR KLİP · TIKLA VE İZLE</span></div></div><div class="hcs3">' + heats.join('') + '</div><div class="h3ft"><span class="mut">' + h3note + '</span></div></div>' : '') +
+    '<div class="rk-sec"><div class="rk-hd"><div class="rk-hdl"><span class="rk-num">' + (heats.length ? '02' : '01') + '</span><h2>Maç Maç Gelişim Grafikleri</h2><span class="rk-pill">NOKTANIN ÜSTÜNE GELİNCE MAÇ GÖRÜNÜR</span></div></div><div class="lcs">' + charts.map(c => '<div class="lcw"><div class="h">' + c[0] + '</div>' + lineChart(c[1], { pct: c[2], label: c[0] }) + '</div>').join('') + '</div></div>' +
+    '<div class="rk-sec" style="margin-bottom:0"><div class="rk-hd"><div class="rk-hdl"><span class="rk-num">' + (heats.length ? '03' : '02') + '</span><h2>Sezon Özeti ve Maçlar</h2><span class="rk-pill" style="background:#ECFDF5;border-color:#A7F3D0;color:#047857">' + ns + ' MAÇ · SATIRA TIKLAYIP RAPORU AÇ</span></div></div>' +
+      '<div class="dvt"><table class="dv"><thead><tr><th class="tn" colspan="2">Maç</th><th class="g">SET</th>' + dvHead1 + '</tr><tr><th></th><th></th><th></th>' + dvHead2 + '</tr></thead><tbody>' +
+      rows.slice().reverse().map(r => '<tr class="click" data-go="#mac/' + r.m.id + '/rapor"><td class="no" style="color:var(--mut);font-weight:400;width:78px">' + esc(fdate(r.m.match_date)) + '</td><td class="nm">' + esc(r.opp) + ' <span class="od-bdg ' + (r.win ? 'g' : 'r') + '" style="margin-left:5px">' + r.res + '</span></td><td>' + r.sp + '</td>' + dvCells(r.s) + '</tr>').join('') +
+      '<tr class="tot"><td colspan="2">Toplam (' + ns + ' maç)</td><td>' + sp + '</td>' + dvCells(tot) + '</tr></tbody></table></div><div class="mut" style="margin-top:8px">Satıra tıklayınca o maçın resmi raporu açılır.</div></div>';
+  initFutTilt();
 }
 
 /* ---------- analiz (sadece yönetici ve antrenör) ---------- */
