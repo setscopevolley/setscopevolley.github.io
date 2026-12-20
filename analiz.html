@@ -1573,13 +1573,30 @@ function canonTeams(ms) {
 }
 
 /* site içinden maç yükleme */
-window.KA_load = function (list, team) {
+window.KA_load = function (list, team, teamMap) {
   var ms = [];
   list.forEach(function (x) { try { ms.push(KE.parseDVW(x.text, x.name)); } catch (e) {} });
-  canonTeams(ms);
+  if (teamMap && typeof teamMap === 'object') {
+    var mapName = function (n) {
+      if (!n) return n;
+      var cl = String(n).replace(/\s+/g, ' ').trim();
+      return teamMap[n] || teamMap[cl] || tShow(n);
+    };
+    ms.forEach(function (m) {
+      m.home.name = mapName(m.home.name);
+      m.away.name = mapName(m.away.name);
+    });
+  } else {
+    canonTeams(ms);
+  }
   ms.sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
   S.matches = ms; S.off = {};
-  var ts = teams(), want = team ? tKey(team) : '', hit = want && ts.filter(function (t) { return tKey(t.name) === want; })[0];
+  var ts = teams();
+  var mappedTeam = (teamMap && team && (teamMap[team] || teamMap[String(team).replace(/\s+/g, ' ').trim()])) || team;
+  var hit = mappedTeam && (
+    ts.filter(function (t) { return t.name === mappedTeam; })[0] ||
+    ts.filter(function (t) { return tKey(t.name) === tKey(mappedTeam); })[0]
+  );
   S.team = hit ? hit.name : (ts.length ? ts[0].name : null);
   render();
   setTimeout(syncHeight, 120);

@@ -1337,7 +1337,7 @@ const I18N = {
   'Henüz istatistik yok. Maç oynadıkça burada sezon özeti oluşacak.': 'No statistics yet. Your season summary will build up here as you play.',
   'Maçlarda forma numarası eşleşmedi.': 'Your jersey number did not match in the matches.', 'Antrenörünün grupta forma numaranı girmesi gerekiyor.': 'Your coach needs to enter your jersey number in the group.',
   // sezon raporu
-  'TAKIM VERİMİ': 'TEAM EFFICIENCY', 'SEZON TOPLAMI': 'SEASON TOTAL', 'TVF ANALYSIS · İSTATİSTİK MERKEZİ': 'TVF ANALYSIS · STATS CENTER', 'Bütün Takımlar — Sezon Raporu': 'All Teams — Season Report',
+  'TAKIM VERİMİ': 'TEAM EFFICIENCY', 'SEZON TOPLAMI': 'SEASON TOTAL', 'TVF ANALYSIS · İSTATİSTİK MERKEZİ': 'TVF ANALYSIS · STATS CENTER', 'Bütün Takımlar — Sezon Raporu': 'All Teams — Season Report', 'Bütün Takımlar': 'All Teams', 'Hoş geldin': 'Welcome',
   'GALİBİYET – MAĞL.': 'WINS – LOSSES', 'SET SKORU': 'SET SCORE', 'ATAK SAYI %': 'ATTACK KILL %', 'KARŞILAMA POZ %': 'RECEPTION POS %', 'ACE / BLOK': 'ACE / BLOCK',
   'tümü': 'all', 'hiçbiri': 'none', 'EN SKORER': 'TOP SCORER', 'EN YÜKSEK ATAK %': 'BEST ATTACK %', 'KARŞILAMA LİDERİ': 'RECEPTION LEADER', 'SERVİS & BLOK': 'SERVE & BLOCK',
   'MAÇ SONUÇLARI': 'MATCH RESULTS', 'Sezon Oyuncu İstatistikleri': 'Season Player Statistics', '← Tüm sütunları görmek için tabloyu sola kaydır →': '← Scroll the table sideways to see all columns →',
@@ -1353,7 +1353,7 @@ const I18N = {
 };
 const pl = (n, a, b) => (+n === 1 ? a : b);
 const I18N_RX = [
-  [/^Hoş geldin, (.+)$/, 'Welcome, $1'],
+  [/^Hoş geldin, (.+)$/, 'Welcome, $1'], [/^(\d+) seçili$/, '$1 selected'],
   [/^%([\d.,]+)$/, '$1%'], [/^Bölge (\d+)$/, 'Zone $1'],
   [/^(Libero|Smaçör|Pasör çaprazı|Orta oyuncu|Pasör)( {2}• {2}.*)$/, (m, r, x) => I18N[r] + x],
   [/^(.*) {2}• {2}(\d\d\.\d\d\.\d{4}) {2}• {2}(\d+) klip$/, (m, g, d, n) => g + '  •  ' + d + '  •  ' + n + pl(n, ' clip', ' clips')],
@@ -1396,9 +1396,9 @@ const I18N_RX = [
 const I18N_W = [
   [/(\d+)\. set\b/g, 'Set $1'], [/(\d+) Maç \((\d+) Set\)/g, '$1 Matches ($2 Sets)'], [/Sezon raporu/g, 'Season report'], [/Tüm gruplar/g, 'All groups'],
   [/✓ tamamlandı/g, '✓ completed'], [/bizim takım/g, 'our team'], [/Pasör çaprazı/g, 'Opposite'], [/Orta oyuncu/g, 'Middle blocker'],
-  [/(?<!\p{L})Smaçör(?!\p{L})/gu, 'Outside hitter'], [/(?<!\p{L})Pasör(?!\p{L})/gu, 'Setter'],
-  [/(?<!\p{L})Servis(?!\p{L})/gu, 'Serve'], [/(?<!\p{L})Karşılama(?!\p{L})/gu, 'Reception'], [/(?<!\p{L})Atak(?!\p{L})/gu, 'Attack'], [/(?<!\p{L})Blok(?!\p{L})/gu, 'Block'],
-  [/(?<!\p{L})Defans(?!\p{L})/gu, 'Dig'], [/(?<!\p{L})Pas(?!\p{L})/gu, 'Set'], [/(\d)\. bölge/g, 'zone $1']
+  [/(^|[^\p{L}])Smaçör(?!\p{L})/gu, '$1Outside hitter'], [/(^|[^\p{L}])Pasör(?!\p{L})/gu, '$1Setter'],
+  [/(^|[^\p{L}])Servis(?!\p{L})/gu, '$1Serve'], [/(^|[^\p{L}])Karşılama(?!\p{L})/gu, '$1Reception'], [/(^|[^\p{L}])Atak(?!\p{L})/gu, '$1Attack'], [/(^|[^\p{L}])Blok(?!\p{L})/gu, '$1Block'],
+  [/(^|[^\p{L}])Defans(?!\p{L})/gu, '$1Dig'], [/(^|[^\p{L}])Pas(?!\p{L})/gu, '$1Set'], [/(\d)\. bölge/g, 'zone $1']
 ];
 const I18N_OUT = ['Float', 'Jump', 'Season report', 'All groups', 'completed', 'our team', 'Middle blocker', 'Outside hitter', 'Opposite', 'Matches', 'Setter', 'Serve', 'Reception', 'Attack', 'Block', 'Dig', 'Sets', 'Set', 'zone'];
 function trWords(s) { let x = s; for (const [rx, rp] of I18N_W) x = x.replace(rx, rp); return x; }
@@ -1612,7 +1612,7 @@ function teamNorm(s) {
   let x = String(s || '')
     .replace(/Ã§|Ã‡/g, 'C').replace(/ÄŸ|Äž|Ð|ð/g, 'G').replace(/Ä±|Ä°|Ý|ý/g, 'I').replace(/Ã¶|Ã–/g, 'O').replace(/ÅŸ|Åž|Þ|þ/g, 'S').replace(/Ã¼|Ãœ/g, 'U')
     .toLocaleUpperCase('tr-TR').replace(/[ÇĞİIÖŞÜÂÎÛ]/g, c => ({ 'Ç': 'C', 'Ğ': 'G', 'İ': 'I', 'I': 'I', 'Ö': 'O', 'Ş': 'S', 'Ü': 'U', 'Â': 'A', 'Î': 'I', 'Û': 'U' }[c]));
-  x = x.replace(/\b(?:19|20)?\d\d\s*[-\/]\s*(?:19|20)?\d\d\b/g, ' ').replace(/\b(?:19|20)\d\d\b/g, ' ');   // sezon / yıl (26-27, 2025-2026)
+  x = x.replace(/\bA\.\s*S\.?\b/g, ' ').replace(/\b(?:19|20)?\d\d\s*[-\/]\s*(?:19|20)?\d\d\b/g, ' ').replace(/\b(?:19|20)\d\d\b/g, ' ');   // A.Ş. ve sezon / yıl (26-27, 2025-2026)
   return x.replace(/[^A-Z0-9]+/g, ' ').replace(/(\d)([A-Z])/g, '$1 $2').replace(/([A-Z])(\d)/g, '$1 $2').replace(/\s+/g, ' ').trim();
 }
 const TINF = {};
@@ -1620,9 +1620,10 @@ function teamInfo(raw) {
   const k = String(raw || '');
   if (TINF[k]) return TINF[k];
   const n = teamNorm(k), toks = n.split(' ').filter(Boolean), cat = [], core = [];
-  const isCat = t => /^\d+$/.test(t) || TM_CAT.has(t);
-  toks.forEach(t => { if (isCat(t)) { if (cat.indexOf(t) < 0) cat.push(t); } else if (t.length > 1 && !TM_NOISE.has(t) && core.indexOf(t) < 0) core.push(t); });
-  if (!core.length) toks.forEach(t => { if (!isCat(t) && t.length > 1 && core.indexOf(t) < 0) core.push(t); });
+  const isSquad = (t, i) => (t === 'A' || t === 'B' || t === 'C') && i > 0 && toks[i - 1].length > 1 && (i === toks.length - 1 || /^(TAKIM|TAKIMI|LIG|LIGI|GRUP|GRUBU|EKIP|EKIBI)$/.test(toks[i + 1]) || /^\d+$/.test(toks[i + 1]) || TM_CAT.has(toks[i + 1]));
+  const isCat = (t, i) => /^\d+$/.test(t) || TM_CAT.has(t) || isSquad(t, i);
+  toks.forEach((t, i) => { if (isCat(t, i)) { if (cat.indexOf(t) < 0) cat.push(t); } else if (t.length > 1 && !TM_NOISE.has(t) && core.indexOf(t) < 0) core.push(t); });
+  if (!core.length) toks.forEach((t, i) => { if (!isCat(t, i) && t.length > 1 && core.indexOf(t) < 0) core.push(t); });
   return (TINF[k] = { raw: k, n, core, cat: cat.sort().join(' ') });
 }
 const tmTokEq = (a, b) => a === b || (a.length >= 5 && b.length >= 5 && levDist(a, b) <= 1);
@@ -3056,6 +3057,8 @@ function analizSide(r, m) {
 }
 function analizTeamName(sel) {
   if (AN.t && AN.t.length === 1) {
+    const full = teamFull(AN.t[0], '');
+    if (full) return full;
     const c = {};
     sel.forEach(x => {
       let r; try { r = repOf(x.m.id, x.text); } catch (e) { return; }
@@ -3122,13 +3125,23 @@ async function viewAnaliz(tab) {
 function mostTeam(ms) { const c = {}; ms.forEach(m => { c[m.team_name] = (c[m.team_name] || 0) + 1; }); return Object.keys(c).sort((a, b) => c[b] - c[a])[0] || ''; }
 
 /* karşılama analizi: ayrı sayfa (analiz.html) çerçeve içinde */
+function kaTeamMap() {
+  if (!TCUR || !TCUR.dv || !TCUR.of) return null;
+  const map = {};
+  Object.keys(TCUR.of).forEach(raw => {
+    const full = teamFull(TCUR.of[raw], raw);
+    if (full) { map[raw] = full; map[raw.replace(/\s+/g, ' ').trim()] = full; }
+  });
+  return map;
+}
 function kaMount(el, ms, team) {
-  el.innerHTML = '<div class="kaw"><iframe id="kaf" title="Servis karşılama analizi" src="analiz.html?gomulu=1&v=5"></iframe></div>';
+  el.innerHTML = '<div class="kaw"><iframe id="kaf" title="Servis karşılama analizi" src="analiz.html?gomulu=1&v=6"></iframe></div>';
   const fr = $('kaf');
+  const tmap = kaTeamMap();
   fr.onload = async () => {
     try {
       const T = await getDvws(ms.map(m => m.id));
-      if (fr.contentWindow && fr.contentWindow.KA_load) fr.contentWindow.KA_load(ms.filter(m => T[m.id]).map(m => ({ text: T[m.id], name: m.title })), team);
+      if (fr.contentWindow && fr.contentWindow.KA_load) fr.contentWindow.KA_load(ms.filter(m => T[m.id]).map(m => ({ text: T[m.id], name: m.title })), team, tmap);
       else el.innerHTML = '<div class="card">Karşılama analizi için <b>analiz.html</b> dosyasının da GitHub\'a yüklenmesi gerekiyor.</div>';
     } catch (e) { el.innerHTML = '<div class="card">Hata: ' + esc(errTR(e)) + '</div>'; }
   };
@@ -3139,12 +3152,12 @@ window.addEventListener('message', e => { if (e.origin === location.origin && e.
 let PMS = null;   // ortak kayıt (Supabase app_settings: player_merge) – oyuncuların sezon raporunda da aynı birleştirmeler geçerli
 const pmNorm = v => (v && v.map && typeof v.map === 'object') ? { map: Object.assign({}, v.map), names: Object.assign({}, v.names), labels: Object.assign({}, v.labels), split: Object.assign({}, v.split) } : { map: {}, names: {}, labels: {}, split: {} };
 function getPMerge() { return pmNorm(TMS_OK && PMS ? PMS : lsGet('mv_pmerge', null)); }
-function savePMerge(pm) {
+async function savePMerge(pm) {
   pm = pmNorm(pm);
-  if (!TMS_OK || !PMS) { lsSet('mv_pmerge', pm); return; }
-  PMS = pm;
-  sb.from('app_settings').upsert({ key: 'player_merge', value: pm, updated_at: new Date().toISOString(), updated_by: ME.p.id })
-    .then(({ error }) => { if (error) toast('İsim birleştirme kaydedilemedi: ' + errTR(error)); });
+  if (!TMS_OK || !PMS) { lsSet('mv_pmerge', pm); return true; }
+  const { error } = await sb.from('app_settings').upsert({ key: 'player_merge', value: pm, updated_at: new Date().toISOString(), updated_by: ME.p.id });
+  if (error) { toast('İsim birleştirme kaydedilemedi: ' + errTR(error)); return false; }
+  PMS = pm; return true;
 }
 async function loadPMerge() {
   if (!TMS_OK || !sb) return;
@@ -3155,7 +3168,7 @@ async function loadPMerge() {
     const loc = lsGet('mv_pmerge', null);   // bu cihazdaki eski birleştirmeler bir kez ortak listeye taşınır
     if (loc && loc.map && isCoach() && (Object.keys(loc.map).length || Object.keys(loc.split || {}).length)) {
       const v = pmNorm(PMS); ['map', 'names', 'labels', 'split'].forEach(k => Object.assign(v[k], loc[k] || {}));
-      savePMerge(v); try { localStorage.removeItem('mv_pmerge'); } catch (e) {}
+      if (await savePMerge(v)) { try { localStorage.removeItem('mv_pmerge'); } catch (e) {} }
     }
   } catch (e) { TMS_OK = false; }
 }
@@ -3295,12 +3308,13 @@ function openPMergeDialog() {
       '<label class="f" for="pmKeep">ASIL OYUNCU (KALACAK İSİM)</label><select class="in" id="pmKeep">' + opts + '</select>' +
       '<label class="f" for="pmDrop">BİRLEŞTİRİLECEK DİĞER KAYIT</label><select class="in" id="pmDrop">' + opts + '</select>'
     : '<div class="mut">Birleştirilecek en az 2 oyuncu satırı olmalı.</div>') + autoHtml + savedHtml + splitHtml;
-  dialog('İsim birleştir / ayır', body, () => {
+  dialog('İsim birleştir / ayır', body, async () => {
     if (pls.length < 2) return true;
     const keepId = $('pmKeep').value, dropId = $('pmDrop').value;
     if (!keepId || !dropId || keepId === dropId) return dErr('Farklı iki oyuncu seç.');
     const keep = pls.find(p => p.id === keepId), drop = pls.find(p => p.id === dropId);
     if (!keep || !drop) return dErr('Seçim bulunamadı.');
+    await loadPMerge();
     const cur = getPMerge();
     Object.keys(drop.keys || { [drop.id]: 1 }).forEach(k => {
       if (k !== keep.id) {
@@ -3309,7 +3323,7 @@ function openPMergeDialog() {
       }
     });
     cur.names[keep.id] = keep.name;
-    savePMerge(cur);
+    if (!await savePMerge(cur)) return false;
     refreshSeasonView();
     toast(drop.name + ' → ' + keep.name + ' birleştirildi');
     return true;
@@ -4125,8 +4139,19 @@ let RAU = { gid: '', tkey: '', mode: 'all', sel: null, ms: [] }, RR = [];
 function sameTeamRaw(a, b, anyCat) { const A = teamInfo(a), B = teamInfo(b); return A.n === B.n || ((anyCat || A.cat === B.cat) && teamSimilar(A, B)); }
 const teamMatchesOf = key => (RAU.ms || []).filter(m => matchTeams(m).some(x => x[0] === key));
 const teamRawsOf = key => TCUR ? Object.keys(TCUR.of).filter(r => TCUR.of[r] === key) : [];
+function resolveRuleTeamKey(r) {
+  if (TCUR && TCUR.byKey[r.team_key]) return r.team_key;
+  if (TCUR) {
+    const names = (r.team_names || []).concat(r.team_name).filter(Boolean);
+    for (const nm of names) { if (TCUR.of[nm] && TCUR.byKey[TCUR.of[nm]]) return TCUR.of[nm]; }
+    const hit = TCUR.list.find(e => e.nodes.some(x => names.some(nm => sameTeamRaw(x.raw, nm))));
+    if (hit) return hit.key;
+  }
+  return r.team_key;
+}
 function ruleMatchIds(r) {   // takımın şu anki bütün maçları (yeni eklenenler dahil)
-  if (TCUR && TCUR.byKey[r.team_key]) return teamMatchesOf(r.team_key).map(m => m.id);
+  const rk = resolveRuleTeamKey(r);
+  if (TCUR && TCUR.byKey[rk]) return teamMatchesOf(rk).map(m => m.id);
   const names = (r.team_names || []).concat(r.team_name);
   return (RAU.ms || []).filter(m => (AN.dvn[m.id] || []).some(a => names.some(b => sameTeamRaw(a, b)))).map(m => m.id);
 }
@@ -4161,7 +4186,7 @@ function renderRepRules() {
   const teams = TCUR.list.filter(e => e.m > 0);
   if (!TCUR.byKey[RAU.tkey]) { RAU.tkey = teams.length ? teams[0].key : ''; RAU.sel = null; }
   const list = teamMatchesOf(RAU.tkey).sort((a, b) => (b.match_date || '').localeCompare(a.match_date || ''));
-  const ex = RR.find(r => r.group_id === RAU.gid && r.team_key === RAU.tkey);
+  const ex = RR.find(r => r.group_id === RAU.gid && (r.team_key === RAU.tkey || resolveRuleTeamKey(r) === RAU.tkey));
   if (RAU.sel == null) { RAU.mode = ex ? (ex.all_matches ? 'all' : 'sel') : 'all'; RAU.sel = new Set(ex && !ex.all_matches ? ex.match_ids : list.map(m => m.id)); }
   const all = RAU.mode === 'all', nSel = all ? list.length : list.filter(m => RAU.sel.has(m.id)).length;
   const tl = e => e.full && e.full !== e.name ? e.name + '  —  ' + e.full : e.name;
@@ -4189,9 +4214,14 @@ async function saveRepRule() {
   const all = RAU.mode === 'all', listIds = teamMatchesOf(RAU.tkey).map(m => m.id);
   const ids = all ? listIds : listIds.filter(id => RAU.sel.has(id));
   if (!ids.length) { toast('En az bir maç seç'); return; }
+  const ex = RR.find(r => r.group_id === RAU.gid && (r.team_key === RAU.tkey || resolveRuleTeamKey(r) === RAU.tkey));
   const row = { group_id: RAU.gid, team_key: RAU.tkey, team_name: e.full || e.name, team_names: teamRawsOf(RAU.tkey), all_matches: all, match_ids: ids, updated_at: new Date().toISOString() };
   const { error } = await sb.from('report_rules').upsert(row, { onConflict: 'group_id,team_key' });
   if (error) { toast('Kaydedilemedi: ' + errTR(error)); return; }
+  if (ex && ex.team_key !== row.team_key) {
+    await sb.from('report_rules').delete().eq('group_id', ex.group_id).eq('team_key', ex.team_key);
+    RR = RR.filter(x => x !== ex);
+  }
   const i = RR.findIndex(r => r.group_id === row.group_id && r.team_key === row.team_key); if (i >= 0) RR[i] = Object.assign(RR[i], row); else RR.push(row);
   toast(gName(RAU.gid) + ' oyuncuları artık "' + row.team_name + '" sezon raporunu görebilir (' + (all ? 'bütün maçlar' : ids.length + ' maç') + ')');
   renderRepRules();
@@ -4228,9 +4258,8 @@ function spSide(r) {   // raporu açılan takım bu maçta hangi tarafta?
 }
 async function viewSeasonPlayer() {
   shell('sezon', '<div class="empty">Yükleniyor…</div>');
-  await Promise.all([loadReportSources(), loadPMerge()]);
+  await Promise.all([loadReportSources(), loadTMerge(), loadPMerge()]);
   if (!RS.length) { shell('sezon', miniHero('TVF ANALYSIS · SEZON RAPORU', 'Sezon Raporu', '') + '<div class="card empty">Henüz sana açılmış bir sezon raporu yok. Antrenörün izin verdiğinde burada görünecek.</div>'); return; }
-  shell('sezon', '<div class="empty">Yükleniyor…</div>');
   if (!RS.some(r => r.team_key === SP.src)) { SP.src = RS[0].team_key; SP.off = {}; }
   const tkey = SP.src;
   try {
@@ -4242,6 +4271,9 @@ async function viewSeasonPlayer() {
       (data || []).forEach(r => { if (r.dvw) { T[r.id] = DV[r.id] = r.dvw; idbPut(r.id, r.dvw); } });
     }
     SP.P = (ms || []).filter(m => T[m.id]).map(m => { try { return { m, d: pdOf(m.id, T[m.id]), text: T[m.id] }; } catch (e) { return null; } }).filter(Boolean);
+    const tItems = titleItems(SP.P.map(x => x.m));
+    SP.P.forEach(x => { tItems.push({ raw: x.d.home.name, mid: x.m.id, src: 'd' }, { raw: x.d.away.name, mid: x.m.id, src: 'd' }); });
+    setTeamIndex(tItems); TCUR.dv = true;
   } catch (e) { $('main').innerHTML = '<div class="card">Hata: ' + esc(errTR(e)) + '</div>'; return; }
   renderSeasonPlayer();
 }
@@ -4250,7 +4282,14 @@ function renderSeasonPlayer() {
   const sel = P_.filter(x => !SP.off[x.m.id]);
   const keepT = AN.t; AN.t = []; AN.sideFn = spSide;
   let sd = null; try { sd = sel.length ? computeSeasonData(sel) : null; } finally { AN.t = keepT; AN.sideFn = null; }
-  if (sd) sd.grpLbl = 'Sezon raporu';
+  if (sd) {
+    sd.grpLbl = 'Sezon raporu';
+    if (src && src.team_name) {
+      sd.team = src.team_name;
+      sd.names = { [src.team_name]: sd.per.length };
+      sd.R_.T['*'].name = src.team_name;
+    }
+  }
   const srcHtml = RS.length > 1 ? '<div class="an-frow"><span class="an-flbl">TAKIM</span><div class="an-gchips">' +
     RS.map(r => '<span class="chip' + (r.team_key === SP.src ? ' on' : '') + '" data-sps="' + esc(r.team_key) + '">' + esc(r.team_name) + '</span>').join('') + '</div></div>' : '';
   const mch = P_.length ? '<div class="an-mwrap"' + (srcHtml ? '' : ' style="margin-top:0;padding-top:0;border-top:0"') + '><div class="an-mhd"><span class="an-flbl">MAÇLAR ' + sel.length + ' / ' + P_.length + '</span><button type="button" class="lnk" data-spall="1">tümü</button><span class="mut">·</span><button type="button" class="lnk" data-spnone="1">hiçbiri</button></div><div class="an-mchips">' +
@@ -4443,8 +4482,8 @@ document.addEventListener('click', async e => {
     if (act === 'printrep') { window.print(); return; }
     if (act === 'pmerge') { openPMergeDialog(); return; }
     if (act === 'tmerge') { openTMergeDialog(); return; }
-    if (act === 'rrsave') { a.disabled = true; await saveRepRule(); return; }
-    if (act === 'rrdel') { const r = RR.find(x => x.group_id === RAU.gid && x.team_key === RAU.tkey); if (!r) return; if (a.dataset.sure !== '1') { a.dataset.sure = '1'; a.textContent = 'Emin misin? Evet, kaldır'; a.classList.add('red'); return; } delRepRule(r); return; }
+    if (act === 'rrsave') { a.disabled = true; try { await saveRepRule(); } finally { if (a.isConnected) a.disabled = false; } return; }
+    if (act === 'rrdel') { const r = RR.find(x => x.group_id === RAU.gid && (x.team_key === RAU.tkey || resolveRuleTeamKey(x) === RAU.tkey)); if (!r) return; if (a.dataset.sure !== '1') { a.dataset.sure = '1'; a.textContent = 'Emin misin? Evet, kaldır'; a.classList.add('red'); return; } delRepRule(r); return; }
     if (act === 'home') { location.hash = '#'; route(); return; }
     if (act === 'pickdvw') { $('fDvw').click(); return; }
     if (act === 'cancelnew') { NEW = null; $('main').firstElementChild.outerHTML = newMatchCard(); return; }
@@ -4496,21 +4535,26 @@ document.addEventListener('click', async e => {
   if (spl) {
     const [k1, k2] = spl.getAttribute('data-split').split('|');
     const [n1, n2] = (spl.getAttribute('data-sn') || '').split('|');
+    await loadPMerge();
     const pm = getPMerge();
     pm.split[splitPairKey(k1, k2)] = { a: n1 || k1, b: n2 || k2 };
-    savePMerge(pm);
+    if (!await savePMerge(pm)) return;
     refreshSeasonView(); openPMergeDialog(); toast('İsimler ayrıldı'); return;
   }
   const uspl = t.closest('[data-unsplit]');
   if (uspl) {
-    const pk = uspl.getAttribute('data-unsplit'), pm = getPMerge();
-    delete pm.split[pk]; savePMerge(pm);
+    const pk = uspl.getAttribute('data-unsplit');
+    await loadPMerge();
+    const pm = getPMerge();
+    delete pm.split[pk]; if (!await savePMerge(pm)) return;
     refreshSeasonView(); openPMergeDialog(); toast('Ayırma kuralı kaldırıldı'); return;
   }
   const unm = t.closest('[data-unmerge]');
   if (unm) {
-    const k = unm.getAttribute('data-unmerge'), pm = getPMerge();
-    delete pm.map[k]; delete pm.labels[k]; savePMerge(pm);
+    const k = unm.getAttribute('data-unmerge');
+    await loadPMerge();
+    const pm = getPMerge();
+    delete pm.map[k]; delete pm.labels[k]; if (!await savePMerge(pm)) return;
     refreshSeasonView(); openPMergeDialog(); toast('Birleştirme geri alındı'); return;
   }
   const hf = t.closest('[data-hf]'); if (hf) { HF = hf.getAttribute('data-hf'); renderHome(); return; }
@@ -4534,7 +4578,7 @@ document.addEventListener('click', async e => {
   const rrgo = t.closest('[data-rrgo]'); if (rrgo) { RAU.gid = rrgo.getAttribute('data-rrgo'); RAU.sel = null; location.hash = '#analiz/izin'; return; }
   const rug = t.closest('[data-rug]'); if (rug) { RAU.gid = rug.getAttribute('data-rug'); RAU.sel = null; renderRepRules(); return; }
   if (t.closest('[data-rrall]') || t.closest('[data-rrnone]')) { const on = !!t.closest('[data-rrall]'); RAU.sel = new Set(on ? teamMatchesOf(RAU.tkey).map(m => m.id) : []); renderRepRules(); return; }
-  const rre = t.closest('[data-rre]'); if (rre) { const r = RR[+rre.getAttribute('data-rre')]; if (r) { RAU.gid = r.group_id; RAU.tkey = r.team_key; RAU.sel = null; renderRepRules(); window.scrollTo(0, 0); } return; }
+  const rre = t.closest('[data-rre]'); if (rre) { const r = RR[+rre.getAttribute('data-rre')]; if (r) { RAU.gid = r.group_id; RAU.tkey = resolveRuleTeamKey(r); RAU.sel = null; renderRepRules(); window.scrollTo(0, 0); } return; }
   const rrd = t.closest('[data-rrd]'); if (rrd) { const r = RR[+rrd.getAttribute('data-rrd')]; if (!r) return; if (rrd.dataset.sure !== '1') { rrd.dataset.sure = '1'; rrd.textContent = 'Emin misin?'; rrd.classList.add('red'); return; } delRepRule(r); return; }
   const ap = t.closest('[data-ap]'); if (ap) { updProfile(ap.getAttribute('data-ap'), { approved: true }, 'Onaylandı'); return; }
   const un = t.closest('[data-unap]'); if (un) { updProfile(un.getAttribute('data-unap'), { approved: false }, 'Onay kaldırıldı'); return; }
