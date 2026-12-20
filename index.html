@@ -1244,6 +1244,89 @@ table.pl-tbl tbody tr.pl-warn td{background:#FFFDF5}
   .pl-grow::-webkit-scrollbar{display:none}
   .pl-prow{grid-template-columns:1fr;gap:8px}
 }
+/* ===== gruplar & grup detay (v5 3B hero + grup kartları + 2 sütun detay) ===== */
+.gr-new{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.gr-new input{width:290px;max-width:100%;height:38px;padding:0 12px;border-radius:10px;border:1.2px solid #CBD5E1;background:#F8FAFC;color:#0F172A;font:500 13px/1 inherit}
+.gr-new input::placeholder{color:#94A3B8}
+.gr-new input:focus{outline:none;border-color:#D91636;background:#fff;box-shadow:0 0 0 3px rgba(217,22,54,.12)}
+.gr-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.gr-card{background:#fff;border:1px solid #DCE4F0;border-radius:18px;overflow:hidden;box-shadow:0 14px 32px -18px rgba(15,23,42,.14),0 2px 6px rgba(15,23,42,.04);display:flex;flex-direction:column;transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease;cursor:pointer}
+.gr-card:hover{transform:translateY(-3px);border-color:#CBD5E1;box-shadow:0 20px 38px -16px rgba(15,23,42,.2)}
+.gr-cbar{height:4px;background:var(--gc,#E11D48)}
+.gr-cbd{padding:16px 18px;display:flex;flex-direction:column;flex:1;gap:12px}
+.gr-chd{display:flex;align-items:center;gap:9px;min-width:0}
+.gr-ctag{display:inline-flex;align-items:center;padding:3px 8px;border-radius:7px;font-size:9.5px;font-weight:700;letter-spacing:.04em;background:var(--gbg,#FEF2F4);border:1px solid var(--gbd,#F9CFD7);color:var(--gfg,#C8102E);flex:none}
+.gr-chd b{font-size:16px;font-weight:700;color:#0F172A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gr-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.gr-kpi{background:#F8FAFC;border:1px solid #E6ECF4;border-radius:10px;padding:8px 10px}
+.gr-kpi b{display:block;font-size:18px;font-weight:700;color:#0F172A;line-height:1.15}
+.gr-kpi span{display:block;font-size:9px;font-weight:700;letter-spacing:.04em;color:#64748B;margin-top:2px}
+.gr-mid{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.gr-avs{display:flex;align-items:center}
+.gr-av{width:28px;height:28px;border-radius:50%;color:#fff;font-size:9.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;border:2px solid #fff;margin-left:-8px;flex:none}
+.gr-av:first-child{margin-left:0}
+.gr-av.more{background:#F1F5F9;color:#334155;width:auto;min-width:28px;padding:0 7px;border-radius:99px}
+.gr-rep{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:8px;font-size:10.5px;font-weight:700;border:1px solid #E2E8F0;background:#F1F5F9;color:#64748B;white-space:nowrap}
+.gr-rep i{width:6px;height:6px;border-radius:50%;background:#94A3B8;display:inline-block}
+.gr-rep.on{background:#ECFDF5;border-color:#A7F3D0;color:#047857}.gr-rep.on i{background:#10B981}
+.gr-meta{display:flex;flex-direction:column;gap:5px;font-size:11.5px;color:#475569}
+.gr-meta .cl span{color:#94A3B8;font-weight:600}
+.gr-lm{display:inline-flex;align-items:center;align-self:flex-start;padding:3px 9px;border-radius:7px;font-size:11px;font-weight:600;background:#F1F5F9;color:#475569;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gr-lm.w{background:#ECFDF5;color:#047857}.gr-lm.l{background:#FEF2F4;color:#BE123C}
+.gr-ft{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:11px;border-top:1px solid #EEF2F7}
+.gr-fta{display:flex;align-items:center;gap:6px}
+.gr-top{background:#fff;border:1px solid #E3E9F2;border-radius:18px;padding:14px 18px;margin-bottom:16px;box-shadow:0 14px 30px -18px rgba(15,23,42,.12),0 2px 6px rgba(15,23,42,.04);display:flex;align-items:center;justify-content:space-between;gap:12px 16px;flex-wrap:wrap;font-family:"Inter","Segoe UI",-apple-system,BlinkMacSystemFont,sans-serif}
+.gr-topl{display:flex;align-items:center;gap:10px;min-width:0;flex-wrap:wrap}
+.gr-topl h1{margin:0;font-size:19px;font-weight:700;color:#0F172A;line-height:1.2}
+.gr-topl .sub{font-size:11.5px;color:#64748B;margin-top:2px}
+.gr-topr{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.gr-topr input{width:230px;max-width:100%;height:34px;padding:0 11px;border-radius:9px;border:1.2px solid #CBD5E1;background:#F8FAFC;color:#0F172A;font:600 13px/1 inherit}
+.gr-topr input:focus{outline:none;border-color:#D91636;background:#fff;box-shadow:0 0 0 3px rgba(217,22,54,.12)}
+.gr-dgrid{display:grid;grid-template-columns:minmax(0,1.58fr) minmax(300px,1fr);gap:18px;align-items:start;margin-bottom:14px}
+.gr-mbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.gr-mbar .pl-sbox{max-width:300px}
+.gr-numw{display:inline-flex;align-items:center;gap:7px;justify-content:flex-end}
+.gr-guess{padding:2px 7px;border-radius:6px;background:#FFFBEB;border:1px solid #FDE68A;color:#B45309;font-size:10px;font-weight:700;white-space:nowrap}
+.gr-noin{width:60px!important;height:32px;padding:0 6px!important;border-radius:8px!important;border:1.2px solid #CBD5E1!important;text-align:center;font:700 13px/1 inherit!important;color:#0F172A;background:#fff}
+.gr-noin.g{border-color:#FCD34D!important;background:#FFFDF5}
+.gr-noin:focus{outline:none;border-color:#D91636!important;box-shadow:0 0 0 3px rgba(217,22,54,.12)}
+.gr-scard{background:#fff;border:1px solid #E3E9F2;border-radius:18px;overflow:hidden;box-shadow:0 14px 30px -18px rgba(15,23,42,.12),0 2px 6px rgba(15,23,42,.04);margin-bottom:14px;font-family:"Inter","Segoe UI",-apple-system,BlinkMacSystemFont,sans-serif}
+.gr-scard:last-child{margin-bottom:0}
+.gr-shd{padding:11px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;background:linear-gradient(90deg,#0D1528 0%,#2B1228 100%);color:#fff}
+.gr-shd.bl{background:linear-gradient(90deg,#0D1528 0%,#162544 100%)}
+.gr-shd.lt{background:#F8FAFC;border-bottom:1px solid #E6ECF4;color:#0F172A}
+.gr-shd b{font-size:12px;font-weight:700;letter-spacing:.03em}
+.gr-shd .bg{padding:2px 8px;border-radius:7px;font-size:9.5px;font-weight:700;background:rgba(225,29,72,.26);border:1px solid rgba(251,113,133,.46);color:#FDA4AF}
+.gr-shd .bg.bl{background:rgba(56,189,248,.18);border-color:rgba(147,197,253,.4);color:#93C5FD}
+.gr-sbd{padding:13px 16px 15px}
+.gr-rrow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;border-radius:10px;background:#F8FAFC;border:1px solid #DCE4F0;margin-bottom:8px}
+.gr-rrow b{font-size:13px;color:#0F172A}
+.gr-rrow span{padding:2px 8px;border-radius:7px;background:#ECFDF5;border:1px solid #A7F3D0;color:#047857;font-size:10.5px;font-weight:700;white-space:nowrap}
+.gr-crow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #EEF2F7}
+.gr-crow:last-child{border-bottom:0;padding-bottom:0}
+.gr-crow:first-child{padding-top:0}
+.gr-crowl{display:flex;align-items:center;gap:10px;min-width:0}
+.gr-cok{padding:2px 8px;border-radius:6px;background:#ECFDF5;border:1px solid #A7F3D0;color:#047857;font-size:10px;font-weight:700;white-space:nowrap}
+.gr-mrow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid #EEF2F7;text-decoration:none;color:inherit}
+.gr-mrow:last-child{border-bottom:0}
+.gr-mrow:hover .t{color:#C8102E}
+.gr-mrow .l{display:flex;align-items:center;gap:8px;min-width:0}
+.gr-mrow .d{font-size:11px;font-weight:700;color:#94A3B8;flex:none;width:36px}
+.gr-mrow .t{font-size:12.5px;font-weight:600;color:#0F172A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gr-mrow .sc{padding:2px 8px;border-radius:6px;font-size:11px;font-weight:700;background:#F1F5F9;border:1px solid #E2E8F0;color:#475569;flex:none}
+.gr-mrow .sc.w{background:#ECFDF5;border-color:#A7F3D0;color:#047857}
+.gr-mrow .sc.l{background:#FEF2F4;border-color:#FECDD3;color:#BE123C}
+@media (max-width:1120px){
+  .gr-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gr-dgrid{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .gr-grid{grid-template-columns:1fr}
+  .gr-new{width:100%}.gr-new input{flex:1;width:auto}
+  .gr-top{padding:13px 14px;border-radius:16px;margin-bottom:12px}
+  .gr-topr{width:100%}.gr-topr input{flex:1;width:auto}
+  .gr-mbar .pl-sbox{max-width:none;flex:1 1 100%}
+}
 @media print{
   @page{size:A4 portrait;margin:6mm}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -2325,61 +2408,254 @@ const repOf = (id, text) => RC[id] || (RC[id] = dvReport(text));
 const pdOf = (id, text) => PD[id] || (PD[id] = parseDV(text));
 function setsStr(d, team) { const away = team === d.away.name; return d.sets.map(x => { const q = x.split('-'); return away ? q[1] + '-' + q[0] : q[0] + '-' + q[1]; }).join(' '); }
 const NOGRP = '<div class="card">Gruplar için önce <b>gruplar.sql</b> dosyasının Supabase\'de çalıştırılması gerekiyor.</div>';
+function grpTagOf(name) {
+  const s = String(name || '').toLocaleUpperCase('tr-TR');
+  const u = /\bU\s?\d{2}\b/.exec(s); if (u) return u[0].replace(/\s+/g, '');
+  if (/1\.?\s*L[İI]G/.test(s)) return '1. LİG';
+  if (/2\.?\s*L[İI]G/.test(s)) return '2. LİG';
+  if (/M[İI]LL[İI]/.test(s)) return 'MİLLİ';
+  if (/GEN[ÇC]/.test(s)) return 'GENÇ';
+  if (/YILDIZ/.test(s)) return 'YILDIZ';
+  if (/K[ÜU][ÇC][ÜU]K/.test(s)) return 'KÜÇÜK';
+  return 'TAKIM';
+}
 async function viewGroups() {
   shell('grp', '<div class="empty">Yükleniyor…</div>');
   await loadGroups();
   if (!GR_OK) { $('main').innerHTML = NOGRP; return; }
-  const [{ data: gm }, { data: ms }] = await Promise.all([sb.from('group_members').select('group_id,user_id'), selectMatches()]);
-  const mc = {}, mm = {}; (gm || []).forEach(x => { mc[x.group_id] = (mc[x.group_id] || 0) + 1; }); (ms || []).forEach(x => { if (x.group_id) mm[x.group_id] = (mm[x.group_id] || 0) + 1; });
-  $('main').innerHTML = miniHero('TVF ANALYSIS · TAKIMLAR', isAdmin() ? 'Gruplar' : 'Gruplarım', GR.length + ' aktif grup · oyuncu ve maç erişim yönetimi') + (isAdmin() ? '<div class="card"><h2>Yeni grup</h2><div class="row"><div><label class="f" for="gNew">GRUP ADI</label><input type="text" id="gNew" placeholder="ör. Milli Takım U19, TVF 1. Lig"></div>' +
-    '<button class="btn red" data-act="newgroup">Oluştur</button></div><div class="mut" style="margin-top:8px">Bir oyuncu birden fazla grupta olabilir (ör. hem okul takımı hem milli takım). Maç bir gruba bağlanınca o grubun bütün üyeleri maçı otomatik görür.</div></div>' : '') +
-    '<div class="card"><h2>' + (isAdmin() ? 'Gruplar' : 'Gruplarım') + '<span>' + GR.length + '</span></h2>' + (GR.length ? '<div class="scroll"><table class="t"><tr><th>Grup</th><th>Üye</th><th>Maç</th><th></th></tr>' +
-      GR.map(g => '<tr class="click" data-go="#grup/' + g.id + '"><td><b>' + esc(g.name) + '</b></td><td>' + (mc[g.id] || 0) + '</td><td>' + (mm[g.id] || 0) + '</td><td style="text-align:right"><a class="btn sm" href="#grup/' + g.id + '">Üyeler</a></td></tr>').join('') + '</table></div>'
-      : '<div class="empty">' + (isAdmin() ? 'Henüz grup yok.' : 'Sana atanmış grup yok. Yöneticinin seni bir gruba ataması gerekiyor.') + '</div>') + '</div>';
+  const tasks = [
+    sb.from('group_members').select('group_id,user_id,forma'),
+    selectMatches(),
+    sb.from('profiles').select('id,full_name,email,role').eq('approved', true),
+    sb.from('group_coaches').select('group_id,user_id').then(r => r, () => ({ data: [] })),
+    isAdmin() ? sb.from('report_rules').select('group_id,team_name').then(r => r, () => ({ data: [] })) : Promise.resolve({ data: [] })
+  ];
+  const [gmR, msR, psR, gcR, rrR] = await Promise.all(tasks);
+  const gm = (gmR && gmR.data) || [], ms = (msR && msR.data) || [], ps = (psR && psR.data) || [], gc = (gcR && gcR.data) || [], rr = (rrR && rrR.data) || [];
+  const PM = {}; ps.forEach(p => { PM[p.id] = p; });
+  const GM = {}, GC = {}, MS = {}, RR_ = {};
+  gm.forEach(x => { (GM[x.group_id] = GM[x.group_id] || []).push(x); });
+  gc.forEach(x => { (GC[x.group_id] = GC[x.group_id] || []).push(x); });
+  ms.forEach(m => { if (m.group_id) (MS[m.group_id] = MS[m.group_id] || []).push(m); });
+  rr.forEach(r => { (RR_[r.group_id] = RR_[r.group_id] || []).push(r); });
+
+  const totMem = gm.length, totMatch = ms.filter(m => m.group_id && GR.some(g => g.id === m.group_id)).length, totCoach = gc.length;
+  const repGrpCnt = GR.filter(g => (RR_[g.id] || []).length).length;
+  const themes = [
+    { ac: '#E11D48', bg: '#FEF2F4', bd: '#F9CFD7', fg: '#C8102E' },
+    { ac: '#2563EB', bg: '#EFF6FF', bd: '#BFDBFE', fg: '#1D4ED8' },
+    { ac: '#10B981', bg: '#ECFDF5', bd: '#A7F3D0', fg: '#047857' },
+    { ac: '#7C3AED', bg: '#F5F3FF', bd: '#DDD6FE', fg: '#6D28D9' },
+    { ac: '#D97706', bg: '#FFFBEB', bd: '#FDE68A', fg: '#B45309' }
+  ];
+
+  const hero = '<div class="sr-hero">' +
+    '<div class="srh-bg"><svg class="srh-lines" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true"><g stroke="#fff" stroke-width="1" fill="none"><line x1="620" y1="220" x2="860" y2="28"/><line x1="770" y1="220" x2="960" y2="28"/><line x1="920" y1="220" x2="1060" y2="28"/><line x1="590" y1="168" x2="1180" y2="168"/><line x1="660" y1="120" x2="1160" y2="120" stroke-dasharray="5 5"/></g></svg><div class="srh-glow"></div></div>' +
+    '<div class="sr-stage" aria-hidden="true"><div class="sr-ring"></div><div class="sr-ring r2"></div><div class="sr-ref"></div>' +
+      '<img class="sr-ball" src="mikasa-3d.png" alt="" onerror="this.style.display=\'none\'">' +
+      '<svg class="sr-arc" viewBox="0 0 316 152"><path d="M 52,110 C 110,132 204,104 258,62" fill="none" stroke="rgba(255,59,102,.9)" stroke-width="2.4" stroke-linecap="round"/><path d="M 70,108 C 122,126 196,100 242,68" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1" stroke-linecap="round"/></svg>' +
+      '<div class="sr-fl f1"><b class="pos">OTOMATİK ERİŞİM</b><span>GRUP MAÇLARI ÜYELERE AÇILIR</span></div>' +
+      '<div class="sr-fl f2"><b>' + totMatch + ' BAĞLI MAÇ</b><span>' + (isAdmin() ? repGrpCnt + ' GRUPTA RAPOR İZNİ' : GR.length + ' AKTİF TAKIM') + '</span></div></div>' +
+    '<div class="srh-in">' +
+      '<div class="srh-top"><span class="srh-pill"><i></i>TVF ANALYSIS · TAKIM &amp; GRUP MERKEZİ</span><span class="srh-meta">Oyuncu kadroları · forma numaraları · maç ve rapor yetkileri</span></div>' +
+      '<h1>' + (isAdmin() ? 'Gruplar &amp; Kadro Yönetimi' : 'Gruplarım &amp; Kadrolar') + '</h1>' +
+      '<div class="sr-kpis">' +
+        '<div class="sr-kpi"><b>' + GR.length + '</b><span>AKTİF GRUP</span></div>' +
+        '<div class="sr-kpi"><b><span class="kg">' + totMem + '</span></b><span>TOPLAM ÜYELİK</span></div>' +
+        '<div class="sr-kpi"><b><span class="kb">' + totMatch + '</span></b><span>BAĞLI MAÇ</span></div>' +
+        (isAdmin() ? '<div class="sr-kpi"><b><span class="ky">' + totCoach + '</span></b><span>ANTRENÖR ATAMASI</span></div>' : '') +
+      '</div></div></div>';
+
+  const newBar = isAdmin()
+    ? '<div class="gr-new"><input type="text" id="gNew" placeholder="Yeni grup adı (ör. Milli Takım U19, TVF 1. Lig)…"><button type="button" class="pl-btn pri" style="height:38px;padding:0 16px" data-act="newgroup">+ Yeni Grup Oluştur</button></div>'
+    : '';
+
+  const cardsHtml = GR.length
+    ? '<div class="gr-grid">' + GR.map((g, idx) => {
+        const th = themes[idx % themes.length];
+        const mList = GM[g.id] || [], cList = GC[g.id] || [], gMs = MS[g.id] || [], gRr = RR_[g.id] || [];
+        const avUsers = mList.map(x => PM[x.user_id]).filter(Boolean);
+        const avHtml = avUsers.length
+          ? '<div class="gr-avs">' + avUsers.slice(0, 4).map(u => {
+              const nm = fmtPersonName(u.full_name, u.email);
+              return '<span class="gr-av" style="' + plAvatarStyle(u) + '" title="' + esc(nm) + '">' + esc(initialsOf(nm)) + '</span>';
+            }).join('') + (avUsers.length > 4 ? '<span class="gr-av more">+' + (avUsers.length - 4) + '</span>' : '') + '</div>'
+          : '<span class="mut" style="font-size:11.5px">Henüz üye yok</span>';
+        const repBadge = isAdmin()
+          ? '<span class="gr-rep' + (gRr.length ? ' on' : '') + '"><i></i>' + (gRr.length ? 'Sezon Raporu Açık' : 'Rapor İzni Yok') + '</span>'
+          : '';
+        const cNames = cList.map(x => PM[x.user_id]).filter(Boolean).map(u => fmtPersonName(u.full_name, u.email));
+        const lm = gMs[0];
+        let lmHtml = '<span class="gr-lm">Henüz maç bağlı değil</span>';
+        if (lm) {
+          const sc = (lm.score || '').split(/[–-]/).map(v => parseInt(v, 10)), okSc = sc.length === 2 && !isNaN(sc[0]) && !isNaN(sc[1]);
+          const wl = okSc ? (sc[0] > sc[1] ? ' w' : sc[0] < sc[1] ? ' l' : '') : '';
+          lmHtml = '<span class="gr-lm' + wl + '">Son maç: ' + esc(fdate(lm.match_date).slice(0, 5)) + ' ' + esc(lm.title) + (lm.score ? ' · ' + esc(lm.score) : '') + '</span>';
+        }
+        return '<div class="gr-card" data-go="#grup/' + g.id + '" style="--gc:' + th.ac + ';--gbg:' + th.bg + ';--gbd:' + th.bd + ';--gfg:' + th.fg + '">' +
+          '<div class="gr-cbar"></div><div class="gr-cbd">' +
+            '<div class="gr-chd"><span class="gr-ctag">' + esc(grpTagOf(g.name)) + '</span><b>' + esc(g.name) + '</b></div>' +
+            '<div class="gr-kpis">' +
+              '<div class="gr-kpi"><b>' + mList.length + '</b><span>OYUNCU</span></div>' +
+              '<div class="gr-kpi"><b>' + gMs.length + '</b><span>BAĞLI MAÇ</span></div>' +
+              '<div class="gr-kpi"><b>' + cList.length + '</b><span>ANTRENÖR</span></div>' +
+            '</div>' +
+            '<div class="gr-mid">' + avHtml + repBadge + '</div>' +
+            '<div class="gr-meta">' +
+              (isAdmin() ? '<div class="cl"><span>Antrenör: </span>' + (cNames.length ? esc(cNames.join(', ')) : '<span style="color:#94A3B8;font-weight:400">atanmamış</span>') + '</div>' : '') +
+              lmHtml +
+            '</div>' +
+            '<div class="gr-ft">' +
+              '<a class="pl-btn dk" href="#grup/' + g.id + '">Üyeler &amp; Formalar ›</a>' +
+              '<div class="gr-fta">' +
+                '<button type="button" class="pl-btn" data-gmac="' + g.id + '">Maçlar</button>' +
+                (isAdmin() ? '<button type="button" class="pl-btn dan" data-rrgo="' + g.id + '">Rapor İzni</button>' : '') +
+              '</div></div></div></div>';
+      }).join('') + '</div>'
+    : '<div class="empty">' + (isAdmin() ? 'Henüz grup yok. Yukarıdan ilk grubu oluşturabilirsin.' : 'Sana atanmış grup yok. Yöneticinin seni bir gruba ataması gerekiyor.') + '</div>';
+
+  const leg = '<div class="sr-lgd"><b style="color:#0F172A">Çoklu Grup:</b> Bir oyuncu birden fazla grupta farklı forma numarasıyla yer alabilir  ·  <b style="color:#047857">Otomatik Erişim:</b> Gruba bağlanan maçlar tüm üyelere anında açılır  ·  <b style="color:#1D4ED8">Antrenör Yetkisi:</b> İşaretli antrenörler sadece o grubun maçlarını, üyelerini ve aktivitesini görür</div>';
+
+  $('main').innerHTML = hero +
+    '<div class="rk-sec"><div class="rk-hd"><div class="rk-hdl"><span class="rk-num">01</span><h2>' + (isAdmin() ? 'Aktif Gruplar' : 'Gruplarım') + '</h2>' +
+      '<span class="rk-pill">' + GR.length + ' GRUP · ÇOKLU ÜYELİK DESTEKLİ</span></div>' + newBar + '</div>' + cardsHtml + '</div>' + leg;
+}
+
+let GD_ST = { id: '', g: null, players: [], G: {}, roster: {}, q: '', filt: 'all', gms: [], rr: [], rrErr: false, coaches: [], C: new Set() };
+function gdMemberCount() { return GD_ST.players.filter(p => !!GD_ST.G[p.id]).length; }
+function gdUpdateCounters() {
+  const mN = gdMemberCount(), tot = GD_ST.players.length;
+  if ($('gmN')) $('gmN').textContent = mN + ' / ' + tot + ' OYUNCU SEÇİLİ';
+  if ($('gmSub')) $('gmSub').textContent = mN + ' oyuncu · ' + GD_ST.gms.length + ' bağlı maç' + (isAdmin() ? ' · ' + GD_ST.C.size + ' yetkili antrenör' : '');
+  const f1 = $('gdfAll'), f2 = $('gdfIn'), f3 = $('gdfOut');
+  if (f1) f1.textContent = tot;
+  if (f2) f2.textContent = mN;
+  if (f3) f3.textContent = tot - mN;
+}
+function gdMembersTableHTML() {
+  const q = norm(GD_ST.q || ''), qRaw = (GD_ST.q || '').trim().toLocaleLowerCase('tr-TR');
+  const list = GD_ST.players.filter(p => {
+    const isIn = !!GD_ST.G[p.id];
+    if (GD_ST.filt === 'in' && !isIn) return false;
+    if (GD_ST.filt === 'out' && isIn) return false;
+    if (qRaw) {
+      const nm = fmtPersonName(p.full_name, p.email);
+      const x = GD_ST.G[p.id], fo = x ? (x.forma || '') : (guessForma(p.full_name, GD_ST.roster) || '');
+      const hay = norm(nm) + ' ' + fo;
+      const mail = String(p.email || '').toLocaleLowerCase('tr-TR');
+      if ((!q || hay.indexOf(q) < 0) && mail.indexOf(qRaw) < 0 && ('#' + fo).indexOf(qRaw) < 0) return false;
+    }
+    return true;
+  }).slice().sort((a, b) => {
+    const ai = GD_ST.G[a.id] ? 0 : 1, bi = GD_ST.G[b.id] ? 0 : 1;
+    return (ai - bi) || fmtPersonName(a.full_name, a.email).localeCompare(fmtPersonName(b.full_name, b.email), 'tr');
+  });
+  if (!GD_ST.players.length) return '<div class="empty">Onaylı oyuncu yok.</div>';
+  if (!list.length) return '<div class="empty">Bu aramaya uyan oyuncu bulunamadı. <button type="button" class="pl-btn" style="margin-left:8px" data-gdf="all">Tümünü göster</button></div>';
+  const rows = list.map(p => {
+    const x = GD_ST.G[p.id], nm = fmtPersonName(p.full_name, p.email);
+    const f = x ? (x.forma || '') : (guessForma(p.full_name, GD_ST.roster) || '');
+    const isGuess = !x && !!f;
+    return '<tr class="' + (x ? '' : 'pl-out') + '">' +
+      '<td class="l" style="width:48px"><input type="checkbox" class="sw" data-gm="' + p.id + '"' + (x ? ' checked' : '') + '></td>' +
+      '<td><div class="pl-u"><span class="pl-av" style="' + plAvatarStyle(p) + '">' + esc(initialsOf(nm)) + '</span><div class="pl-ui"><span class="pl-un">' + esc(nm) + '</span><span class="pl-um">' + esc(p.email || '') + '</span></div></div></td>' +
+      '<td style="width:100px">' + (x ? '<a class="pl-btn prof" href="#profil/' + p.id + '">Profil ›</a>' : '<span class="mut" style="font-size:11.5px">Üye değil</span>') + '</td>' +
+      '<td class="r" style="width:160px"><div class="gr-numw">' + (isGuess ? '<span class="gr-guess">tahmin</span>' : '') +
+        '<input class="gr-noin' + (isGuess ? ' g' : '') + '" type="number" min="0" max="99" data-gf="' + p.id + '" value="' + f + '" placeholder="–" aria-label="' + esc(nm) + ' forma numarası"></div></td></tr>';
+  }).join('');
+  return '<div class="rk-tscroll"><table class="pl-tbl" style="min-width:560px"><thead><tr>' +
+    '<th class="l ac-r" style="width:48px">ÜYE</th><th class="ac-b">OYUNCU (İSİM SOYİSİM)</th><th class="ac-g" style="width:100px">PROFİL</th><th class="r ac-a" style="width:160px">BU TAKIMDAKİ FORMASI</th></tr></thead><tbody>' +
+    rows + '</tbody></table></div>';
+}
+function renderGroupMembers() { const el = $('gdMemBody'); if (el) el.innerHTML = gdMembersTableHTML(); gdUpdateCounters(); }
+function renderGroupDetail() {
+  const g = GD_ST.g, id = GD_ST.id, mN = gdMemberCount(), tot = GD_ST.players.length;
+  const topBar = '<div class="gr-top"><div class="gr-topl">' +
+    '<a class="pl-btn" href="#gruplar">← Gruplar</a>' +
+    '<span class="rk-num">02</span>' +
+    '<div><h1 id="gdTitle">' + esc(g.name) + '</h1><div class="sub" id="gmSub">' + mN + ' oyuncu · ' + GD_ST.gms.length + ' bağlı maç' + (isAdmin() ? ' · ' + GD_ST.C.size + ' yetkili antrenör' : '') + '</div></div></div>' +
+    (isAdmin() ? '<div class="gr-topr"><input type="text" id="gName" value="' + esc(g.name) + '" aria-label="Grup adı">' +
+      '<button type="button" class="pl-btn dk" data-act="rengroup" data-gid="' + id + '">Adı Kaydet</button>' +
+      '<button type="button" class="pl-btn dan" data-act="delgroup" data-gid="' + id + '">Grubu Sil</button></div>' : '') + '</div>';
+
+  const leftCol = '<div class="rk-sec" style="margin-bottom:0"><div class="rk-hd"><div class="rk-hdl"><h2>Grup Üyeleri &amp; Forma Numaraları</h2>' +
+    '<span class="rk-pill" id="gmN" style="background:#ECFDF5;border-color:#A7F3D0;color:#047857">' + mN + ' / ' + tot + ' OYUNCU SEÇİLİ</span></div>' +
+    '<span class="rk-sub">Forma numarası oyuncunun kendi kliplerini otomatik seçer</span></div>' +
+    '<div class="gr-mbar"><div class="pl-sbox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>' +
+      '<input type="text" id="gdSearch" value="' + esc(GD_ST.q) + '" placeholder="Oyuncu ara (isim, e-posta veya forma)…" autocomplete="off"></div>' +
+      '<div class="pl-rseg" role="tablist">' +
+        '<button type="button" data-gdf="all" class="' + (GD_ST.filt === 'all' ? 'on' : '') + '">Tümü<small id="gdfAll">' + tot + '</small></button>' +
+        '<button type="button" data-gdf="in" class="' + (GD_ST.filt === 'in' ? 'on' : '') + '">Üyeler<small id="gdfIn">' + mN + '</small></button>' +
+        '<button type="button" data-gdf="out" class="' + (GD_ST.filt === 'out' ? 'on' : '') + '">Seçilmeyen<small id="gdfOut">' + (tot - mN) + '</small></button>' +
+      '</div></div>' +
+    '<div id="gdMemBody">' + gdMembersTableHTML() + '</div></div>';
+
+  let raCard = '';
+  if (isAdmin()) {
+    const rr = GD_ST.rr || [];
+    raCard = '<div class="gr-scard"><div class="gr-shd"><b>SEZON RAPORU İZNİ</b><span class="bg">' + (GD_ST.rrErr ? 'SQL GEREKLİ' : rr.length + ' TAKIM AÇIK') + '</span></div><div class="gr-sbd">' +
+      (GD_ST.rrErr ? '<div class="mut">Bu özellik için <b>sezon_raporu_izin.sql</b> dosyasının Supabase\'de çalıştırılması gerekiyor.</div>'
+        : rr.length ? '<div class="mut" style="margin-bottom:9px">Bu grubun oyuncuları şu takımların sezon raporunu görebiliyor:</div>' +
+            rr.map(r => '<div class="gr-rrow"><b>' + esc(r.team_name) + '</b><span>' + (r.all_matches ? 'Bütün maçlar (' + (r.match_ids || []).length + ')' : (r.match_ids || []).length + ' seçili maç') + '</span></div>').join('')
+        : '<div class="mut" style="margin-bottom:10px">Bu grubun oyuncularına henüz sezon raporu izni verilmedi.</div>') +
+      '<button type="button" class="pl-btn pri" style="margin-top:4px" data-rrgo="' + id + '">İzin ver / düzenle →</button></div></div>';
+  }
+
+  let coachCard = '';
+  if (isAdmin()) {
+    const cs = GD_ST.coaches || [];
+    coachCard = '<div class="gr-scard"><div class="gr-shd bl"><b>YETKİLİ ANTRENÖRLER</b><span class="bg bl" id="gcN">' + GD_ST.C.size + ' ANTRENÖR</span></div><div class="gr-sbd">' +
+      (cs.length ? cs.map(c => {
+        const nm = fmtPersonName(c.full_name, c.email), on = GD_ST.C.has(c.id);
+        return '<div class="gr-crow"><div class="gr-crowl"><input type="checkbox" class="sw" data-gc="' + c.id + '"' + (on ? ' checked' : '') + '>' +
+          '<span class="pl-av" style="width:30px;height:30px;font-size:10.5px;' + plAvatarStyle(c) + '">' + esc(initialsOf(nm)) + '</span>' +
+          '<div class="pl-ui"><span class="pl-un" style="font-size:13px">' + esc(nm) + '</span><span class="pl-um" style="font-size:10.5px">' + esc(c.email || '') + '</span></div></div>' +
+          '<span class="gr-cok" data-gcb="' + c.id + '" style="' + (on ? '' : 'display:none') + '">Yetkili</span></div>';
+      }).join('')
+      : '<div class="mut">Antrenör yok. <a href="#oyuncular">Oyuncular</a> sayfasında bir kullanıcıya "Antrenör yap" de, sonra burada işaretle.</div>') +
+      '<div class="mut" style="margin-top:10px;font-size:11px;line-height:1.45">İşaretli antrenör sadece bu grubun maçlarını, üyelerini ve aktivitesini yönetir; başka grupları göremez.</div></div></div>';
+  }
+
+  const mCard = '<div class="gr-scard"><div class="gr-shd lt"><b>BU GRUBA BAĞLI MAÇLAR</b>' +
+    (GD_ST.gms.length ? '<button type="button" class="lnk" style="margin:0;color:#C8102E;font-weight:700;font-size:11.5px;text-decoration:none" data-gmac="' + id + '">' + GD_ST.gms.length + ' MAÇ · Tümünü gör ›</button>' : '<span class="mut" style="font-size:11px">0 MAÇ</span>') +
+    '</div><div class="gr-sbd">' +
+    (GD_ST.gms.length ? GD_ST.gms.slice(0, 7).map(m => {
+      const sc = (m.score || '').split(/[–-]/).map(v => parseInt(v, 10)), okSc = sc.length === 2 && !isNaN(sc[0]) && !isNaN(sc[1]);
+      const wl = okSc ? (sc[0] > sc[1] ? ' w' : sc[0] < sc[1] ? ' l' : '') : '';
+      return '<a class="gr-mrow" href="#mac/' + m.id + '/klip"><div class="l"><span class="d">' + esc(fdate(m.match_date).slice(0, 5)) + '</span><span class="t">' + esc(m.title) + '</span></div>' +
+        (m.score ? '<span class="sc' + wl + '">' + esc(m.score) + '</span>' : '') + '</a>';
+    }).join('')
+    : '<div class="mut" style="font-size:12px">Henüz bu gruba bağlı maç yok.' + (isAdmin() ? ' Maç eklerken ya da maçın "İzinler" sekmesinden bu grubu seçebilirsin.' : '') + '</div>') +
+    '</div></div>';
+
+  const leg = '<div class="sr-lgd"><b style="color:#0F172A">Çoklu Grup:</b> Bir oyuncu birden fazla grupta farklı forma numarasıyla yer alabilir  ·  <b style="color:#047857">Otomatik Erişim:</b> Gruba bağlanan maçlar tüm üyelere anında açılır  ·  <b style="color:#1D4ED8">Antrenör Yetkisi:</b> İşaretli antrenörler sadece bu grubun maçlarını, üyelerini ve aktivitesini görür</div>';
+
+  $('main').innerHTML = topBar + '<div class="gr-dgrid">' + leftCol + '<div>' + raCard + coachCard + mCard + '</div></div>' + leg;
+  $('main').dataset.gid = id;
 }
 async function viewGroup(id) {
   shell('grp', '<div class="empty">Yükleniyor…</div>');
   await loadGroups();
   if (!GR_OK) { $('main').innerHTML = NOGRP; return; }
   const g = GR.find(x => x.id === id); if (!g) { $('main').innerHTML = '<div class="card">Grup bulunamadı. <a href="#gruplar">Gruplar</a></div>'; return; }
-  const [{ data: ps }, { data: gm }, { data: ms }] = await Promise.all([
+  const tasks = [
     sb.from('profiles').select('id,full_name,email,role,approved').eq('approved', true).order('full_name', { ascending: true }),
-    sb.from('group_members').select('*').eq('group_id', id), selectMatches()]);
-  const G = {}; (gm || []).forEach(x => { G[x.user_id] = x; });
-  const gms = (ms || []).filter(m => m.group_id === id);
-  let raCard = '';
-  if (isAdmin()) {   // bu grubun oyuncularına verilen sezon raporu izinleri (özet)
-    const { data: rr, error: rrErr } = await sb.from('report_rules').select('team_name,match_ids,all_matches').eq('group_id', id);
-    raCard = '<div class="card"><h2>Sezon raporu izni<span>' + (rrErr ? '' : (rr || []).length + ' takım') + '</span></h2>' +
-      (rrErr ? '<div class="mut">Bu özellik için <b>sezon_raporu_izin.sql</b> dosyasının Supabase\'de çalıştırılması gerekiyor.</div>'
-        : (rr || []).length ? '<div class="mut" style="margin-bottom:6px">Bu grubun oyuncuları şu takımların sezon raporunu görüyor:</div>' + rr.map(r => '<div class="pm-row"><b>' + esc(r.team_name) + '</b><span>' + (r.all_matches ? 'bütün maçlar' : (r.match_ids || []).length + ' seçili maç') + '</span></div>').join('')
-        : '<div class="mut">Bu grubun oyuncularına henüz sezon raporu izni verilmedi.</div>') +
-      '<div style="margin-top:12px"><button type="button" class="btn red sm" data-rrgo="' + id + '">İzin ver / düzenle  →</button></div></div>';
-  }
+    sb.from('group_members').select('*').eq('group_id', id),
+    selectMatches(),
+    isAdmin() ? sb.from('report_rules').select('team_name,match_ids,all_matches').eq('group_id', id).then(r => r, () => ({ error: true })) : Promise.resolve({ data: [] }),
+    isAdmin() ? sb.from('group_coaches').select('user_id').eq('group_id', id).then(r => r, () => ({ data: [] })) : Promise.resolve({ data: [] })
+  ];
+  const [psR, gmR, msR, rrR, gcR] = await Promise.all(tasks);
+  const ps = (psR && psR.data) || [], gm = (gmR && gmR.data) || [], ms = (msR && msR.data) || [];
+  const G = {}; gm.forEach(x => { G[x.user_id] = x; });
+  const gms = ms.filter(m => m.group_id === id);
   let roster = {};
   if (gms.length) { try { const M = await getMatch(gms[0].id); roster = M.d.pl[M.side]; } catch (e) {} }
-  const players = (ps || []).filter(p => p.role === 'player');
-  let coachCard = '';
-  if (isAdmin()) {
-    const coaches = (ps || []).filter(p => p.role === 'coach');
-    const { data: gc } = await sb.from('group_coaches').select('user_id').eq('group_id', id);
-    const C = new Set((gc || []).map(x => x.user_id));
-    coachCard = '<div class="card"><h2>Antrenörler<span id="gcN">' + C.size + ' antrenör</span></h2>' + (coaches.length ?
-      '<div class="mut" style="margin-bottom:8px">İşaretlediğin antrenör bu grubun maçlarını izler, üyelerini ve formalarını yönetir, oyuncuların aktivitesini görür. Maç ekleyemez, maçları değiştiremez, başka grupları göremez.</div><div class="scroll"><table class="t acc"><tr><th style="width:40px">Yetki</th><th>Antrenör</th></tr>' +
-      coaches.map(c => '<tr><td><input type="checkbox" class="sw" data-gc="' + c.id + '"' + (C.has(c.id) ? ' checked' : '') + '></td><td><b>' + esc(c.full_name) + '</b><div class="mut">' + esc(c.email) + '</div></td></tr>').join('') + '</table></div>'
-      : '<div class="empty">Antrenör yok. <a href="#oyuncular">Oyuncular</a> sayfasında bir kullanıcıya "Antrenör yap" de, sonra burada işaretle.</div>') + '</div>';
-  }
-  $('main').innerHTML = '<div class="card"><h2>' + esc(g.name) + '<span><a href="#gruplar">← gruplar</a></span></h2>' + (isAdmin() ? '<div class="row"><div><label class="f" for="gName">GRUP ADI</label><input type="text" id="gName" value="' + esc(g.name) + '"></div>' +
-    '<button class="btn ghost" data-act="rengroup" data-gid="' + id + '">Adı kaydet</button><button class="btn ghost" data-act="delgroup" data-gid="' + id + '">Grubu sil</button></div>' : '') +
-    '<div class="mut" style="margin-top:8px">Bu gruba bağlı maç: ' + gms.length + (gms.length ? ' (' + gms.slice(0, 4).map(m => esc(m.title)).join(', ') + (gms.length > 4 ? '…' : '') + ')' : '') + '.' + (isAdmin() ? ' Maç eklerken ya da maçın "İzinler" sekmesinden grup seçilir.' : '') + '</div></div>' +
-    '<div class="card"><h2>Üyeler<span id="gmN">' + Object.keys(G).length + ' oyuncu</span></h2>' + (players.length ?
-      '<div class="mut" style="margin-bottom:8px">Kutuyu işaretleyince oyuncu gruba girer ve grubun bütün maçlarını görür. Forma, bu takımdaki numarasıdır (kendi kliplerinin otomatik seçilmesi için).</div>' +
-      '<div class="scroll"><table class="t acc"><tr><th style="width:40px">Üye</th><th>Oyuncu</th><th>Bu takımdaki forması</th></tr>' +
-      players.map(p => { const x = G[p.id], f = x ? (x.forma || '') : (guessForma(p.full_name, roster) || '');
-        return '<tr><td><input type="checkbox" class="sw" data-gm="' + p.id + '"' + (x ? ' checked' : '') + '></td><td><b>' + esc(p.full_name) + '</b>' + (x ? '  <a class="lnk" style="margin:0" href="#profil/' + p.id + '">profil ›</a>' : '') + '<div class="mut">' + esc(p.email) + '</div></td>' +
-          '<td><input class="num" type="number" min="0" max="99" data-gf="' + p.id + '" value="' + f + '">' + (!x && f ? ' <span class="mut">tahmin</span>' : '') + '</td></tr>'; }).join('') + '</table></div>'
-      : '<div class="empty">Onaylı oyuncu yok.</div>') + '</div>' + raCard + coachCard;
-  $('main').dataset.gid = id;
+  const players = ps.filter(p => p.role === 'player');
+  const coaches = ps.filter(p => p.role === 'coach').sort((a, b) => fmtPersonName(a.full_name, a.email).localeCompare(fmtPersonName(b.full_name, b.email), 'tr'));
+  const C = new Set(((gcR && gcR.data) || []).map(x => x.user_id));
+  GD_ST = { id, g, players, G, roster, q: '', filt: 'all', gms, rr: (rrR && rrR.data) || [], rrErr: !!(rrR && rrR.error), coaches, C };
+  renderGroupDetail();
 }
 async function setMember(gid, uid, on, forma) {
   const q = on ? sb.from('group_members').upsert({ group_id: gid, user_id: uid, forma: forma || null })
@@ -4813,7 +5089,13 @@ document.addEventListener('click', async e => {
     }
     if (act === 'rengroup') {
       const n = $('gName').value.trim(); if (!n) return;
-      const { error } = await sb.from('groups').update({ name: n }).eq('id', a.getAttribute('data-gid'));
+      const gid = a.getAttribute('data-gid');
+      const { error } = await sb.from('groups').update({ name: n }).eq('id', gid);
+      if (!error) {
+        const gObj = GR.find(x => x.id === gid); if (gObj) gObj.name = n;
+        if (GD_ST.g && GD_ST.id === gid) GD_ST.g.name = n;
+        if ($('gdTitle')) $('gdTitle').textContent = n;
+      }
       toast(error ? 'Kaydedilemedi: ' + errTR(error) : 'Grup adı kaydedildi'); return;
     }
     if (act === 'delgroup') {
@@ -4891,8 +5173,10 @@ document.addEventListener('click', async e => {
   const paz = t.closest('[data-paz]'); if (paz) { PROF.az = paz.getAttribute('data-paz'); renderProfile(); return; }
   const ofb = t.closest('[data-of]'); if (ofb) { const v = ofb.getAttribute('data-of'), m = v[0], o = v[1], H = PROF.hide[m]; if (H[o]) delete H[o]; else H[o] = 1; renderProfile(); return; }
   const af = t.closest('[data-af]'); if (af) { AF = af.getAttribute('data-af'); viewActivity(); return; }
-  const go = t.closest('[data-go]'); if (go && !t.closest('a')) { location.hash = go.getAttribute('data-go'); return; }
+  const gmac = t.closest('[data-gmac]'); if (gmac) { HF = gmac.getAttribute('data-gmac'); HT = []; location.hash = '#'; return; }
+  const gdf = t.closest('[data-gdf]'); if (gdf) { GD_ST.filt = gdf.getAttribute('data-gdf'); document.querySelectorAll('[data-gdf]').forEach(b => b.classList.toggle('on', b.getAttribute('data-gdf') === GD_ST.filt)); renderGroupMembers(); return; }
   const rrgo = t.closest('[data-rrgo]'); if (rrgo) { RAU.gid = rrgo.getAttribute('data-rrgo'); RAU.sel = null; location.hash = '#analiz/izin'; return; }
+  const go = t.closest('[data-go]'); if (go && !t.closest('a,button')) { location.hash = go.getAttribute('data-go'); return; }
   const rug = t.closest('[data-rug]'); if (rug) { RAU.gid = rug.getAttribute('data-rug'); RAU.sel = null; renderRepRules(); return; }
   if (t.closest('[data-rrall]') || t.closest('[data-rrnone]')) { const on = !!t.closest('[data-rrall]'); RAU.sel = new Set(on ? teamMatchesOf(RAU.tkey).map(m => m.id) : []); renderRepRules(); return; }
   const rre = t.closest('[data-rre]'); if (rre) { const r = RR[+rre.getAttribute('data-rre')]; if (r) { RAU.gid = r.group_id; RAU.tkey = resolveRuleTeamKey(r); RAU.sel = null; renderRepRules(); window.scrollTo(0, 0); } return; }
@@ -4973,9 +5257,13 @@ document.addEventListener('change', async e => {
   }
   const gidm = $('main') && $('main').dataset.gid;
   if (t.hasAttribute('data-gm') && gidm) {
-    const uid = t.getAttribute('data-gm'), fo = parseInt(document.querySelector('[data-gf="' + uid + '"]').value, 10) || 0;
-    if (await setMember(gidm, uid, t.checked, fo)) toast(t.checked ? 'Gruba eklendi' : 'Gruptan çıkarıldı'); else t.checked = !t.checked;
-    if ($('gmN')) $('gmN').textContent = document.querySelectorAll('[data-gm]:checked').length + ' oyuncu';
+    const uid = t.getAttribute('data-gm'), fEl = document.querySelector('[data-gf="' + uid + '"]'), fo = parseInt(fEl ? fEl.value : '', 10) || 0;
+    if (await setMember(gidm, uid, t.checked, fo)) {
+      if (t.checked) GD_ST.G[uid] = { group_id: gidm, user_id: uid, forma: fo || null };
+      else delete GD_ST.G[uid];
+      renderGroupMembers();
+      toast(t.checked ? 'Gruba eklendi' : 'Gruptan çıkarıldı');
+    } else t.checked = !t.checked;
     return;
   }
   if (t.name === 'rrW') { RAU.mode = t.value; renderRepRules(); return; }
@@ -4985,13 +5273,19 @@ document.addEventListener('change', async e => {
     const uid = t.getAttribute('data-gc');
     const { error } = t.checked ? await sb.from('group_coaches').upsert({ group_id: gidm, user_id: uid }) : await sb.from('group_coaches').delete().eq('group_id', gidm).eq('user_id', uid);
     if (error) { toast('Kaydedilemedi: ' + errTR(error)); t.checked = !t.checked; return; }
+    if (t.checked) GD_ST.C.add(uid); else GD_ST.C.delete(uid);
+    const b = document.querySelector('[data-gcb="' + uid + '"]'); if (b) b.style.display = t.checked ? '' : 'none';
+    if ($('gcN')) $('gcN').textContent = GD_ST.C.size + ' ANTRENÖR';
+    gdUpdateCounters();
     toast(t.checked ? 'Antrenör bu gruba atandı' : 'Antrenörün bu gruptaki yetkisi kaldırıldı');
-    if ($('gcN')) $('gcN').textContent = document.querySelectorAll('[data-gc]:checked').length + ' antrenör';
     return;
   }
   if (t.hasAttribute('data-gf') && gidm) {
-    const uid = t.getAttribute('data-gf'), cb = document.querySelector('[data-gm="' + uid + '"]');
-    if (cb && cb.checked && await setMember(gidm, uid, true, parseInt(t.value, 10) || 0)) toast('Forma kaydedildi');
+    const uid = t.getAttribute('data-gf'), cb = document.querySelector('[data-gm="' + uid + '"]'), fo = parseInt(t.value, 10) || 0;
+    if (cb && cb.checked && await setMember(gidm, uid, true, fo)) {
+      if (GD_ST.G[uid]) GD_ST.G[uid].forma = fo || null;
+      toast('Forma kaydedildi');
+    }
     return;
   }
   if (t.hasAttribute('data-acc') && M) {
@@ -5014,10 +5308,13 @@ document.addEventListener('change', async e => {
 });
 document.addEventListener('input', e => {
   if (e.target && e.target.id === 'plSearch') { PL_ST.q = e.target.value; renderPlayersTable(); }
+  else if (e.target && e.target.id === 'gdSearch') { GD_ST.q = e.target.value; renderGroupMembers(); }
 });
 document.addEventListener('toggle', e => { if (e.target.id === 'adv') { PREF.adv = e.target.open; lsSet('mv_pref', PREF); } }, true);
 document.addEventListener('keydown', e => {
   if ($('dlg')) { if (e.key === 'Escape') closeDlg(); else if (e.key === 'Enter' && e.target.tagName !== 'TEXTAREA' && !$('dlg').classList.contains('sheetbg')) { e.preventDefault(); const b = document.querySelector('[data-dlg=ok]'); if (b && !b.disabled) b.click(); } return; }
+  if (e.key === 'Enter' && e.target && e.target.id === 'gNew') { e.preventDefault(); const b = document.querySelector('[data-act=newgroup]'); if (b) b.click(); return; }
+  if (e.key === 'Enter' && e.target && e.target.id === 'gName') { e.preventDefault(); const b = document.querySelector('[data-act=rengroup]'); if (b) b.click(); return; }
   if (!CV || /INPUT|SELECT|TEXTAREA|BUTTON/.test(e.target.tagName)) return;
   if (e.key === ' ') { e.preventDefault(); document.querySelector('[data-c=toggle]').click(); }
   else if (e.key === 'ArrowRight') { e.preventDefault(); playClip(CV.cur + 1); }
