@@ -1423,11 +1423,107 @@ table.pl-tbl tbody tr.pl-warn td{background:#FFFDF5}
 .gr-mgchk:hover{border-color:#94A3B8;background:#fff}
 .gr-mgchk.on{background:#ECFDF5;border-color:#A7F3D0;color:#047857}
 .gr-mgchk input{margin:0;accent-color:#059669}
+/* modern match header, tabs, clips & match report */
+.mh{position:relative;overflow:hidden;border-radius:18px;padding:16px 22px;margin-bottom:12px;background:linear-gradient(135deg,#0B1120 0%,#142038 56%,#1E293B 100%);color:#fff;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;box-shadow:0 18px 36px -22px rgba(11,17,32,.55)}
+.mh .t{font-size:20px;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.mh .t em{font-style:normal;background:#E11D48;color:#fff;padding:3px 11px;border-radius:9px;font-size:17px;margin:0 2px;white-space:nowrap;box-shadow:0 6px 14px rgba(225,29,72,.35)}
+.mh .s{color:#94A3B8;font-size:12.5px;margin-top:4px;font-weight:500}
+.mh .sets{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap;align-items:center}
+.mh .sets span{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.15);padding:4px 10px;font-size:12px;font-weight:700;border-radius:8px;color:#E2E8F0}
+.mh .sets span.w{background:rgba(16,185,129,.18);border-color:rgba(52,211,153,.35);color:#6EE7B7}
+.mh .sets span.l{background:rgba(244,63,94,.18);border-color:rgba(251,113,133,.35);color:#FDA4AF}
+.mt{display:flex;gap:6px;background:#fff;border:1px solid #E2E8F0;border-radius:13px;padding:6px;margin-bottom:14px;overflow-x:auto;box-shadow:0 8px 20px -16px rgba(15,23,42,.14)}
+.mt a{padding:8px 15px;font-weight:700;font-size:13px;color:#475569;text-decoration:none;white-space:nowrap;border-radius:9px;transition:all .15s}
+.mt a:hover{background:#F1F5F9;color:#0F172A}
+.mt a.on{background:#0F172A;color:#fff}
+.vbox{border-radius:16px 16px 0 0;overflow:hidden;border:1px solid #1E293B;border-bottom:0}
+.now{background:#111B2E;border-left:1px solid #1E293B;border-right:1px solid #1E293B;padding:10px 14px}
+.now .a{border-radius:7px;font-size:15px}
+.ctl{border-radius:0 0 16px 16px;border:1px solid #E2E8F0;border-top:0;box-shadow:0 12px 26px -18px rgba(15,23,42,.22);padding:11px 14px}
+.cb{border-radius:8px;border:1px solid #DCE4F0;background:#F8FAFC;color:#0F172A;transition:all .14s}
+.cb:hover{background:#EFF6FF;border-color:#93C5FD}
+.cb.big{background:#E11D48;border-color:#E11D48;color:#fff}
+.cb.big:hover{background:#BE123C;border-color:#BE123C}
+.cb.rt.on{background:#0F172A;border-color:#0F172A;color:#fff}
+.side{border-radius:16px;border:1px solid #E2E8F0;overflow:hidden;box-shadow:0 12px 26px -18px rgba(15,23,42,.18)}
+.fl{padding:12px 14px;background:#fff;border-bottom:1px solid #E2E8F0}
+.fl select{border-radius:9px;border:1px solid #DCE4F0;background:#F8FAFC;font-size:13.5px;padding:8px 10px}
+.fl .chip{border-radius:99px;padding:4px 10px;font-size:12px;font-weight:600;border-color:#DCE4F0}
+.fl .chip.on{background:#0F172A;border-color:#0F172A}
+.lh{background:#F8FAFC;border-bottom:1px solid #E2E8F0;padding:9px 14px;font-weight:600}
+.it{padding:9px 12px;transition:background .12s}
+.it:hover{background:#F8FAFC}
+.it.on{background:#FEF2F4;box-shadow:inset 4px 0 0 #E11D48}
+.dvr{border-radius:16px;border:1px solid #E2E8F0;padding:18px 20px;box-shadow:0 12px 28px -20px rgba(15,23,42,.18)}
+.mr-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0 14px;font-family:"Inter","Segoe UI",-apple-system,BlinkMacSystemFont,sans-serif}
+.mr-k{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:10px 13px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mr-k span{display:block;font-size:9.5px;font-weight:800;letter-spacing:.05em;color:#64748B}
+.mr-k b{font-size:17px;font-weight:800;color:#0F172A}
+.mr-k b small{font-size:11px;font-weight:600;color:#64748B;margin-left:3px}
+.mr-kd{padding:3px 8px;border-radius:99px;font-size:10.5px;font-weight:800;white-space:nowrap}
+.mr-kd.g{background:#ECFDF5;border:1px solid #A7F3D0;color:#047857}
+.mr-kd.r{background:#FEF2F4;border:1px solid #F9CFD7;color:#C8102E}
+.mr-kd.b{background:#EFF6FF;border:1px solid #BFDBFE;color:#1D4ED8}
+/* odevler & odev detayi */
+.od-pb{height:7px;border-radius:99px;background:#E6ECF4;overflow:hidden;width:108px;display:inline-block;vertical-align:middle}
+.od-pb i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#10B981,#059669)}
+.od-pb.b i{background:linear-gradient(90deg,#2563EB,#60A5FA)}
+.od-pb.r i{background:linear-gradient(90deg,#E11D48,#FB7185)}
+.od-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+.od-card{background:#fff;border:1px solid #E2E8F0;border-left:4px solid #E11D48;border-radius:14px;padding:15px 16px;cursor:pointer;display:flex;flex-direction:column;gap:8px;box-shadow:0 10px 24px -18px rgba(15,23,42,.18);transition:transform .14s,box-shadow .14s}
+.od-card:hover{transform:translateY(-2px);box-shadow:0 16px 32px -18px rgba(15,23,42,.26)}
+.od-card.ing{border-left-color:#F59E0B}
+.od-card.fin{border-left-color:#10B981;background:#FAFDFC}
+.od-ctop{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.od-ctop b{font-size:14.5px;font-weight:800;color:#0F172A;line-height:1.3}
+.od-cmeta{font-size:12px;color:#64748B;font-weight:500}
+.od-cnote{padding:8px 11px;border-radius:9px;background:#F8FAFC;border-left:3px solid #94A3B8;font-size:12px;color:#334155;line-height:1.45}
+.od-cft{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:6px;border-top:1px solid #EEF2F7}
+.od-note{padding:11px 15px;border-radius:12px;background:#FFFBEB;border:1px solid #FDE68A;border-left:4px solid #F59E0B;color:#78350F;font-size:13px;margin-bottom:12px;line-height:1.5}
+.od-bdg{display:inline-flex;align-items:center;padding:2px 8px;border-radius:99px;font-size:10.5px;font-weight:800;white-space:nowrap}
+.od-bdg.g{background:#ECFDF5;border:1px solid #A7F3D0;color:#047857}
+.od-bdg.b{background:#EFF6FF;border:1px solid #BFDBFE;color:#1D4ED8}
+.od-bdg.y{background:#FFFBEB;border:1px solid #FDE68A;color:#B45309}
+.od-bdg.r{background:#FEF2F4;border:1px solid #F9CFD7;color:#C8102E}
+.od-bdg.s{background:#F1F5F9;border:1px solid #DCE4F0;color:#475569}
+/* rapor izinleri 2-col */
+.rr-grid{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(320px,1fr);gap:16px;align-items:start}
+.rr-rcard{border:1px solid #E2E8F0;border-radius:13px;padding:12px 14px;background:#fff;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;transition:border-color .14s}
+.rr-rcard:last-child{margin-bottom:0}
+.rr-rcard.hi{border-color:#F9CFD7;background:#FEF2F4}
+.rr-rcard b{display:block;font-size:13.5px;font-weight:800;color:#0F172A;margin:4px 0 2px}
+/* mac ici izinler & video */
+.ac-grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;align-items:stretch}
+.ac-ytw{display:flex;gap:14px;align-items:center;margin-bottom:10px}
+.ac-ytth{width:158px;height:90px;border-radius:11px;background:#0F172A center/cover no-repeat;position:relative;display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0;border:1px solid #334155;overflow:hidden}
+.ac-ytth::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,23,42,.12),rgba(15,23,42,.5))}
+.ac-ytth i{position:relative;z-index:2;width:36px;height:36px;border-radius:99px;background:#E11D48;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:14px;box-shadow:0 8px 18px rgba(225,29,72,.5)}
+.ac-ytin{flex:1;min-width:0}
+.ac-mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:9px;margin-top:10px}
+.ac-mgc{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:11px;border:1.5px solid #DCE4F0;background:#F8FAFC;cursor:pointer;transition:all .14s}
+.ac-mgc:hover{border-color:#94A3B8;background:#fff}
+.ac-mgc.on{border-color:#10B981;background:#ECFDF5}
+.ac-mgc b{display:block;font-size:13px;color:#0F172A}
+.ac-mgc small{font-size:11px;color:#64748B}
+.ac-mgc input{width:18px;height:18px;margin:0;accent-color:#059669;flex-shrink:0}
+.ac-danger{border:1px solid #FECDD3;background:#FFF5F6;border-radius:14px;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:16px}
+.ac-danger b{color:#9F1239;font-size:13.5px;display:block}
+.ac-danger span{color:#9F1239;opacity:.85;font-size:12px}
+.ac-fsel{height:34px;padding:4px 8px;border:1px solid #DCE4F0;border-radius:8px;background:#F8FAFC;font-size:12.5px;font-weight:600;color:#0F172A;max-width:220px}
+@media (max-width:1020px){
+  .rr-grid,.ac-grid2{grid-template-columns:1fr}
+  .mr-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .ac-ytw{flex-direction:column;align-items:stretch}
+  .ac-ytth{width:100%;height:140px}
+  .mr-kpis{grid-template-columns:1fr}
+}
 @media print{
   @page{size:A4 portrait;margin:6mm}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   body{background:#fff}
-  .top,.mh,.mt,.noprint,#toast,.bn,#bkbar,.chips,.anm,#tip,.hero-add,.mini-hero,.an-panel,.sr-hint,.rk-ctrl{display:none!important}
+  .top,.mh,.mt,.noprint,#toast,.bn,#bkbar,.chips,.anm,#tip,.hero-add,.mini-hero,.an-panel,.sr-hint,.rk-ctrl,.mr-kpis{display:none!important}
   .rk-sec{box-shadow:none;border-radius:10px;padding:10px 12px;margin-bottom:8px;break-inside:avoid}
   .rk-agr{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
   .rk-rotgrid,.rk-setgrid,.rk-srvgrid,.rk-recgrid{grid-template-columns:1fr;gap:8px}
@@ -3063,8 +3159,14 @@ async function viewMatch(id, tab, arg) {
   if ((tab === 'izin' && !isAdmin()) || (tab === 'karsilama' && !isCoach())) tab = 'klip';
   const d = M.d, r = M.row;
   const tabs = [['klip', 'Klipler'], ['rapor', 'Maç Raporu']].concat(isCoach() ? [['karsilama', 'Karşılama Analizi']] : [], isAdmin() ? [['izin', 'İzinler ve video']] : []);
+  const setPills = d.sets.map((s, i) => {
+    const q = s.split('-').map(Number);
+    const myP = M.side === '*' ? q[0] : q[1], opP = M.side === '*' ? q[1] : q[0];
+    const cls = (q.length === 2 && !isNaN(myP) && !isNaN(opP)) ? (myP > opP ? ' class="w"' : myP < opP ? ' class="l"' : '') : '';
+    return '<span' + cls + '>' + (i + 1) + '. set ' + esc(s.replace('-', '–')) + '</span>';
+  }).join('');
   $('main').innerHTML = '<div class="mh"><div><div class="t">' + esc(d.home.name) + '<em>' + d.home.sets + '–' + d.away.sets + '</em>' + esc(d.away.name) + '</div>' +
-    '<div class="s">' + esc(fdate(r.match_date)) + '  •  ' + esc(r.title) + '</div></div><div class="sets">' + d.sets.map((s, i) => '<span>' + (i + 1) + '. set ' + esc(s.replace('-', '–')) + '</span>').join('') + '</div></div>' +
+    '<div class="s">' + esc(fdate(r.match_date)) + '  •  ' + esc(r.title) + (d.sets.length ? '  •  ' + d.sets.length + ' Set' : '') + '</div></div><div class="sets">' + setPills + '</div></div>' +
     '<div class="mt">' + tabs.map(t => '<a href="#mac/' + id + '/' + t[0] + '" class="' + (t[0] === tab ? 'on' : '') + '">' + t[1] + '</a>').join('') + '</div><div id="tb"></div>';
   logAct(tab === 'rapor' ? 'report' : 'match', { match_id: id });
   if (tab === 'rapor') $('tb').innerHTML = reportHTML(M);
@@ -3196,7 +3298,22 @@ function reportHTML(M) {
   const ns = r.sets.length, L = M.side, Rt = L === '*' ? 'a' : '*';
   const d = (r.date || '').split('/'), date = d.length === 3 ? d[1].padStart(2, '0') + '.' + d[0].padStart(2, '0') + '.' + d[2] : r.date;
   const totMin = r.sets.reduce((a, s) => a + s.min, 0), tp = t => r.sets.reduce((a, s) => a + (parseInt(s.score.split('-')[t === '*' ? 0 : 1], 10) || 0), 0);
-  return '<div class="dvr" id="dvr"><div class="noprint" style="text-align:right;margin-bottom:8px"><button class="btn sm" data-act="printrep">Yazdır / PDF</button></div>' +
+  const myT = r.TT[L], opT = r.TT[Rt];
+  const pNum = (a, b) => b ? Math.round(a / b * 100) : 0;
+  const myAtk = pNum(myT.A[3], myT.A[0]), opAtk = pNum(opT.A[3], opT.A[0]), dAtk = myAtk - opAtk;
+  const myRec = pNum(myT.R[2], myT.R[0]), opRec = pNum(opT.R[2], opT.R[0]), dRec = myRec - opRec;
+  const myAB = myT.S[2] + myT.B, opAB = opT.S[2] + opT.B, dAB = myAB - opAB;
+  const mySO = pNum(myT.pts - myT.bp, myT.R[0]), myBP = pNum(myT.bp, myT.S[0]);
+  const mrKpis = '<div class="mr-kpis noprint">' +
+    '<div class="mr-k"><div><span>ATAK SAYI %</span><b>%' + myAtk + '<small>vs %' + opAtk + '</small></b></div><span class="mr-kd ' + (dAtk >= 0 ? 'g' : 'r') + '">' + (dAtk >= 0 ? '+%' : '-%') + Math.abs(dAtk) + '</span></div>' +
+    '<div class="mr-k"><div><span>KARŞILAMA POZ %</span><b>%' + myRec + '<small>vs %' + opRec + '</small></b></div><span class="mr-kd ' + (dRec >= 0 ? 'g' : 'r') + '">' + (dRec >= 0 ? '+%' : '-%') + Math.abs(dRec) + '</span></div>' +
+    '<div class="mr-k"><div><span>ACE / BLOK</span><b>' + myT.S[2] + ' / ' + myT.B + '<small>vs ' + opT.S[2] + ' / ' + opT.B + '</small></b></div><span class="mr-kd ' + (dAB >= 0 ? 'b' : 'r') + '">' + (dAB >= 0 ? '+' : '') + dAB + ' SAYI</span></div>' +
+    '<div class="mr-k"><div><span>SIDE-OUT / BP</span><b>%' + mySO + ' / %' + myBP + '</b></div><span class="mr-kd ' + (myT.pts >= opT.pts ? 'g' : 'r') + '">' + myT.pts + ' – ' + opT.pts + '</span></div>' +
+  '</div>';
+  return '<div class="dvr" id="dvr"><div class="noprint" style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap">' +
+    '<span class="rk-pill" style="background:#EFF6FF;border-color:#BFDBFE;color:#1D4ED8">' + esc(r.T[L].name) + ' · RESMİ MAÇ İSTATİSTİK RAPORU</span>' +
+    '<button type="button" class="sr-btn-p" data-act="printrep"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7" rx="1"/></svg>Yazdır / PDF</button></div>' +
+    mrKpis +
     '<div class="dvh"><div class="dvl"><div class="lg">' + esc(r.league) + ' ' + esc(r.season) + '</div><div class="ph">' + esc(r.phase) + '</div><div class="ti">Maç Raporu</div>' +
     '<table class="inf"><tr><td>Tarih</td><td><b>' + esc(date) + '</b></td><td>Şehir</td><td><b>' + esc(r.city || '–') + '</b></td></tr><tr><td>Saat</td><td><b>' + esc((r.time || '').slice(0, 5).replace('.', ':')) + '</b></td><td>Salon</td><td><b>' + esc(r.hall || '–') + '</b></td></tr>' +
     (r.referees ? '<tr><td>Hakemler</td><td colspan="3"><b>' + esc(r.referees) + '</b></td></tr>' : '') + '</table></div>' +
@@ -3218,40 +3335,122 @@ function guessForma(name, roster) {
   Object.keys(roster).forEach(f => { const b = norm(roster[f]).split(' '); const sc = a.filter(w => b.indexOf(w) >= 0).length; if (sc > bs) { bs = sc; best = +f; } });
   return bs >= Math.min(2, a.length) ? best : 0;
 }
+let AC_ST = { M: null, players: [], A: {}, GMB: {}, GMBG: {}, roster: {}, q: '', filt: 'all' };
+function acTotalCount() { return new Set(Object.keys(AC_ST.A).concat(Object.keys(AC_ST.GMB))).size; }
+function acTableHTML() {
+  const { players, A, GMB, GMBG, roster } = AC_ST;
+  if (!players.length) return '<div class="empty">Onaylı oyuncu yok. Oyuncular kayıt olup sen "Oyuncular" sayfasından onayladığında burada listelenir.</div>';
+  const q = norm(AC_ST.q || ''), qRaw = (AC_ST.q || '').trim().toLocaleLowerCase('tr-TR');
+  const opts = (sel) => '<option value="0">— forma seç —</option>' + Object.keys(roster).map(Number).sort((a, b) => a - b).map(f => '<option value="' + f + '"' + (f === sel ? ' selected' : '') + '>#' + f + '  ' + esc(roster[f]) + '</option>').join('');
+  const list = players.filter(p => {
+    const a = A[p.id], gmb = GMB[p.id];
+    if (AC_ST.filt === 'grp' && !gmb) return false;
+    if (AC_ST.filt === 'spc' && !(a && !gmb)) return false;
+    if (AC_ST.filt === 'no' && (a || gmb)) return false;
+    if (qRaw) {
+      const nm = fmtPersonName(p.full_name, p.email);
+      const fo = a ? (a.forma || '') : gmb ? (gmb.forma || '') : (guessForma(p.full_name, roster) || '');
+      const hay = norm(nm) + ' ' + fo;
+      const mail = String(p.email || '').toLocaleLowerCase('tr-TR');
+      if ((!q || hay.indexOf(q) < 0) && mail.indexOf(qRaw) < 0 && ('#' + fo).indexOf(qRaw) < 0) return false;
+    }
+    return true;
+  }).slice().sort((a, b) => {
+    const ar = (GMB[a.id] || A[a.id]) ? 0 : 1, br = (GMB[b.id] || A[b.id]) ? 0 : 1;
+    return (ar - br) || fmtPersonName(a.full_name, a.email).localeCompare(fmtPersonName(b.full_name, b.email), 'tr');
+  });
+  if (!list.length) return '<div class="empty">Bu filtreye uyan oyuncu bulunamadı. <button type="button" class="pl-btn" style="margin-left:8px" data-acf="all">Tümünü göster</button></div>';
+  const rows = list.map(p => {
+    const a = A[p.id], gmb = GMB[p.id], nm = fmtPersonName(p.full_name, p.email);
+    const f = a ? (a.forma || 0) : guessForma(p.full_name, roster);
+    if (gmb && !a) {
+      const gNames = (GMBG[p.id] || []).map(x => gName(x)).filter(Boolean);
+      return '<tr><td style="text-align:center;width:62px"><span class="od-bdg g" title="Grup üyesi">✓</span></td>' +
+        '<td><div class="pl-u"><span class="pl-av" style="' + plAvatarStyle(p) + '">' + esc(initialsOf(nm)) + '</span><div class="pl-ui"><span class="pl-un">' + esc(nm) + '</span><span class="pl-um">' + esc(p.email || '') + '</span></div></div></td>' +
+        '<td><span class="od-bdg g">Grup Üyesi' + (gNames.length ? ' · ' + esc(gNames.join(' · ')) : '') + '</span></td>' +
+        '<td class="r">' + (gmb.forma ? '<b>#' + gmb.forma + '</b> ' + esc(roster[gmb.forma] || '') : '<span class="mut">grupta forma girilmemiş</span>') + ' <span class="mut" style="font-size:11px">(gruptan)</span></td></tr>';
+    }
+    return '<tr class="' + (a ? '' : 'pl-out') + '"><td style="text-align:center;width:62px"><input type="checkbox" class="sw" data-acc="' + p.id + '"' + (a ? ' checked' : '') + '></td>' +
+      '<td><div class="pl-u"><span class="pl-av" style="' + plAvatarStyle(p) + '">' + esc(initialsOf(nm)) + '</span><div class="pl-ui"><span class="pl-un">' + esc(nm) + '</span><span class="pl-um">' + esc(p.email || '') + '</span></div></div></td>' +
+      '<td>' + (a ? '<span class="od-bdg b">Özel Maç İzni</span>' : '<span class="od-bdg s">Erişim Yok</span>') + '</td>' +
+      '<td class="r"><div style="display:inline-flex;align-items:center;gap:6px;justify-content:flex-end">' + (!a && f ? '<span class="gr-guess">tahmin</span>' : '') + '<select class="ac-fsel" data-fo="' + p.id + '">' + opts(f) + '</select></div></td></tr>';
+  }).join('');
+  return '<div class="rk-tscroll"><table class="pl-tbl acc" style="min-width:620px"><thead><tr>' +
+    '<th style="text-align:center;width:62px" class="ac-r">ERİŞİM</th><th class="ac-b">OYUNCU (İSİM SOYİSİM)</th><th class="ac-g">ERİŞİM KAYNAĞI</th><th class="r ac-a" style="width:240px">BU MAÇTAKİ FORMASI</th></tr></thead><tbody>' +
+    rows + '</tbody></table></div>';
+}
+function renderAccessTable() {
+  const el = $('acBody'); if (el) el.innerHTML = acTableHTML();
+  if ($('accN')) $('accN').textContent = acTotalCount() + ' OYUNCU ERİŞİMLİ';
+  const ps = AC_ST.players || [], nAll = ps.length, nGrp = ps.filter(p => !!AC_ST.GMB[p.id]).length;
+  const nSpc = ps.filter(p => !!AC_ST.A[p.id] && !AC_ST.GMB[p.id]).length, nNo = nAll - nGrp - nSpc;
+  if ($('acfAll')) $('acfAll').textContent = nAll;
+  if ($('acfGrp')) $('acfGrp').textContent = nGrp;
+  if ($('acfSpc')) $('acfSpc').textContent = nSpc;
+  if ($('acfNo')) $('acfNo').textContent = nNo;
+}
 async function viewAccess(M) {
   const tb = $('tb'); tb.innerHTML = '<div class="empty">Yükleniyor…</div>';
   await loadGroups();
   await loadMatchGroups();
   const gids = matchGroupIds(M.row), gid = M.row.group_id || '';
-  const [{ data: ps, error: e1 }, { data: acc, error: e2 }, { data: gm }] = await Promise.all([
+  const [{ data: ps, error: e1 }, { data: acc, error: e2 }, { data: gm }, { data: gmAll }] = await Promise.all([
     sb.from('profiles').select('id,full_name,email,role,approved').eq('approved', true).order('full_name', { ascending: true }),
     sb.from('match_access').select('*').eq('match_id', M.row.id),
-    gids.length ? sb.from('group_members').select('*').in('group_id', gids) : Promise.resolve({ data: [] })]);
+    gids.length ? sb.from('group_members').select('*').in('group_id', gids) : Promise.resolve({ data: [] }),
+    GR_OK ? sb.from('group_members').select('group_id,user_id').then(r => r, () => ({ data: [] })) : Promise.resolve({ data: [] })
+  ]);
   if (e1 || e2) { tb.innerHTML = '<div class="card">Hata: ' + esc(errTR(e1 || e2)) + '</div>'; return; }
   const A = {}; (acc || []).forEach(a => { A[a.user_id] = a; });
-  const GMB = {}; (gm || []).forEach(x => { if (!GMB[x.user_id] || (!GMB[x.user_id].forma && x.forma)) GMB[x.user_id] = x; });
+  const GMB = {}, GMBG = {};
+  (gm || []).forEach(x => {
+    if (!GMB[x.user_id] || (!GMB[x.user_id].forma && x.forma)) GMB[x.user_id] = x;
+    (GMBG[x.user_id] = GMBG[x.user_id] || []).push(x.group_id);
+  });
+  const GCNT = {}; (gmAll || []).forEach(x => { GCNT[x.group_id] = (GCNT[x.group_id] || 0) + 1; });
   const roster = M.d.pl[M.side], players = ps.filter(p => p.role === 'player');
-  const opts = (sel) => '<option value="0">— forma seç —</option>' + Object.keys(roster).map(Number).sort((a, b) => a - b).map(f => '<option value="' + f + '"' + (f === sel ? ' selected' : '') + '>#' + f + '  ' + esc(roster[f]) + '</option>').join('');
+  AC_ST = { M, players, A, GMB, GMBG, roster, q: '', filt: 'all' };
+
+  const yt = M.row.youtube_id ? encodeURIComponent(M.row.youtube_id) : '';
+  const vidCard = '<div class="gr-scard"><div class="gr-shd"><b>01 · VİDEO &amp; SENKRONİZASYON</b><span class="bg" style="' + (yt ? 'background:#ECFDF5;color:#047857' : '') + '">' + (yt ? 'VİDEO BAĞLI' : 'VİDEO YOK') + '</span></div><div class="gr-sbd">' +
+    '<div class="ac-ytw"><div class="ac-ytth" id="acYtTh"' + (yt ? ' style="background-image:url(https://i.ytimg.com/vi/' + yt + '/mqdefault.jpg)"' : '') + '><i>▶</i></div>' +
+      '<div class="ac-ytin"><label class="f" for="aYt" style="margin-top:0">YOUTUBE LİNKİ</label>' +
+        '<input type="url" id="aYt" value="' + (M.row.youtube_id ? 'https://youtu.be/' + esc(M.row.youtube_id) : '') + '" placeholder="https://youtu.be/..." style="height:38px;border-radius:9px;margin-bottom:8px">' +
+        '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><button type="button" class="pl-btn dk" data-act="saveyt">Linki Kaydet</button>' +
+          '<span class="od-bdg b">Kaydırma: ' + ((M.row.offset_sec || 0) > 0 ? '+' : '') + (M.row.offset_sec || 0).toFixed(1) + ' sn</span></div></div></div>' +
+    '<div class="mut" style="font-size:12px">Video kaydırması (± saniye) <b>Klipler</b> sekmesinde ayarlanır ve herkes için kaydedilir.</div></div></div>';
+
   const grpCard = GR_OK ? (MG_OK
-    ? '<div class="card"><h2>Gruplar</h2><div class="mut">Bu maçı hangi gruplarda göstermek istiyorsan işaretle. İşaretli grupların bütün üyeleri maçı otomatik görür.</div>' +
-      (GR.length ? '<div class="gr-mglist">' + GR.map(g => { const on = matchInGroup(M.row, g.id); return '<label class="gr-mgchk' + (on ? ' on' : '') + '"><input type="checkbox" data-amg="' + g.id + '"' + (on ? ' checked' : '') + '><span>' + esc(g.name) + '</span></label>'; }).join('') + '</div>' : '<div class="mut" style="margin-top:6px">Henüz grup yok. <a href="#gruplar">Gruplar</a> sayfasından oluşturabilirsin.</div>') +
-      '<div class="mut" style="margin-top:8px">' + (gids.length ? 'Seçili ' + gids.length + ' gruptan toplam ' + Object.keys(GMB).length + ' üye bu maçı otomatik görüyor.' : 'Hiçbir grup işaretli değil; sadece aşağıda tek tek seçtiğin oyuncular görür.') + '</div></div>'
-    : '<div class="card"><h2>Grup</h2><div class="row"><div><label class="f" for="aGroup">BU MAÇ HANGİ GRUBUN?</label><select class="in" id="aGroup">' + (isAdmin() ? '<option value="">— grup yok —</option>' : '') +
-      GR.map(g => '<option value="' + g.id + '"' + (g.id === gid ? ' selected' : '') + '>' + esc(g.name) + '</option>').join('') + '</select></div></div>' +
-      '<div class="mut" style="margin-top:6px">' + (gid ? 'Bu grubun ' + Object.keys(GMB).length + ' üyesi maçı otomatik görür. Gruba üye eklemek için <a href="#grup/' + gid + '">grup sayfasına</a> git.' : 'Grup seçersen o grubun bütün üyeleri maçı otomatik görür.') + '</div></div>') : '';
-  tb.innerHTML = '<div class="card"><h2>Video</h2><div class="row"><div><label class="f" for="aYt">YOUTUBE LİNKİ</label><input type="url" id="aYt" value="' + (M.row.youtube_id ? 'https://youtu.be/' + esc(M.row.youtube_id) : '') + '" placeholder="https://youtu.be/..."></div>' +
-    '<button class="btn" data-act="saveyt">Kaydet</button></div><div class="mut" style="margin-top:6px">Video kaydırması (± saniye) Klipler sekmesinde ayarlanır ve herkes için kaydedilir. Şu an: ' + (M.row.offset_sec || 0).toFixed(1) + ' s</div></div>' +
-    grpCard +
-    '<div class="card"><h2>Bu maçı kimler görebilir?<span id="accN">' + new Set(Object.keys(A).concat(Object.keys(GMB))).size + ' oyuncu</span></h2>' +
-    (players.length ? '<div class="row" style="margin-bottom:8px"><div class="mut">Kutuyu işaretleyince oyuncu maçı görür. Forma numarası, oyuncunun kendi kliplerinin ve rapordaki satırının otomatik seçilmesi içindir.</div>' +
-      '<button class="btn sm ghost" data-act="allacc">Hepsini işaretle</button></div><div class="scroll"><table class="t acc"><tr><th style="width:40px">Görür</th><th>Oyuncu</th><th>Bu maçtaki forması</th></tr>' +
-      players.map(p => { const a = A[p.id], gmb = GMB[p.id]; const f = a ? (a.forma || 0) : guessForma(p.full_name, roster);
-        if (gmb && !a) return '<tr><td><span class="g" title="Grup üyesi">✓</span></td><td><b>' + esc(fmtPersonName(p.full_name, p.email)) + '</b><div class="mut">' + esc(p.email) + '  •  grup üyesi</div></td>' +
-          '<td>' + (gmb.forma ? '#' + gmb.forma + '  ' + esc(roster[gmb.forma] || '') : '<span class="mut">grupta forma girilmemiş</span>') + ' <span class="mut">(grup)</span></td></tr>';
-        return '<tr><td><input type="checkbox" class="sw" data-acc="' + p.id + '"' + (a ? ' checked' : '') + '></td><td><b>' + esc(fmtPersonName(p.full_name, p.email)) + '</b><div class="mut">' + esc(p.email) + '</div></td>' +
-          '<td><select data-fo="' + p.id + '">' + opts(f) + '</select>' + (!a && f ? ' <span class="mut">tahmin</span>' : '') + '</td></tr>'; }).join('') + '</table></div>'
-      : '<div class="empty">Onaylı oyuncu yok. Oyuncular kayıt olup sen "Oyuncular" sayfasından onayladığında burada listelenir.</div>') + '</div>' +
-    '<div class="card"><h2>Maçı sil</h2><div class="row"><div class="mut">Maç, izinler ve rapor silinir. YouTube videosu silinmez.</div><button class="btn sm ghost" data-act="delmatch">Maçı sil</button></div></div>';
+    ? '<div class="gr-scard"><div class="gr-shd bl"><b>02 · BAĞLI GRUPLAR (ÇOKLU GRUP)</b><span class="bg bl">' + gids.length + ' GRUP · ' + Object.keys(GMB).length + ' ÜYE</span></div><div class="gr-sbd">' +
+      '<div class="mut" style="font-size:12px">İşaretli grupların tüm üyeleri ve grup antrenörleri bu maçı otomatik görür.</div>' +
+      (GR.length ? '<div class="ac-mgrid">' + GR.map(g => {
+        const on = matchInGroup(M.row, g.id), cn = GCNT[g.id] || 0;
+        return '<label class="ac-mgc' + (on ? ' on' : '') + '"><div><b>' + esc(g.name) + '</b><small>' + cn + ' oyuncu' + (on ? ' · otomatik açık' : '') + '</small></div><input type="checkbox" data-amg="' + g.id + '"' + (on ? ' checked' : '') + '></label>';
+      }).join('') + '</div>' : '<div class="mut" style="margin-top:8px">Henüz grup yok. <a href="#gruplar">Gruplar</a> sayfasından oluşturabilirsin.</div>') +
+      '</div></div>'
+    : '<div class="gr-scard"><div class="gr-shd bl"><b>02 · GRUP BAĞLANTISI</b><span class="bg bl">' + (gid ? Object.keys(GMB).length + ' ÜYE' : 'GRUPSUZ') + '</span></div><div class="gr-sbd">' +
+      '<label class="f" for="aGroup" style="margin-top:0">BU MAÇ HANGİ GRUBUN?</label><select class="in" id="aGroup" style="border-radius:9px">' + (isAdmin() ? '<option value="">— grup yok —</option>' : '') +
+      GR.map(g => '<option value="' + g.id + '"' + (g.id === gid ? ' selected' : '') + '>' + esc(g.name) + '</option>').join('') + '</select>' +
+      '<div class="mut" style="margin-top:8px;font-size:12px">' + (gid ? 'Bu grubun ' + Object.keys(GMB).length + ' üyesi maçı otomatik görür. <a href="#grup/' + gid + '">Gruba git →</a>' : 'Grup seçersen o grubun bütün üyeleri maçı otomatik görür.') + '</div></div></div>') : '';
+
+  const nAll = players.length, nGrp = players.filter(p => !!GMB[p.id]).length;
+  const nSpc = players.filter(p => !!A[p.id] && !GMB[p.id]).length, nNo = nAll - nGrp - nSpc;
+
+  tb.innerHTML = '<div class="ac-grid2">' + vidCard + grpCard + '</div>' +
+    '<div class="rk-sec" style="margin-bottom:0"><div class="rk-hd"><div class="rk-hdl"><span class="rk-num">03</span><h2>Bu Maçı Kimler Görebilir?</h2>' +
+      '<span class="rk-pill" id="accN" style="background:#ECFDF5;border-color:#A7F3D0;color:#047857">' + acTotalCount() + ' OYUNCU ERİŞİMLİ</span></div>' +
+      (players.length ? '<button type="button" class="pl-btn" style="background:#ECFDF5;border-color:#A7F3D0;color:#047857" data-act="allacc">✓ Hepsini İşaretle</button>' : '') + '</div>' +
+      (players.length ? '<div class="gr-mbar"><div class="pl-sbox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>' +
+        '<input type="text" id="acSearch" value="" placeholder="Oyuncu adı, e-posta veya forma ara…" autocomplete="off"></div>' +
+        '<div class="pl-rseg" role="tablist">' +
+          '<button type="button" data-acf="all" class="on">Tümü<small id="acfAll">' + nAll + '</small></button>' +
+          '<button type="button" data-acf="grp">Grup Üyesi<small id="acfGrp">' + nGrp + '</small></button>' +
+          '<button type="button" data-acf="spc">Özel İzin<small id="acfSpc">' + nSpc + '</small></button>' +
+          '<button type="button" data-acf="no">Görmeyenler<small id="acfNo">' + nNo + '</small></button>' +
+        '</div></div>' : '') +
+      '<div id="acBody">' + acTableHTML() + '</div></div>' +
+    '<div class="ac-danger"><div><b>Maçı Sil</b><span>Maç kaydı, grup bağlantıları, izinler ve rapor kalıcı olarak silinir. YouTube videosu silinmez.</span></div>' +
+      '<button type="button" class="pl-btn pri" data-act="delmatch">Maçı Kalıcı Olarak Sil</button></div>';
   tb.dataset.mid = M.row.id;
 }
 async function setAccess(M, uid, on, forma) {
@@ -3923,6 +4122,92 @@ async function countOdev() {
 }
 function updOdevBadge() { document.querySelectorAll('.obadge').forEach(b => { b.textContent = ODEV_N; b.style.display = ODEV_N ? '' : 'none'; }); }
 const fdt = iso => { const d = new Date(iso); return isNaN(d) ? '' : pad2(d.getDate()) + '.' + pad2(d.getMonth() + 1) + '.' + d.getFullYear(); };
+let OD_ST = { as: [], GMS: {}, PR: {}, q: '', grp: '', st: 'all' };
+function odCalcStats(a) {
+  const tg = a.targets && a.targets.length ? a.targets : (OD_ST.GMS[a.group_id] || []);
+  const n = (a.items || []).length;
+  const fin = tg.filter(u => (OD_ST.PR[a.id + '|' + u] || 0) >= n && n).length;
+  const st = tg.filter(u => OD_ST.PR[a.id + '|' + u]).length;
+  const pctV = tg.length ? Math.round(fin / tg.length * 100) : 0;
+  return { tg, n, fin, st, pctV, done: tg.length > 0 && fin >= tg.length };
+}
+function odTableHTML() {
+  const q = norm(OD_ST.q || ''), qRaw = (OD_ST.q || '').trim().toLocaleLowerCase('tr-TR');
+  const list = (OD_ST.as || []).filter(a => {
+    if (OD_ST.grp && a.group_id !== OD_ST.grp) return false;
+    const s = odCalcStats(a);
+    if (OD_ST.st === 'ing' && s.done) return false;
+    if (OD_ST.st === 'fin' && !s.done) return false;
+    if (qRaw) {
+      const hay = norm((a.title || '') + ' ' + (a.note || '') + ' ' + gName(a.group_id));
+      if ((!q || hay.indexOf(q) < 0) && fdt(a.created_at).indexOf(qRaw) < 0) return false;
+    }
+    return true;
+  });
+  if (!OD_ST.as.length) return '<div class="empty">Henüz gönderilmiş ödev yok. Maç Klipleri ekranında kliplerin yanındaki <b>+</b> düğmesiyle ilk ödevi oluşturabilirsin.</div>';
+  if (!list.length) return '<div class="empty">Bu filtreye uyan ödev bulunamadı. <button type="button" class="pl-btn" style="margin-left:8px" data-odst="all" data-odg="">Tümünü göster</button></div>';
+  const rows = list.map(a => {
+    const s = odCalcStats(a);
+    const pbCls = s.pctV >= 80 ? '' : s.pctV >= 40 ? ' b' : ' r';
+    const grpN = gName(a.group_id) || 'Grup';
+    return '<tr class="click" data-go="#odev/' + a.id + '">' +
+      '<td><b style="color:#0F172A;font-size:13.5px" translate="no">' + esc(a.title) + '</b>' +
+        (a.note ? '<div class="mut" style="font-size:11.5px;margin-top:2px" translate="no">Not: ' + esc(a.note.length > 90 ? a.note.slice(0, 90) + '…' : a.note) + '</div>' : '') + '</td>' +
+      '<td><span class="od-bdg b">' + esc(grpN) + '</span></td>' +
+      '<td style="white-space:nowrap;color:#475569;font-weight:600">' + fdt(a.created_at) + '</td>' +
+      '<td style="text-align:center"><span class="od-bdg s">' + s.n + ' klip</span></td>' +
+      '<td>' + (a.targets && a.targets.length ? '<span class="od-bdg y">' + a.targets.length + ' seçili oyuncu</span>' : '<span class="od-bdg s">Tüm grup (' + s.tg.length + ')</span>') + '</td>' +
+      '<td><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span class="od-pb' + pbCls + '"><i style="width:' + Math.max(s.pctV, s.st ? 6 : 0) + '%"></i></span>' +
+        '<b style="color:' + (s.done ? '#047857' : '#0F172A') + '">' + s.fin + ' / ' + s.tg.length + '</b>' +
+        (s.done ? '<span class="od-bdg g">✓ Bitti</span>' : '<span class="mut" style="font-size:11.5px">(%' + s.pctV + ' · ' + s.st + ' başladı)</span>') + '</div></td>' +
+      '<td class="r"><a class="pl-btn dk" href="#odev/' + a.id + '">İncele ›</a></td></tr>';
+  }).join('');
+  return '<div class="rk-tscroll"><table class="pl-tbl" style="min-width:780px"><thead><tr>' +
+    '<th class="ac-r">ÖDEV BAŞLIĞI &amp; NOT</th><th class="ac-b">GRUP</th><th class="ac-b">TARİH</th><th style="text-align:center" class="ac-g">KLİP</th><th class="ac-a">HEDEF</th><th class="ac-g">TAMAMLAMA DURUMU</th><th class="r">İŞLEM</th></tr></thead><tbody>' +
+    rows + '</tbody></table></div>';
+}
+function renderOdevlerTable() { const el = $('odBody'); if (el) el.innerHTML = odTableHTML(); }
+function renderOdevlerCoach() {
+  const as = OD_ST.as || [];
+  let totClips = 0, totTg = 0, totFin = 0, ingCnt = 0;
+  as.forEach(a => { const s = odCalcStats(a); totClips += s.n; totTg += s.tg.length; totFin += s.fin; if (!s.done) ingCnt++; });
+  const avgPct = totTg ? Math.round(totFin / totTg * 100) : 0;
+  const hero = '<div class="sr-hero">' +
+    '<div class="srh-bg"><svg class="srh-lines" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true"><g stroke="#fff" stroke-width="1" fill="none"><line x1="620" y1="220" x2="860" y2="28"/><line x1="770" y1="220" x2="960" y2="28"/><line x1="920" y1="220" x2="1060" y2="28"/><line x1="590" y1="168" x2="1180" y2="168"/><line x1="660" y1="120" x2="1160" y2="120" stroke-dasharray="5 5"/></g></svg><div class="srh-glow"></div></div>' +
+    '<div class="sr-stage" aria-hidden="true"><div class="sr-ring"></div><div class="sr-ring r2"></div><div class="sr-ref"></div>' +
+      '<img class="sr-ball" src="mikasa-3d.png" alt="" onerror="this.style.display=\'none\'">' +
+      '<svg class="sr-arc" viewBox="0 0 316 152"><path d="M 52,110 C 110,132 204,104 258,62" fill="none" stroke="rgba(255,59,102,.9)" stroke-width="2.4" stroke-linecap="round"/><path d="M 70,108 C 122,126 196,100 242,68" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1" stroke-linecap="round"/></svg>' +
+      '<div class="sr-fl f1"><b class="pos">%' + avgPct + ' BİTİRME</b><span>GENEL TAMAMLAMA ORANI</span></div>' +
+      '<div class="sr-fl f2"><b>' + totClips + ' KLİP ÖDEVİ</b><span>' + GR.length + ' GRUPTA AKTİF TAKİP</span></div></div>' +
+    '<div class="srh-in">' +
+      '<div class="srh-top"><span class="srh-pill"><i></i>TVF ANALYSIS · KLİP ÖDEV MERKEZİ</span><span class="srh-meta">Oyuncu klip ödevleri · izleme yüzdesi · antrenör notları</span></div>' +
+      '<h1>Ödevler &amp; İlerleme Takibi</h1>' +
+      '<div class="sr-kpis">' +
+        '<div class="sr-kpi"><b>' + as.length + '</b><span>TOPLAM ÖDEV</span></div>' +
+        '<div class="sr-kpi"><b><span class="kg">%' + avgPct + '</span></b><span>TAMAMLAMA ORANI</span></div>' +
+        '<div class="sr-kpi"><b><span class="kb">' + totClips + '</span></b><span>PAYLAŞILAN KLİP</span></div>' +
+        '<div class="sr-kpi"><b><span class="ky">' + ingCnt + '</span></b><span>DEVAM EDEN ÖDEV</span></div>' +
+      '</div></div></div>';
+  const grpChips = GR.length > 1
+    ? '<span class="chip' + (!OD_ST.grp ? ' on' : '') + '" data-odg="">Tüm Gruplar<small>' + as.length + '</small></span>' +
+      GR.map(g => '<span class="chip' + (OD_ST.grp === g.id ? ' on' : '') + '" data-odg="' + g.id + '">' + esc(g.name) + '<small>' + as.filter(a => a.group_id === g.id).length + '</small></span>').join('')
+    : '';
+  const finCnt = as.length - ingCnt;
+  $('main').innerHTML = hero +
+    '<div class="rk-sec"><div class="rk-hd"><div class="rk-hdl"><span class="rk-num">01</span><h2>Gönderilen Ödevler</h2>' +
+      '<span class="rk-pill">' + as.length + ' ÖDEV · ANTRENÖR GÖRÜNÜMÜ</span></div>' +
+      '<span class="rk-sub">Ödev vermek için bir maçın <b>Klipler</b> sekmesinde kliplerin yanındaki <b>+</b> düğmesine bas</span></div>' +
+      '<div class="gr-mbar" style="flex-wrap:wrap">' +
+        '<div class="pl-sbox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>' +
+          '<input type="text" id="odSearch" value="' + esc(OD_ST.q) + '" placeholder="Ödev başlığı, not veya grup ara…" autocomplete="off"></div>' +
+        (grpChips ? '<div class="chips">' + grpChips + '</div>' : '') +
+        '<div class="pl-rseg" role="tablist">' +
+          '<button type="button" data-odst="all" class="' + (OD_ST.st === 'all' ? 'on' : '') + '">Tümü<small>' + as.length + '</small></button>' +
+          '<button type="button" data-odst="ing" class="' + (OD_ST.st === 'ing' ? 'on' : '') + '">Devam Eden<small>' + ingCnt + '</small></button>' +
+          '<button type="button" data-odst="fin" class="' + (OD_ST.st === 'fin' ? 'on' : '') + '">Tamamlanan<small>' + finCnt + '</small></button>' +
+        '</div></div>' +
+      '<div id="odBody">' + odTableHTML() + '</div></div>';
+}
 async function viewOdevler() {
   shell('odev', '<div class="empty">Yükleniyor…</div>');
   const { data: as, error } = await sb.from('assignments').select('id,group_id,title,note,items,targets,created_at').order('created_at', { ascending: false });
@@ -3934,25 +4219,43 @@ async function viewOdevler() {
     const D = {}; (pr || []).filter(p => p.user_id === ME.p.id).forEach(p => { D[p.assignment_id] = (D[p.assignment_id] || 0) + 1; });
     const rows = as.map(a => ({ a, n: (a.items || []).length, d: Math.min(D[a.id] || 0, (a.items || []).length) })).sort((x, y) => ((x.d >= x.n) - (y.d >= y.n)) || y.a.created_at.localeCompare(x.a.created_at));
     ODEV_N = rows.filter(r => r.d < r.n).length; updOdevBadge();
-    $('main').innerHTML = miniHero('TVF ANALYSIS · KLİP ÖDEVLERİ', 'Ödevlerim', rows.length + ' ödev · ' + ODEV_N + ' devam eden') + (rows.length ? '<div class="olist">' + rows.map(r => {
-      const fin = r.n && r.d >= r.n;
-      return '<div class="oc' + (fin ? ' fin' : '') + '" data-go="#odev/' + r.a.id + '"><div class="ot"><b translate="no">' + esc(r.a.title) + '</b>' + (fin ? '<span class="tag g">✓ tamamlandı</span>' : r.d ? '<span class="tag y">devam ediyor</span>' : '<span class="tag r">yeni</span>') + '</div>' +
-        '<div class="mut">' + esc(gName(r.a.group_id)) + '  •  ' + fdt(r.a.created_at) + '  •  ' + r.n + ' klip</div>' + (r.a.note ? '<div class="on" translate="no">' + esc(r.a.note) + '</div>' : '') +
-        '<div class="pb"><i style="width:' + (r.n ? r.d / r.n * 100 : 0).toFixed(0) + '%"></i></div><div class="mut">' + r.d + ' / ' + r.n + ' klip izlendi</div></div>';
-    }).join('') + '</div>' : '<div class="card empty">Henüz ödevin yok. Antrenörün klip ödevi gönderdiğinde burada görünecek.</div>');
+    const finN = rows.length - ODEV_N, totD = rows.reduce((s, r) => s + r.d, 0), totN = rows.reduce((s, r) => s + r.n, 0);
+    const pHero = '<div class="sr-hero">' +
+      '<div class="srh-bg"><svg class="srh-lines" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true"><g stroke="#fff" stroke-width="1" fill="none"><line x1="620" y1="220" x2="860" y2="28"/><line x1="770" y1="220" x2="960" y2="28"/><line x1="920" y1="220" x2="1060" y2="28"/><line x1="590" y1="168" x2="1180" y2="168"/></g></svg><div class="srh-glow"></div></div>' +
+      '<div class="sr-stage" aria-hidden="true"><div class="sr-ring"></div><div class="sr-ring r2"></div><div class="sr-ref"></div>' +
+        '<img class="sr-ball" src="mikasa-3d.png" alt="" onerror="this.style.display=\'none\'">' +
+        '<div class="sr-fl f1"><b class="pos">' + totD + ' / ' + totN + ' KLİP</b><span>İZLEME İLERLEMEN</span></div></div>' +
+      '<div class="srh-in">' +
+        '<div class="srh-top"><span class="srh-pill"><i></i>TVF ANALYSIS · KLİP ÖDEVLERİM</span><span class="srh-meta">Antrenörün sana özel paylaştığı klip çalışmaları</span></div>' +
+        '<h1>Ödevlerim</h1>' +
+        '<div class="sr-kpis">' +
+          '<div class="sr-kpi"><b>' + rows.length + '</b><span>TOPLAM ÖDEV</span></div>' +
+          '<div class="sr-kpi"><b><span class="kr">' + ODEV_N + '</span></b><span>DEVAM EDEN</span></div>' +
+          '<div class="sr-kpi"><b><span class="kg">' + finN + '</span></b><span>TAMAMLANAN</span></div>' +
+          '<div class="sr-kpi"><b><span class="kb">' + totD + '</span></b><span>İZLENEN KLİP</span></div>' +
+        '</div></div></div>';
+    $('main').innerHTML = pHero + '<div class="rk-sec"><div class="rk-hd"><div class="rk-hdl"><span class="rk-num">01</span><h2>Ödev Listem</h2>' +
+      '<span class="rk-pill">' + (ODEV_N ? ODEV_N + ' DEVAM EDEN' : 'HEPSİ TAMAMLANDI') + '</span></div></div>' +
+      (rows.length ? '<div class="od-grid">' + rows.map(r => {
+        const fin = r.n && r.d >= r.n, pctV = r.n ? Math.round(r.d / r.n * 100) : 0;
+        const stCls = fin ? ' fin' : r.d ? ' ing' : '';
+        const stBdg = fin ? '<span class="od-bdg g">✓ tamamlandı</span>' : r.d ? '<span class="od-bdg y">devam ediyor</span>' : '<span class="od-bdg r">yeni</span>';
+        const cta = fin ? '<span class="pl-btn">Tekrar İzle</span>' : r.d ? '<span class="pl-btn dk">Devam Et →</span>' : '<span class="pl-btn pri">Klipleri İzle →</span>';
+        return '<div class="od-card' + stCls + '" data-go="#odev/' + r.a.id + '">' +
+          '<div class="od-ctop"><b translate="no">' + esc(r.a.title) + '</b>' + stBdg + '</div>' +
+          '<div class="od-cmeta">' + esc(gName(r.a.group_id)) + '  •  ' + fdt(r.a.created_at) + '  •  ' + r.n + ' klip</div>' +
+          (r.a.note ? '<div class="od-cnote" translate="no"><b>Antrenör Notu:</b> ' + esc(r.a.note) + '</div>' : '') +
+          '<div class="od-cft"><div><span class="od-pb' + (fin ? '' : r.d ? ' b' : ' r') + '" style="width:120px"><i style="width:' + pctV + '%"></i></span><span class="mut" style="font-size:11.5px;margin-left:7px">' + r.d + ' / ' + r.n + ' klip izlendi</span></div>' + cta + '</div></div>';
+      }).join('') + '</div>' : '<div class="empty">Henüz ödevin yok. Antrenörün klip ödevi gönderdiğinde burada görünecek.</div>') + '</div>';
     return;
   }
   const gids = [...new Set(as.map(a => a.group_id))];
   const { data: gm } = gids.length ? await sb.from('group_members').select('group_id,user_id').in('group_id', gids) : { data: [] };
   const GMS = {}; (gm || []).forEach(x => { (GMS[x.group_id] = GMS[x.group_id] || []).push(x.user_id); });
   const PR = {}; (pr || []).forEach(p => { const k = p.assignment_id + '|' + p.user_id; PR[k] = (PR[k] || 0) + 1; });
-  $('main').innerHTML = miniHero('TVF ANALYSIS · KLİP ÖDEVLERİ', 'Ödevler', as.length + ' gönderilen ödev · oyuncu ilerleme takibi') + '<div class="card"><h2>Ödevler<span>' + as.length + ' ödev</span></h2><div class="mut" style="margin-bottom:10px">Ödev vermek için bir maçın <b>Klipler</b> sekmesinde kliplerin yanındaki <b>+</b> düğmesine bas (farklı maçlardan da eklenebilir), sonra alttaki <b>Gönder</b>\'e bas.</div>' +
-    (as.length ? '<div class="scroll"><table class="t"><tr><th>Ödev</th><th>Grup</th><th>Tarih</th><th>Klip</th><th>Kime</th><th>Bitiren</th><th>Başlayan</th></tr>' + as.map(a => {
-      const tg = a.targets && a.targets.length ? a.targets : (GMS[a.group_id] || []), n = (a.items || []).length;
-      const fin = tg.filter(u => (PR[a.id + '|' + u] || 0) >= n && n).length, st = tg.filter(u => PR[a.id + '|' + u]).length;
-      return '<tr class="click" data-go="#odev/' + a.id + '"><td><b>' + esc(a.title) + '</b></td><td>' + esc(gName(a.group_id)) + '</td><td>' + fdt(a.created_at) + '</td><td>' + n + '</td><td>' + (a.targets && a.targets.length ? a.targets.length + ' oyuncu' : 'tüm grup') + '</td>' +
-        '<td><b>' + fin + '</b> / ' + tg.length + '</td><td>' + st + '</td></tr>';
-    }).join('') + '</table></div>' : '<div class="empty">Henüz ödev yok.</div>') + '</div>';
+  if (OD_ST.grp && !GR.some(g => g.id === OD_ST.grp)) OD_ST.grp = '';
+  OD_ST.as = as || []; OD_ST.GMS = GMS; OD_ST.PR = PR;
+  renderOdevlerCoach();
 }
 async function viewOdev(id) {
   shell('odev', '<div class="empty">Yükleniyor…</div>');
@@ -3966,15 +4269,28 @@ async function viewOdev(id) {
     const ms = await membersOf(a.group_id), tg = a.targets && a.targets.length ? ms.filter(m => a.targets.indexOf(m.id) >= 0) : ms;
     const U = {}; (prog || []).forEach(p => { const u = U[p.user_id] = U[p.user_id] || { n: 0, last: '' }; u.n++; if (p.done_at > u.last) u.last = p.done_at; });
     const fin = tg.filter(m => U[m.id] && U[m.id].n >= items.length && items.length).length;
-    staff = '<div class="card"><h2>Kim izledi?<span>' + fin + ' / ' + tg.length + ' oyuncu bitirdi</span></h2>' + (tg.length ? '<div class="scroll"><table class="t"><tr><th>Oyuncu</th><th>İzlenen</th><th style="width:40%"></th><th>Son izleme</th></tr>' +
-      tg.map(m => { const u = U[m.id] || { n: 0 }, x = items.length ? Math.min(1, u.n / items.length) : 0;
-        return '<tr><td><b>' + (m.forma ? '#' + m.forma + ' ' : '') + esc(m.name) + '</b></td><td>' + Math.min(u.n, items.length) + ' / ' + items.length + (x >= 1 ? ' <span class="g">✓</span>' : '') + '</td><td><div class="pb sm"><i style="width:' + (x * 100).toFixed(0) + '%"></i></div></td><td>' + (u.last ? fmtWhen(u.last) : '<span class="mut">başlamadı</span>') + '</td></tr>'; }).join('') + '</table></div>'
+    staff = '<div class="rk-sec" style="margin-top:16px"><div class="rk-hd"><div class="rk-hdl"><span class="rk-num">02</span><h2>Kim İzledi?</h2>' +
+      '<span class="rk-pill" style="background:#ECFDF5;border-color:#A7F3D0;color:#047857">' + fin + ' / ' + tg.length + ' OYUNCU BİTİRDİ</span></div>' +
+      '<span class="rk-sub">Her oyuncunun izlediği klip sayısı ve son izleme zamanı</span></div>' +
+      (tg.length ? '<div class="rk-tscroll"><table class="pl-tbl" style="min-width:560px"><thead><tr><th class="ac-r">OYUNCU (İSİM SOYİSİM)</th><th class="ac-b">İZLENEN</th><th class="ac-g">İLERLEME</th><th class="r ac-a">SON İZLEME</th></tr></thead><tbody>' +
+        tg.map(m => {
+          const u = U[m.id] || { n: 0 }, x = items.length ? Math.min(1, u.n / items.length) : 0, pctV = Math.round(x * 100);
+          const nm = fmtPersonName(m.name, '');
+          const pbCls = x >= 1 ? '' : x > 0 ? ' b' : ' r';
+          return '<tr><td><div class="pl-u"><span class="pl-av" style="' + plAvatarStyle({ full_name: nm, role: 'player' }) + '">' + esc(initialsOf(nm)) + '</span>' +
+            '<div class="pl-ui"><span class="pl-un">' + (m.forma ? '<span style="color:#E11D48;margin-right:4px">#' + m.forma + '</span>' : '') + esc(nm) + '</span></div></div></td>' +
+            '<td><b>' + Math.min(u.n, items.length) + ' / ' + items.length + '</b>' + (x >= 1 ? ' <span class="od-bdg g" style="margin-left:4px">✓</span>' : '') + '</td>' +
+            '<td><span class="od-pb' + pbCls + '" style="width:150px"><i style="width:' + Math.max(pctV, u.n ? 6 : 0) + '%"></i></span><span class="mut" style="font-size:11.5px;margin-left:7px">%' + pctV + '</span></td>' +
+            '<td class="r">' + (u.last ? '<span class="mut" style="font-size:12px">' + fmtWhen(u.last) + '</span>' : '<span class="od-bdg r">Başlamadı</span>') + '</td></tr>';
+        }).join('') + '</tbody></table></div>'
       : '<div class="empty">Bu grupta oyuncu yok.</div>') + '</div>' +
-      '<div class="card"><h2>Ödevi sil</h2><div class="row"><div class="mut">Ödev ve oyuncuların ilerlemesi silinir.</div><button class="btn sm ghost" data-act="delodev" data-id="' + id + '">Ödevi sil</button></div></div>';
+      '<div class="ac-danger"><div><b>Ödevi Sil</b><span>Ödev kaydı ve oyuncuların bu ödevdeki ilerleme kayıtları kalıcı olarak silinir.</span></div>' +
+      '<button type="button" class="pl-btn pri" data-act="delodev" data-id="' + id + '">Ödevi Sil</button></div>';
   }
   CV = { mode: 'o', A: a, list: items, cur: -1, playing: false, vid: items.length ? items[0].y : null, done: new Set((prog || []).filter(p => p.user_id === ME.p.id).map(p => p.item)) };
   $('main').innerHTML = '<div class="mh"><div><div class="t" translate="no">' + esc(a.title) + '</div><div class="s">' + esc(gName(a.group_id)) + '  •  ' + fdt(a.created_at) + '  •  ' + items.length + ' klip</div></div>' +
-    '<div class="sets"><a class="btn sm ghost" href="#odev">← Ödevler</a></div></div>' + (a.note ? '<div class="onote"><b>Antrenör notu:</b> <span translate="no">' + esc(a.note) + '</span></div>' : '') +
+    '<div class="sets"><a class="pl-btn" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.22);color:#fff" href="#odev">← Ödevler</a></div></div>' +
+    (a.note ? '<div class="od-note"><b>Antrenör Notu:</b> <span translate="no">' + esc(a.note) + '</span></div>' : '') +
     '<div class="kl" style="margin-top:12px"><div>' + playerHTML() + '</div><div class="side"><div class="lh" id="lh"></div><div class="list" id="list"></div></div></div>' + staff;
   initCtl(); renderList(); renderNow();
   if (items.length) loadYT(items[0].y); else vmsg('<b>Bu ödevde klip yok</b>');
@@ -5364,9 +5680,28 @@ async function viewRepRules() {
 }
 function renderRepRules() {
   const tabs = '<div class="an-panel noprint"><div class="an-top"><div class="an-tabs" role="tablist">' + antList().map(t => '<a href="#analiz/' + t[0] + '" class="' + (t[0] === 'izin' ? 'on' : '') + '">' + t[1] + '</a>').join('') + '</div></div></div>';
-  const hero = miniHero('TVF ANALYSIS · İZİNLER', 'Oyunculara Sezon Raporu İzni', 'Hangi grubun oyuncuları hangi takımın sezon raporunu, hangi maçlarla görsün');
-  if (RR === null) { $('main').innerHTML = hero + tabs + '<div class="card">Bu özellik için <b>sezon_raporu_izin.sql</b> dosyasının Supabase\'de çalıştırılması gerekiyor.</div>'; return; }
-  if (!GR.length) { $('main').innerHTML = hero + tabs + '<div class="card empty">Önce <a href="#gruplar">Gruplar</a> sayfasından grup oluştur.</div>'; return; }
+  const rrList = RR || [];
+  const grpSet = new Set(rrList.map(r => r.group_id));
+  const tmSet = new Set(rrList.map(r => r.team_key));
+  const mSet = new Set(); rrList.forEach(r => (r.match_ids || []).forEach(x => mSet.add(x)));
+  const hero = '<div class="sr-hero">' +
+    '<div class="srh-bg"><svg class="srh-lines" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true"><g stroke="#fff" stroke-width="1" fill="none"><line x1="620" y1="220" x2="860" y2="28"/><line x1="770" y1="220" x2="960" y2="28"/><line x1="920" y1="220" x2="1060" y2="28"/><line x1="590" y1="168" x2="1180" y2="168"/><line x1="660" y1="120" x2="1160" y2="120" stroke-dasharray="5 5"/></g></svg><div class="srh-glow"></div></div>' +
+    '<div class="sr-stage" aria-hidden="true"><div class="sr-ring"></div><div class="sr-ring r2"></div><div class="sr-ref"></div>' +
+      '<img class="sr-ball" src="mikasa-3d.png" alt="" onerror="this.style.display=\'none\'">' +
+      '<svg class="sr-arc" viewBox="0 0 316 152"><path d="M 52,110 C 110,132 204,104 258,62" fill="none" stroke="rgba(255,59,102,.9)" stroke-width="2.4" stroke-linecap="round"/><path d="M 70,108 C 122,126 196,100 242,68" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1" stroke-linecap="round"/></svg>' +
+      '<div class="sr-fl f1"><b class="pos">OTOMATİK GÜNCELLEME</b><span>YENİ MAÇLAR İZNE EKLENİR</span></div>' +
+      '<div class="sr-fl f2"><b>' + rrList.length + ' AKTİF KURAL</b><span>' + grpSet.size + ' GRUPTA SEZON RAPORU</span></div></div>' +
+    '<div class="srh-in">' +
+      '<div class="srh-top"><span class="srh-pill"><i></i>TVF ANALYSIS · SEZON RAPORU YETKİLERİ</span><span class="srh-meta">Hangi grubun oyuncuları hangi takımın sezon raporunu görecek</span></div>' +
+      '<h1>Oyunculara Sezon Raporu İzni</h1>' +
+      '<div class="sr-kpis">' +
+        '<div class="sr-kpi"><b>' + rrList.length + '</b><span>AKTİF İZİN</span></div>' +
+        '<div class="sr-kpi"><b><span class="kg">' + grpSet.size + '</span></b><span>YETKİLİ GRUP</span></div>' +
+        '<div class="sr-kpi"><b><span class="kb">' + tmSet.size + '</span></b><span>PAYLAŞILAN TAKIM</span></div>' +
+        '<div class="sr-kpi"><b><span class="ky">' + mSet.size + '</span></b><span>SEÇİLİ MAÇ</span></div>' +
+      '</div></div></div>';
+  if (RR === null) { $('main').innerHTML = hero + tabs + '<div class="rk-sec"><div class="empty">Bu özellik için <b>sezon_raporu_izin.sql</b> dosyasının Supabase\'de çalıştırılması gerekiyor.</div></div>'; return; }
+  if (!GR.length) { $('main').innerHTML = hero + tabs + '<div class="rk-sec"><div class="empty">Önce <a href="#gruplar">Gruplar</a> sayfasından grup oluştur.</div></div>'; return; }
   if (!GR.some(g => g.id === RAU.gid)) { RAU.gid = GR[0].id; RAU.sel = null; }
   const teams = TCUR.list.filter(e => e.m > 0);
   if (!TCUR.byKey[RAU.tkey]) { RAU.tkey = teams.length ? teams[0].key : ''; RAU.sel = null; }
@@ -5375,7 +5710,9 @@ function renderRepRules() {
   if (RAU.sel == null) { RAU.mode = ex ? (ex.all_matches ? 'all' : 'sel') : 'all'; RAU.sel = new Set(ex && !ex.all_matches ? ex.match_ids : list.map(m => m.id)); }
   const all = RAU.mode === 'all', nSel = all ? list.length : list.filter(m => RAU.sel.has(m.id)).length;
   const tl = e => e.full && e.full !== e.name ? e.name + '  —  ' + e.full : e.name;
-  let h = hero + tabs + '<div class="card rr-card"><div class="ph3"><h2>Yeni izin / düzenle</h2><span>grup seç  →  takım seç  →  maçları seç  →  kaydet</span></div>' +
+
+  const leftCard = '<div class="rk-sec rr-card" style="margin-bottom:0"><div class="rk-hd"><div class="rk-hdl"><span class="rk-num">01</span><h2>Yeni İzin Ver / Düzenle</h2>' +
+    '<span class="rk-pill">3 ADIMDA YETKİ</span></div><span class="rk-sub">Grup seç → Takım seç → Maçları seç → Kaydet</span></div>' +
     '<div class="rr-step"><b>1</b>KİM GÖRECEK? (bu grubun oyuncuları)</div><div class="an-gchips">' + GR.map(g => '<span class="chip' + (g.id === RAU.gid ? ' on' : '') + '" data-rug="' + g.id + '">' + esc(g.name) + '</span>').join('') + '</div>' +
     '<div class="rr-step"><b>2</b>HANGİ TAKIMIN SEZON RAPORU?</div>' +
     (teams.length ? '<select class="in rr-sel" id="rrTeam">' + teams.map(e => '<option value="' + esc(e.key) + '"' + (e.key === RAU.tkey ? ' selected' : '') + '>' + esc(tl(e)) + '  (' + e.m + ' maç)</option>').join('') + '</select>' : '<div class="mut">Henüz maç yok.</div>') +
@@ -5383,16 +5720,32 @@ function renderRepRules() {
     '<div class="rr-modes"><label class="rr-mode' + (all ? ' on' : '') + '"><input type="radio" name="rrW" value="all"' + (all ? ' checked' : '') + '><span><b>Bütün maçlar</b><small>Takımın sonradan eklenen maçları da otomatik girer</small></span></label>' +
       '<label class="rr-mode' + (all ? '' : ' on') + '"><input type="radio" name="rrW" value="sel"' + (all ? '' : ' checked') + '><span><b>Sadece seçtiğim maçlar</b><small>Aşağıdan istediğin maçları işaretle</small></span></label></div>' +
     (list.length ? '<div class="rr-ml' + (all ? ' dis' : '') + '">' + (all ? '' : '<div class="rr-mlh"><button type="button" class="lnk" data-rrall="1">hepsini seç</button><span class="mut">·</span><button type="button" class="lnk" data-rrnone="1">hiçbiri</button></div>') +
-      list.map(m => { const gns = matchGroupNames(m); return '<label class="pk"><input type="checkbox" data-rrm="' + m.id + '"' + (all || RAU.sel.has(m.id) ? ' checked' : '') + (all ? ' disabled' : '') + '><span><b>' + esc(fdate(m.match_date)) + '</b>  ' + esc(m.title) + (m.score ? '  <span class="mut">' + esc(m.score) + '</span>' : '') + (gns.length ? '  <span class="mut">· ' + esc(gns.join(', ')) + '</span>' : '') + '</span></label>'; }).join('') + '</div>' : '') +
-    '<div class="rr-act"><button type="button" class="btn red" data-act="rrsave"' + (RAU.tkey ? '' : ' disabled') + '>' + (ex ? 'Güncelle' : 'İzni kaydet') + '</button>' + (ex ? '<button type="button" class="btn ghost" data-act="rrdel">Bu izni kaldır</button>' : '') +
-      '<span class="mut">' + (ex ? 'Bu grup için bu takıma zaten izin var — değiştirip güncelleyebilirsin.' : '') + '</span></div></div>';
-  h += '<div class="card"><h2>Verilen izinler<span>' + RR.length + ' izin</span></h2>' + (RR.length ? '<div class="scroll"><table class="t"><tr><th>Kim görüyor (grup)</th><th>Takım</th><th>Maçlar</th><th></th></tr>' +
-    RR.slice().sort((a, b) => gName(a.group_id).localeCompare(gName(b.group_id), 'tr') || a.team_name.localeCompare(b.team_name, 'tr')).map(r => {
+      list.map(m => {
+        const gns = matchGroupNames(m);
+        const sc = (m.score || '').split(/[–-]/).map(v => parseInt(v, 10)), okSc = sc.length === 2 && !isNaN(sc[0]) && !isNaN(sc[1]);
+        const wl = okSc ? (sc[0] > sc[1] ? ' g' : sc[0] < sc[1] ? ' r' : ' s') : ' s';
+        return '<label class="pk"><input type="checkbox" data-rrm="' + m.id + '"' + (all || RAU.sel.has(m.id) ? ' checked' : '') + (all ? ' disabled' : '') + '><span><b>' + esc(fdate(m.match_date)) + '</b>  ' + esc(m.title) +
+          (m.score ? ' <span class="od-bdg' + wl + '">' + esc(m.score) + '</span>' : '') +
+          (gns.length ? ' <span class="od-bdg s">' + esc(gns.join(' · ')) + '</span>' : '') + '</span></label>';
+      }).join('') + '</div>' : '') +
+    '<div class="rr-act"><button type="button" class="pl-btn pri" style="height:38px;padding:0 18px" data-act="rrsave"' + (RAU.tkey ? '' : ' disabled') + '>' + (ex ? 'İzni Güncelle' : 'İzni Kaydet') + '</button>' +
+      (ex ? '<button type="button" class="pl-btn dan" style="height:38px" data-act="rrdel">Bu İzni Kaldır</button>' : '') +
+      '<span class="mut" style="font-size:12px">' + (ex ? 'Bu grup için mevcut izin düzenleniyor.' : '') + '</span></div></div>';
+
+  const rightCards = '<div class="gr-scard"><div class="gr-shd"><b>VERİLEN AKTİF İZİNLER</b><span class="bg">' + RR.length + ' İZİN</span></div><div class="gr-sbd">' +
+    (RR.length ? RR.slice().sort((a, b) => gName(a.group_id).localeCompare(gName(b.group_id), 'tr') || a.team_name.localeCompare(b.team_name, 'tr')).map(r => {
       const i = RR.indexOf(r);
-      return '<tr' + (r.group_id === RAU.gid && r.team_key === RAU.tkey ? ' style="background:#FEF2F4"' : '') + '><td><b>' + esc(gName(r.group_id) || '?') + '</b></td><td>' + esc(r.team_name) + '</td><td>' + (r.all_matches ? 'Bütün maçlar (' + (r.match_ids || []).length + ')' : (r.match_ids || []).length + ' seçili maç') + '</td>' +
-        '<td style="text-align:right;white-space:nowrap"><button type="button" class="btn sm ghost" data-rre="' + i + '">Düzenle</button> <button type="button" class="btn sm ghost" data-rrd="' + i + '">Kaldır</button></td></tr>';
-    }).join('') + '</table></div>' : '<div class="empty">Henüz izin yok. Yukarıdan grup, takım ve maçları seçip kaydet.</div>') + '</div>';
-  $('main').innerHTML = h;
+      const isCur = r.group_id === RAU.gid && (r.team_key === RAU.tkey || resolveRuleTeamKey(r) === RAU.tkey);
+      return '<div class="rr-rcard' + (isCur ? ' hi' : '') + '">' +
+        '<div style="min-width:0"><span class="od-bdg ' + (isCur ? 'r' : 'b') + '">' + esc(gName(r.group_id) || '?') + '</span><b>' + esc(r.team_name) + '</b>' +
+          '<div class="mut" style="font-size:11.5px">' + (r.all_matches ? '<span class="od-bdg g">Bütün maçlar (' + (r.match_ids || []).length + ')</span> · otomatik' : (r.match_ids || []).length + ' seçili maç · manuel') + '</div></div>' +
+        '<div style="display:flex;gap:6px;flex-shrink:0"><button type="button" class="pl-btn ' + (isCur ? 'dk' : '') + '" data-rre="' + i + '">Düzenle</button><button type="button" class="pl-btn dan" data-rrd="' + i + '">Kaldır</button></div></div>';
+    }).join('')
+    : '<div class="empty">Henüz izin yok. Soldan grup, takım ve maçları seçip kaydet.</div>') +
+    '</div></div>' +
+    '<div class="sr-lgd" style="text-align:left;margin-top:12px"><b style="color:#0F172A">Nasıl çalışır?</b> İzin verilen grubun oyuncuları üst menüde <b>Sezon Raporu</b> sekmesini görür ve yalnızca seçtiğin takım ve maçların sezon istatistiklerine ulaşır.</div>';
+
+  $('main').innerHTML = hero + tabs + '<div class="rr-grid">' + leftCard + '<div>' + rightCards + '</div></div>';
 }
 async function saveRepRule() {
   const e = TCUR && TCUR.byKey[RAU.tkey]; if (!e) return;
@@ -5644,7 +5997,7 @@ document.addEventListener('click', async e => {
   const a = t.closest('[data-act]');
   if (a) {
     const act = a.getAttribute('data-act');
-    if (act === 'logout') { closeDlg(); stopTracking(); stopClip(); history.replaceState(null, '', location.pathname); [MC, RC, PD].forEach(o => { for (const k in o) delete o[k]; }); HOME_DATA = null; HT = []; AN.t = []; TMS = null; TMS_OK = true; TCUR = null; PMS = null; RS = []; SP = { src: '', off: {} }; MG_OK = true; MG_BY_M = {}; MG_BY_G = {}; MG_LOADED = false; PL_ST = { ps: [], UG: {}, act: {}, hasAct: false, q: '', role: '', grp: '', sort: 'name' }; ACT_ST = { rows: [], gmA: [], GM: {}, q: '', status: 'all', sort: 'seen' }; ACT_U = { uid: '', acts: [], M_: {}, f: 'all' }; idbClear(); ODEV_N = 0; BASKET = []; try { localStorage.removeItem('mv_last'); } catch (x) {} if ($('bkbar')) $('bkbar').remove(); await sb.auth.signOut(); return; }
+    if (act === 'logout') { closeDlg(); stopTracking(); stopClip(); history.replaceState(null, '', location.pathname); [MC, RC, PD].forEach(o => { for (const k in o) delete o[k]; }); HOME_DATA = null; HT = []; AN.t = []; TMS = null; TMS_OK = true; TCUR = null; PMS = null; RS = []; SP = { src: '', off: {} }; MG_OK = true; MG_BY_M = {}; MG_BY_G = {}; MG_LOADED = false; OD_ST = { as: [], GMS: {}, PR: {}, q: '', grp: '', st: 'all' }; AC_ST = { M: null, players: [], A: {}, GMB: {}, GMBG: {}, roster: {}, q: '', filt: 'all' }; PL_ST = { ps: [], UG: {}, act: {}, hasAct: false, q: '', role: '', grp: '', sort: 'name' }; ACT_ST = { rows: [], gmA: [], GM: {}, q: '', status: 'all', sort: 'seen' }; ACT_U = { uid: '', acts: [], M_: {}, f: 'all' }; idbClear(); ODEV_N = 0; BASKET = []; try { localStorage.removeItem('mv_last'); } catch (x) {} if ($('bkbar')) $('bkbar').remove(); await sb.auth.signOut(); return; }
     if (act === 'menu') { openMenu(); return; }
     if (act === 'install') { installApp(); return; }
     if (act === 'share') { shareClip(); return; }
@@ -5716,7 +6069,7 @@ document.addEventListener('click', async e => {
     if (act === 'saveyt' && M) {
       const y = ytId($('aYt').value); if (y === undefined) { toast('YouTube linki anlaşılamadı'); return; }
       const { error } = await sb.from('matches').update({ youtube_id: y || null }).eq('id', mid);
-      if (error) toast('Kaydedilemedi: ' + errTR(error)); else { M.row.youtube_id = y || null; toast('Video linki kaydedildi'); }
+      if (error) toast('Kaydedilemedi: ' + errTR(error)); else { M.row.youtube_id = y || null; toast('Video linki kaydedildi'); viewAccess(M); }
       return;
     }
     if (act === 'allacc' && M) {
@@ -5781,6 +6134,16 @@ document.addEventListener('click', async e => {
   const paz = t.closest('[data-paz]'); if (paz) { PROF.az = paz.getAttribute('data-paz'); renderProfile(); return; }
   const ofb = t.closest('[data-of]'); if (ofb) { const v = ofb.getAttribute('data-of'), m = v[0], o = v[1], H = PROF.hide[m]; if (H[o]) delete H[o]; else H[o] = 1; renderProfile(); return; }
   const af = t.closest('[data-af]'); if (af) { AF = af.getAttribute('data-af'); renderActivity(); return; }
+  const odg = t.closest('[data-odg]');
+  if (odg) {
+    OD_ST.grp = odg.getAttribute('data-odg');
+    if (odg.hasAttribute('data-odst')) { OD_ST.st = odg.getAttribute('data-odst'); OD_ST.q = ''; }
+    renderOdevlerCoach(); return;
+  }
+  const odst = t.closest('[data-odst]');
+  if (odst) { OD_ST.st = odst.getAttribute('data-odst'); document.querySelectorAll('[data-odst]').forEach(b => b.classList.toggle('on', b.getAttribute('data-odst') === OD_ST.st)); renderOdevlerTable(); return; }
+  const acf = t.closest('[data-acf]');
+  if (acf) { AC_ST.filt = acf.getAttribute('data-acf'); document.querySelectorAll('[data-acf]').forEach(b => b.classList.toggle('on', b.getAttribute('data-acf') === AC_ST.filt)); renderAccessTable(); return; }
   const akst = t.closest('[data-akst]'); if (akst) { ACT_ST.status = akst.getAttribute('data-akst'); renderActivity(); return; }
   const aktf = t.closest('[data-aktf]'); if (aktf) { ACT_U.f = aktf.getAttribute('data-aktf'); document.querySelectorAll('[data-aktf]').forEach(b => b.classList.toggle('on', b.getAttribute('data-aktf') === ACT_U.f)); renderActivityTimeline(); return; }
   const gmac = t.closest('[data-gmac]'); if (gmac) { HF = gmac.getAttribute('data-gmac'); HT = []; location.hash = '#'; return; }
@@ -5931,14 +6294,21 @@ document.addEventListener('change', async e => {
     return;
   }
   if (t.hasAttribute('data-acc') && M) {
-    const uid = t.getAttribute('data-acc'), fo = +document.querySelector('[data-fo="' + uid + '"]').value;
-    if (await setAccess(M, uid, t.checked, fo)) toast(t.checked ? 'Oyuncu bu maçı görebilir' : 'Oyuncunun erişimi kaldırıldı'); else t.checked = !t.checked;
-    if ($('accN')) $('accN').textContent = (document.querySelectorAll('[data-acc]:checked').length + document.querySelectorAll('.acc td > span.g').length) + ' oyuncu';
+    const uid = t.getAttribute('data-acc'), fEl = document.querySelector('[data-fo="' + uid + '"]'), fo = fEl ? +fEl.value : 0;
+    if (await setAccess(M, uid, t.checked, fo)) {
+      if (t.checked) AC_ST.A[uid] = { match_id: M.row.id, user_id: uid, forma: fo || null };
+      else delete AC_ST.A[uid];
+      renderAccessTable();
+      toast(t.checked ? 'Oyuncu bu maçı görebilir' : 'Oyuncunun erişimi kaldırıldı');
+    } else t.checked = !t.checked;
     return;
   }
   if (t.hasAttribute('data-fo') && M) {
-    const uid = t.getAttribute('data-fo'), cb = document.querySelector('[data-acc="' + uid + '"]');
-    if (cb && cb.checked && await setAccess(M, uid, true, +t.value)) toast('Forma kaydedildi');
+    const uid = t.getAttribute('data-fo'), cb = document.querySelector('[data-acc="' + uid + '"]'), fo = +t.value;
+    if (cb && cb.checked && await setAccess(M, uid, true, fo)) {
+      if (AC_ST.A[uid]) AC_ST.A[uid].forma = fo || null;
+      toast('Forma kaydedildi');
+    }
     return;
   }
   if (!CV) return;
@@ -5952,6 +6322,8 @@ document.addEventListener('input', e => {
   if (e.target && e.target.id === 'plSearch') { PL_ST.q = e.target.value; renderPlayersTable(); }
   else if (e.target && e.target.id === 'gdSearch') { GD_ST.q = e.target.value; renderGroupMembers(); }
   else if (e.target && e.target.id === 'gdMSearch') { GD_ST.mq = e.target.value; renderGroupMatches(true); }
+  else if (e.target && e.target.id === 'odSearch') { OD_ST.q = e.target.value; renderOdevlerTable(); }
+  else if (e.target && e.target.id === 'acSearch') { AC_ST.q = e.target.value; renderAccessTable(); }
   else if (e.target && e.target.id === 'akSearch') { ACT_ST.q = e.target.value; renderActivityTable(); }
 });
 document.addEventListener('toggle', e => { if (e.target.id === 'adv') { PREF.adv = e.target.open; lsSet('mv_pref', PREF); } }, true);
