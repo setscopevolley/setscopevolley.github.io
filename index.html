@@ -1136,6 +1136,114 @@ table.rk-dist tr.tot td.dc small{color:#94A3B8}
   .rk-abnr-l h2{font-size:17px}
   .rk-trk{width:54px}
 }
+/* ===== oyuncular yönetimi (v5 3B hero + onay + filtre + tablo) ===== */
+.pl-kpis .sr-kpi{cursor:pointer;transition:background .15s,border-color .15s,transform .12s}
+.pl-kpis .sr-kpi:hover{background:rgba(255,255,255,.15);transform:translateY(-1px)}
+.pl-kpis .sr-kpi.kr-box{background:rgba(225,29,72,.22);border-color:rgba(251,113,133,.46)}
+.pl-kpis .sr-kpi.ka-box{background:rgba(245,158,11,.18);border-color:rgba(251,191,36,.44)}
+.pl-pcard{background:#FFF9FA;border:1.2px solid #F5CFD7;border-radius:20px;padding:18px 20px;margin-bottom:16px;box-shadow:0 16px 36px -20px rgba(15,23,42,.12),0 2px 6px rgba(15,23,42,.04);font-family:"Inter","Segoe UI",-apple-system,BlinkMacSystemFont,sans-serif}
+.pl-pcard.ok{background:#F8FAFC;border-color:#E2E8F0;padding:13px 18px;box-shadow:none}
+.pl-pempty{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:#475569}
+.pl-pempty b{color:#047857}
+.pl-plist{display:flex;flex-direction:column;gap:10px}
+.pl-prow{background:#fff;border:1.2px solid #F5D0D8;border-radius:13px;padding:12px 15px;display:grid;grid-template-columns:minmax(220px,1.25fr) auto minmax(180px,260px) auto;gap:10px 14px;align-items:center}
+.pl-u{display:flex;align-items:center;gap:11px;min-width:0}
+.pl-av{width:36px;height:36px;border-radius:50%;color:#fff;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;letter-spacing:.02em;flex:none;box-shadow:0 4px 10px -4px rgba(15,23,42,.35)}
+.pl-ui{min-width:0}
+.pl-un{display:block;font-size:14px;font-weight:700;color:#0F172A;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl-um{display:block;font-size:11.5px;color:#64748B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.pl-dt{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:8px;background:#FFF5F6;border:1px solid #FECDD3;color:#9F1239;font-size:11.5px;font-weight:600;white-space:nowrap}
+.pl-dt i{width:6px;height:6px;border-radius:50%;background:#E11D48;display:inline-block}
+.pl-gsel{width:100%;height:35px;padding:0 10px;border-radius:9px;border:1.2px solid #CBD5E1;background:#F8FAFC;color:#0F172A;font:600 12.5px/1 inherit;cursor:pointer}
+.pl-gsel:focus{outline:none;border-color:#D91636;box-shadow:0 0 0 3px rgba(217,22,54,.12)}
+.pl-acts{display:flex;align-items:center;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+.pl-btn{display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 11px;border-radius:8px;border:1px solid #CBD5E1;background:#fff;color:#1E293B;font:600 12px/1 inherit;cursor:pointer;text-decoration:none;white-space:nowrap;transition:all .14s}
+.pl-btn:hover{background:#F1F5F9;border-color:#94A3B8;color:#0F172A}
+.pl-btn.pri{background:linear-gradient(180deg,#E61E48 0%,#C40F34 100%);border-color:#C40F34;color:#fff;font-weight:700;box-shadow:0 6px 14px -6px rgba(217,22,54,.55)}
+.pl-btn.pri:hover{filter:brightness(1.06);color:#fff}
+.pl-btn.dk{background:#0F172A;border-color:#0F172A;color:#fff;font-weight:700}
+.pl-btn.dk:hover{background:#1E293B;color:#fff}
+.pl-btn.prof{background:#EFF6FF;border-color:#BFDBFE;color:#1D4ED8;font-weight:700}
+.pl-btn.prof:hover{background:#DBEAFE;color:#1E40AF}
+.pl-btn.dan{background:#FFF5F6;border-color:#FECDD3;color:#BE123C}
+.pl-btn.dan:hover{background:#FFE4E6;border-color:#FDA4AF;color:#9F1239}
+.pl-btn.red{background:#E11D48;border-color:#E11D48;color:#fff;font-weight:700}
+.pl-ctrl{background:#fff;border:1px solid #E3E9F2;border-radius:18px;padding:15px 18px;margin-bottom:16px;box-shadow:0 16px 36px -20px rgba(15,23,42,.12),0 2px 6px rgba(15,23,42,.04);font-family:"Inter","Segoe UI",-apple-system,BlinkMacSystemFont,sans-serif}
+.pl-ctop{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:12px;margin-bottom:11px;border-bottom:1px solid #EEF2F7}
+.pl-sbox{position:relative;flex:1 1 260px;max-width:420px}
+.pl-sbox svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:15px;height:15px;fill:none;stroke:#64748B;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.pl-sbox input{width:100%;height:38px;padding:0 12px 0 36px;border-radius:10px;border:1.2px solid #CBD5E1;background:#F8FAFC;color:#0F172A;font:500 13px/1 inherit}
+.pl-sbox input::placeholder{color:#94A3B8}
+.pl-sbox input:focus{outline:none;border-color:#D91636;background:#fff;box-shadow:0 0 0 3px rgba(217,22,54,.12)}
+.pl-rseg{display:inline-flex;align-items:center;gap:3px;background:#F1F5F9;border:1px solid #E2E8F0;border-radius:10px;padding:3px;flex-wrap:wrap}
+.pl-rseg button{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;color:#475569;font:600 12px/1 inherit;padding:6px 11px;border-radius:7px;cursor:pointer;transition:all .14s;white-space:nowrap}
+.pl-rseg button small{background:#E2E8F0;color:#475569;font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:6px}
+.pl-rseg button:hover{color:#0F172A;background:rgba(255,255,255,.7)}
+.pl-rseg button.on{background:#0F172A;color:#fff;font-weight:700;box-shadow:0 3px 8px -3px rgba(15,23,42,.45)}
+.pl-rseg button.on::before{content:"";width:5px;height:5px;border-radius:50%;background:#E11D48;display:inline-block}
+.pl-rseg button.on small{background:rgba(255,255,255,.18);color:#E2E8F0}
+.pl-sort{margin-left:auto;display:inline-flex;align-items:center;gap:7px;font-size:12px;color:#64748B;font-weight:600}
+.pl-sort select{height:36px;padding:0 10px;border-radius:9px;border:1px solid #DCE4F0;background:#F8FAFC;color:#0F172A;font:700 12px/1 inherit;cursor:pointer}
+.pl-grow{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.pl-glbl{font-size:10.5px;font-weight:700;letter-spacing:.06em;color:#64748B;margin-right:2px}
+.pl-gch{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:9px;border:1px solid #DCE4F0;background:#F8FAFC;color:#334155;font:600 12px/1.2 inherit;cursor:pointer;transition:all .14s;white-space:nowrap}
+.pl-gch small{background:#E8EEF6;color:#475569;font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:6px}
+.pl-gch:hover{background:#F1F5F9;border-color:#CBD5E1;color:#0F172A}
+.pl-gch.on{background:#0F172A;border-color:#0F172A;color:#fff;font-weight:700}
+.pl-gch.on::before{content:"";width:5px;height:5px;border-radius:50%;background:#E11D48;display:inline-block}
+.pl-gch.on small{background:rgba(255,255,255,.18);color:#E2E8F0}
+.pl-gch.warn{background:#FFFBEB;border-color:#FCD34D;color:#B45309;font-weight:700}
+.pl-gch.warn small{background:#FEF3C7;color:#92400E}
+.pl-gch.warn.on{background:#B45309;border-color:#B45309;color:#fff}
+.pl-gch.warn.on::before{background:#FDE68A}
+.pl-gch.warn.on small{background:rgba(255,255,255,.22);color:#fff}
+table.pl-tbl{width:100%;border-collapse:collapse;font-size:13px;min-width:920px;background:#fff}
+table.pl-tbl thead th{background:linear-gradient(180deg,#0E162A 0%,#16223C 100%);color:#E2E8F0;font-size:10.5px;font-weight:700;letter-spacing:.05em;padding:10px 10px;text-align:left;white-space:nowrap}
+table.pl-tbl thead th.r{text-align:right;padding-right:14px}
+table.pl-tbl thead th.l{padding-left:14px}
+table.pl-tbl thead th.ac-r{box-shadow:inset 0 3px 0 #E11D48}
+table.pl-tbl thead th.ac-v{box-shadow:inset 0 3px 0 #A855F7}
+table.pl-tbl thead th.ac-b{box-shadow:inset 0 3px 0 #38BDF8}
+table.pl-tbl thead th.ac-g{box-shadow:inset 0 3px 0 #22C55E}
+table.pl-tbl thead th.ac-a{box-shadow:inset 0 3px 0 #F59E0B}
+table.pl-tbl tbody td{padding:10px 10px;border-bottom:1px solid #EEF2F7;vertical-align:middle}
+table.pl-tbl tbody td.l{padding-left:14px}
+table.pl-tbl tbody td.r{text-align:right;padding-right:14px}
+table.pl-tbl tbody tr:nth-child(even) td{background:#F8FAFC}
+table.pl-tbl tbody tr:hover td{background:#F1F5FA}
+table.pl-tbl tbody tr.pl-warn td{background:#FFFDF5}
+.pl-rb{display:inline-flex;align-items:center;padding:3px 9px;border-radius:7px;font-size:10px;font-weight:700;letter-spacing:.04em;white-space:nowrap}
+.pl-rb.adm{background:#E11D48;color:#fff}
+.pl-rb.cch{background:#0F172A;color:#fff}
+.pl-rb.ply{background:#EFF6FF;border:1px solid #BFDBFE;color:#1D4ED8}
+.pl-tags{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.pl-gt{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:7px;font-size:11.5px;font-weight:600;border:1px solid #DCE4F0;background:#F8FAFC;color:#334155;white-space:nowrap;text-decoration:none}
+.pl-gt b{background:#0F172A;color:#fff;font-size:10px;padding:1px 5px;border-radius:4px;line-height:1.2}
+.pl-gt.cch{background:#F1F5F9;border-color:#CBD5E1;color:#1E293B}
+.pl-gt.adm{background:#FEF2F4;border-color:#F9CFD7;color:#9F1239}
+.pl-gt.warn{background:#FFFBEB;border-color:#FCD34D;color:#B45309;font-weight:700;cursor:pointer}
+.pl-gt.warn:hover{background:#FEF3C7;border-color:#F59E0B}
+.pl-seen{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:8px;font-size:11.5px;font-weight:600;white-space:nowrap;background:#F1F5F9;color:#475569}
+.pl-seen i{width:7px;height:7px;border-radius:50%;background:#94A3B8;display:inline-block}
+.pl-seen.ok{background:#ECFDF5;color:#047857}.pl-seen.ok i{background:#10B981}
+.pl-seen.mid{background:#FFFBEB;color:#B45309}.pl-seen.mid i{background:#F59E0B}
+.pl-seen.no{background:#F8FAFC;color:#94A3B8}.pl-seen.no i{background:#CBD5E1}
+.pl-self{display:inline-block;padding:4px 10px;border-radius:7px;background:#F1F5F9;color:#64748B;font-size:11.5px;font-weight:600}
+.pl-tfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:9px 14px;background:#F8FAFC;border-top:1px solid #E6ECF4;font-size:11.5px;color:#475569}
+.pl-tfoot span{color:#64748B}
+@media (max-width:1080px){
+  .pl-prow{grid-template-columns:1fr auto}
+  .pl-prow .pl-gsel{grid-column:1 / -1}
+  .pl-prow .pl-acts{grid-column:1 / -1;justify-content:flex-start}
+}
+@media (max-width:760px){
+  .pl-pcard,.pl-ctrl{padding:14px 13px;border-radius:16px;margin-bottom:12px}
+  .pl-sbox{max-width:none;flex:1 1 100%}
+  .pl-sort{margin-left:0;width:100%;justify-content:space-between}
+  .pl-grow{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
+  .pl-grow::-webkit-scrollbar{display:none}
+  .pl-prow{grid-template-columns:1fr;gap:8px}
+}
 @media print{
   @page{size:A4 portrait;margin:6mm}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -1940,32 +2048,237 @@ async function saveNew(btn) {
   location.hash = '#mac/' + data.id + '/izin';
 }
 
-/* ---------- players (coach) ---------- */
+/* ---------- players (admin) ---------- */
+let PL_ST = { ps: [], UG: {}, act: {}, hasAct: false, q: '', role: '', grp: '', sort: 'name' };
+function fmtPersonName(raw, fallback) {
+  const s = String(raw || '').replace(/\s+/g, ' ').trim();
+  if (!s) return fallback || '';
+  const w = s.split(' ');
+  const isAllUpper = t => t.length >= 2 && t === t.toLocaleUpperCase('tr-TR') && t !== t.toLocaleLowerCase('tr-TR');
+  const hasLower = t => t !== t.toLocaleUpperCase('tr-TR');
+  const tc = t => t ? t[0].toLocaleUpperCase('tr-TR') + t.slice(1).toLocaleLowerCase('tr-TR') : '';
+  if (w.length >= 2 && isAllUpper(w[0]) && w.slice(1).some(hasLower)) {
+    return w.slice(1).map(x => isAllUpper(x) ? tc(x) : x).concat(tc(w[0])).join(' ');
+  }
+  if (s === s.toLocaleLowerCase('tr-TR') || s === s.toLocaleUpperCase('tr-TR')) return w.map(tc).join(' ');
+  return s;
+}
+function plAvatarStyle(p) {
+  if (p.role === 'admin') return 'background:linear-gradient(135deg,#E11D48,#9F1239)';
+  if (p.role === 'coach') return 'background:linear-gradient(135deg,#1E293B,#0F172A)';
+  if (!p.approved) return 'background:linear-gradient(135deg,#D97706,#B45309)';
+  const pal = [['#2563EB', '#1D4ED8'], ['#059669', '#047857'], ['#4F46E5', '#3730A3'], ['#0284C7', '#0369A1'], ['#7C3AED', '#6D28D9'], ['#0D9488', '#0F766E']];
+  let h = 0; const s = String(p.id || p.full_name || ''); for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+  const c = pal[h % pal.length];
+  return 'background:linear-gradient(135deg,' + c[0] + ',' + c[1] + ')';
+}
+function plSeenBadge(p) {
+  if (p.id === ME.p.id) return '<span class="pl-seen ok"><i></i>Çevrimiçi</span>';
+  const iso = PL_ST.act[p.id];
+  if (!iso) return '<span class="pl-seen no"><i></i>' + (p.role === 'player' ? 'Hiç girmedi' : '–') + '</span>';
+  const diff = Date.now() - new Date(iso).getTime();
+  const cls = diff < 2 * 864e5 ? 'ok' : diff < 7 * 864e5 ? 'mid' : '';
+  return '<span class="pl-seen ' + cls + '"><i></i>' + esc(fmtWhen(iso)) + '</span>';
+}
+function plFilteredUsers() {
+  const ok = PL_ST.ps.filter(p => p.approved);
+  const q = norm(PL_ST.q || ''), qRaw = (PL_ST.q || '').trim().toLocaleLowerCase('tr-TR');
+  const list = ok.filter(p => {
+    if (PL_ST.role && p.role !== PL_ST.role) return false;
+    const gs = PL_ST.UG[p.id] || [];
+    if (PL_ST.grp === '-') { if (p.role !== 'player' || gs.length) return false; }
+    else if (PL_ST.grp) { if (!gs.some(x => x.gid === PL_ST.grp)) return false; }
+    if (qRaw) {
+      const nm = fmtPersonName(p.full_name, p.email);
+      const hay = norm(nm) + ' ' + norm(gs.map(x => x.name).join(' ')) + ' ' + gs.map(x => x.forma || '').join(' ');
+      const mail = String(p.email || '').toLocaleLowerCase('tr-TR');
+      if ((!q || hay.indexOf(q) < 0) && mail.indexOf(qRaw) < 0 && ('#' + gs.map(x => x.forma || '').join(' #')).indexOf(qRaw) < 0) return false;
+    }
+    return true;
+  });
+  const rOrd = { admin: 0, coach: 1, player: 2 };
+  const byName = (a, b) => fmtPersonName(a.full_name, a.email).localeCompare(fmtPersonName(b.full_name, b.email), 'tr');
+  if (PL_ST.sort === 'seen') list.sort((a, b) => (PL_ST.act[b.id] || '').localeCompare(PL_ST.act[a.id] || '') || byName(a, b));
+  else if (PL_ST.sort === 'new') list.sort((a, b) => (b.created_at || '').localeCompare(a.created_at || '') || byName(a, b));
+  else if (PL_ST.sort === 'role') list.sort((a, b) => (rOrd[a.role] - rOrd[b.role]) || byName(a, b));
+  else list.sort(byName);
+  return list;
+}
+function plTableHTML() {
+  const ok = PL_ST.ps.filter(p => p.approved), list = plFilteredUsers();
+  const nPl = ok.filter(p => p.role === 'player').length, nCo = ok.filter(p => p.role === 'coach').length, nAd = ok.filter(p => p.role === 'admin').length;
+  const showSeen = PL_ST.hasAct;
+  const rowsHtml = list.map(p => {
+    const nm = fmtPersonName(p.full_name, p.email), gs = PL_ST.UG[p.id] || [];
+    const isWarn = p.role === 'player' && !gs.length;
+    const rBadge = p.role === 'admin' ? '<span class="pl-rb adm">YÖNETİCİ</span>' : p.role === 'coach' ? '<span class="pl-rb cch">ANTRENÖR</span>' : '<span class="pl-rb ply">OYUNCU</span>';
+    let grpHtml = '';
+    if (p.role === 'admin') grpHtml = '<span class="pl-gt adm">Tüm Gruplar · Tam Yetki</span>';
+    else if (gs.length) {
+      grpHtml = gs.map(x => x.coach
+        ? '<a class="pl-gt cch" href="#grup/' + x.gid + '">' + esc(x.name) + ' · Antrenör</a>'
+        : '<a class="pl-gt" href="#grup/' + x.gid + '">' + (x.forma ? '<b>#' + x.forma + '</b>' : '') + esc(x.name) + '</a>').join('');
+    } else if (p.role === 'player' && GR_OK && GR.length) {
+      grpHtml = '<button type="button" class="pl-gt warn" data-pladdg="' + p.id + '">⚠ Grupsuz · Gruba ekle ›</button>';
+    } else {
+      grpHtml = '<span class="mut">' + (p.role === 'coach' ? 'Grup atanmamış' : 'Grupsuz') + '</span>';
+    }
+    const acts = p.id === ME.p.id
+      ? '<span class="pl-self">Aktif hesap (sen)</span>'
+      : p.role === 'admin' ? ''
+      : '<div class="pl-acts">' +
+          (p.role === 'player' ? '<a class="pl-btn prof" href="#profil/' + p.id + '">Profil ›</a>' : '') +
+          '<button type="button" class="pl-btn" data-role="' + p.id + '|' + (p.role === 'coach' ? 'player' : 'coach') + '">' + (p.role === 'coach' ? 'Oyuncu yap' : 'Antrenör yap') + '</button>' +
+          '<button type="button" class="pl-btn" data-pw="' + p.id + '" data-pwn="' + esc(nm) + '">Şifre ver</button>' +
+          '<button type="button" class="pl-btn dan" data-unap="' + p.id + '">Onayı kaldır</button>' +
+        '</div>';
+    return '<tr class="' + (isWarn ? 'pl-warn' : '') + '">' +
+      '<td class="l"><div class="pl-u"><span class="pl-av" style="' + plAvatarStyle(p) + '">' + esc(initialsOf(nm)) + '</span><div class="pl-ui"><span class="pl-un">' + esc(nm) + '</span><span class="pl-um">' + esc(p.email || '') + '</span></div></div></td>' +
+      '<td>' + rBadge + '</td>' +
+      '<td><div class="pl-tags">' + grpHtml + '</div></td>' +
+      (showSeen ? '<td>' + plSeenBadge(p) + '</td>' : '') +
+      '<td class="r">' + acts + '</td></tr>';
+  }).join('');
+  return '<div class="rk-sec"><div class="rk-hd"><div class="rk-hdl"><span class="rk-num">02</span><h2>Kayıtlı Kullanıcılar</h2>' +
+    '<span class="rk-pill" style="background:#F1F5F9;border-color:#DCE4F0;color:#334155">' + ok.length + ' ONAYLI HESAP' + (list.length !== ok.length ? ' · ' + list.length + ' GÖSTERİLİYOR' : '') + '</span></div>' +
+    '<span class="rk-sub">Antrenör yalnızca atandığı grupları yönetir · Oyuncu onayı, şifre ve grup açma yöneticidedir</span></div>' +
+    (list.length
+      ? '<div class="rk-tscroll"><table class="pl-tbl"><thead><tr>' +
+          '<th class="l ac-r">KULLANICI</th><th class="ac-v">ROL</th><th class="ac-b">GRUPLAR &amp; FORMA</th>' +
+          (showSeen ? '<th class="ac-g">SON GİRİŞ</th>' : '') +
+          '<th class="r ac-a">HIZLI İŞLEMLER</th></tr></thead><tbody>' + rowsHtml + '</tbody></table>' +
+          '<div class="pl-tfoot"><b>Toplam ' + ok.length + ' onaylı kullanıcı · ' + nPl + ' oyuncu · ' + nCo + ' antrenör · ' + nAd + ' yönetici</b>' +
+          '<span>Oyuncuların <b>Profil ›</b> düğmesine tıklayarak sezon performans kartına doğrudan geçebilirsin</span></div></div>'
+      : '<div class="empty">Bu filtreye uyan kullanıcı bulunamadı. <button type="button" class="pl-btn" style="margin-left:8px" data-plkpi="all">Filtreyi temizle</button></div>') +
+    '</div>';
+}
+function renderPlayersTable() { const el = $('plBody'); if (el) el.innerHTML = plTableHTML(); }
+function renderPlayers() {
+  const pend = PL_ST.ps.filter(p => !p.approved), ok = PL_ST.ps.filter(p => p.approved);
+  const nPl = ok.filter(p => p.role === 'player').length;
+  const nCo = ok.filter(p => p.role === 'coach').length;
+  const nAd = ok.filter(p => p.role === 'admin').length;
+  const nNoGrp = ok.filter(p => p.role === 'player' && !(PL_ST.UG[p.id] || []).length).length;
+  const latest = PL_ST.ps.slice().sort((a, b) => (b.created_at || '').localeCompare(a.created_at || ''))[0];
+  const activeWeek = PL_ST.hasAct ? ok.filter(p => p.role === 'player' && PL_ST.act[p.id] && Date.now() - new Date(PL_ST.act[p.id]) < 7 * 864e5).length : 0;
+  const actPct = nPl ? Math.round(activeWeek / nPl * 100) : 0;
+  const grpOpts = GR_OK && GR.length ? '<option value="">Grup seç (isteğe bağlı)</option>' + GR.map(g => '<option value="' + g.id + '">' + esc(g.name) + '</option>').join('') : '';
+  const hero = '<div class="sr-hero">' +
+    '<div class="srh-bg"><svg class="srh-lines" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true"><g stroke="#fff" stroke-width="1" fill="none"><line x1="620" y1="220" x2="860" y2="28"/><line x1="770" y1="220" x2="960" y2="28"/><line x1="920" y1="220" x2="1060" y2="28"/><line x1="590" y1="168" x2="1180" y2="168"/><line x1="660" y1="120" x2="1160" y2="120" stroke-dasharray="5 5"/></g></svg><div class="srh-glow"></div></div>' +
+    '<div class="sr-stage" aria-hidden="true"><div class="sr-ring"></div><div class="sr-ring r2"></div><div class="sr-ref"></div>' +
+      '<img class="sr-ball" src="mikasa-3d.png" alt="" onerror="this.style.display=\'none\'">' +
+      '<svg class="sr-arc" viewBox="0 0 316 152"><path d="M 52,110 C 110,132 204,104 258,62" fill="none" stroke="rgba(255,59,102,.9)" stroke-width="2.4" stroke-linecap="round"/><path d="M 70,108 C 122,126 196,100 242,68" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1" stroke-linecap="round"/></svg>' +
+      '<div class="sr-fl f1"><b class="' + (pend.length ? 'neg' : 'pos') + '">' + (pend.length ? pend.length + ' ONAY BEKLEYEN' : 'TÜMÜ ONAYLI') + '</b><span>' + (pend.length ? 'HIZLI AKSİYON' : 'BEKLEYEN YOK') + '</span></div>' +
+      '<div class="sr-fl f2"><b>' + GR.length + ' AKTİF GRUP</b><span>' + (PL_ST.hasAct && nPl ? '%' + actPct + ' HAFTALIK AKTİFLİK' : ok.length + ' AKTİF HESAP') + '</span></div></div>' +
+    '<div class="srh-in">' +
+      '<div class="srh-top"><span class="srh-pill"><i></i>TVF ANALYSIS · YÖNETİM MERKEZİ</span><span class="srh-meta">' + GR.length + ' Aktif Grup' + (latest && latest.created_at ? '  ·  Son kayıt: ' + fmtWhen(latest.created_at) : '') + '</span></div>' +
+      '<h1>Oyuncular &amp; Kullanıcı Yönetimi</h1>' +
+      '<div class="sr-kpis pl-kpis">' +
+        '<div class="sr-kpi" data-plkpi="all" title="Tüm kullanıcıları göster"><b>' + ok.length + '</b><span>TOPLAM KULLANICI</span></div>' +
+        '<div class="sr-kpi" data-plkpi="player" title="Sadece oyuncuları filtrele"><b><span class="kg">' + nPl + '</span></b><span>ONAYLI OYUNCU</span></div>' +
+        '<div class="sr-kpi" data-plkpi="coach" title="Sadece antrenörleri filtrele"><b><span class="kb">' + nCo + '</span></b><span>ANTRENÖR</span></div>' +
+        '<div class="sr-kpi' + (pend.length ? ' kr-box' : '') + '" data-pljump="pend" title="Onay bekleyenlere git"><b><span class="kr">' + pend.length + '</span></b><span>ONAY BEKLEYEN</span></div>' +
+        '<div class="sr-kpi' + (nNoGrp ? ' ka-box' : '') + '" data-plkpi="nogrp" title="Grupsuz oyuncuları filtrele"><b><span class="ky">' + nNoGrp + '</span></b><span>GRUPSUZ OYUNCU</span></div>' +
+      '</div></div></div>';
+
+  const pendHtml = pend.length
+    ? '<div class="pl-pcard" id="plPend"><div class="rk-hd"><div class="rk-hdl"><span class="rk-num">01</span><h2>Onay Bekleyenler</h2><span class="rk-pill">' + pend.length + ' YENİ KAYIT</span>' +
+        (GR_OK && GR.length ? '<span class="rk-sub">Onaylarken doğrudan gruba da atayabilirsin</span>' : '') + '</div>' +
+        (pend.length > 1 ? '<button type="button" class="pl-btn dk" data-act="apall">✓ Tümünü Onayla (' + pend.length + ')</button>' : '') + '</div>' +
+        '<div class="pl-plist">' + pend.map(p => {
+          const nm = fmtPersonName(p.full_name, p.email);
+          return '<div class="pl-prow">' +
+            '<div class="pl-u"><span class="pl-av" style="' + plAvatarStyle(p) + '">' + esc(initialsOf(nm)) + '</span><div class="pl-ui"><span class="pl-un">' + esc(nm) + '</span><span class="pl-um">' + esc(p.email || '') + '</span></div></div>' +
+            '<span class="pl-dt"><i></i>' + (p.created_at ? esc(fmtWhen(p.created_at)) : esc(fdate((p.created_at || '').slice(0, 10)))) + '</span>' +
+            (grpOpts ? '<select class="pl-gsel" data-apg="' + p.id + '" aria-label="Onaylarken grup seç">' + grpOpts + '</select>' : '<div></div>') +
+            '<div class="pl-acts"><button type="button" class="pl-btn pri" data-ap="' + p.id + '">✓ Onayla</button>' +
+              '<button type="button" class="pl-btn" data-pw="' + p.id + '" data-pwn="' + esc(nm) + '">Şifre ver</button>' +
+              '<button type="button" class="pl-btn dan" data-del="' + p.id + '">Reddet</button></div></div>';
+        }).join('') + '</div></div>'
+    : '<div class="pl-pcard ok" id="plPend"><div class="pl-pempty"><div><b>✓ Onay bekleyen kayıt yok</b> · Oyuncular siteye girip "Kayıt ol" dediklerinde burada görünür.</div></div></div>';
+
+  const gCounts = {};
+  GR.forEach(g => { gCounts[g.id] = ok.filter(p => (PL_ST.UG[p.id] || []).some(x => x.gid === g.id)).length; });
+  const ctrlHtml = '<div class="pl-ctrl"><div class="pl-ctop">' +
+    '<div class="pl-sbox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>' +
+      '<input type="text" id="plSearch" value="' + esc(PL_ST.q) + '" placeholder="Ad, soyad, e-posta veya forma numarası ara…" autocomplete="off"></div>' +
+    '<div class="pl-rseg" role="tablist">' +
+      [['', 'Tümü', ok.length], ['player', 'Oyuncu', nPl], ['coach', 'Antrenör', nCo], ['admin', 'Yönetici', nAd]].map(x =>
+        '<button type="button" data-plr="' + x[0] + '" class="' + (PL_ST.role === x[0] ? 'on' : '') + '">' + x[1] + '<small>' + x[2] + '</small></button>'
+      ).join('') + '</div>' +
+    '<div class="pl-sort"><span>Sırala:</span><select id="plSort">' +
+      [['name', 'Ada göre (A–Z)'], ['seen', 'Son girişe göre'], ['new', 'En yeni kayıt'], ['role', 'Role göre']].map(x =>
+        '<option value="' + x[0] + '"' + (PL_ST.sort === x[0] ? ' selected' : '') + '>' + x[1] + '</option>'
+      ).join('') + '</select></div></div>' +
+    (GR_OK && (GR.length || nNoGrp) ? '<div class="pl-grow"><span class="pl-glbl">GRUP:</span>' +
+      '<button type="button" class="pl-gch' + (!PL_ST.grp ? ' on' : '') + '" data-plg="">Tüm gruplar<small>' + ok.length + '</small></button>' +
+      GR.map(g => '<button type="button" class="pl-gch' + (PL_ST.grp === g.id ? ' on' : '') + '" data-plg="' + g.id + '">' + esc(g.name) + '<small>' + (gCounts[g.id] || 0) + '</small></button>').join('') +
+      (nNoGrp ? '<button type="button" class="pl-gch warn' + (PL_ST.grp === '-' ? ' on' : '') + '" data-plg="-">⚠ Grupsuz<small>' + nNoGrp + '</small></button>' : '') +
+    '</div>' : '') + '</div>';
+
+  const legHtml = '<div class="sr-lgd"><b style="color:#C8102E">YÖNETİCİ</b> tüm gruplar, onay, şifre ve maç yükleme  ·  <b style="color:#0F172A">ANTRENÖR</b> sadece atandığı gruplar, ödev ve analiz  ·  <b style="color:#1D4ED8">OYUNCU</b> grup maçları, klipler, ödevler ve profil  ·  <b style="color:#B45309">⚠ Grupsuz</b> onaylı ama henüz grupta olmayan oyuncu</div>';
+
+  shell('pl', hero + pendHtml + ctrlHtml + '<div id="plBody">' + plTableHTML() + '</div>' + legHtml);
+}
+function openQuickGroupDialog(uid) {
+  const p = PL_ST.ps.find(x => x.id === uid); if (!p || !GR.length) return;
+  const nm = fmtPersonName(p.full_name, p.email);
+  dialog(esc(nm) + ' — Gruba ekle',
+    '<label class="f" for="qgGrp">GRUP</label><select class="in" id="qgGrp">' + GR.map(g => '<option value="' + g.id + '">' + esc(g.name) + '</option>').join('') + '</select>' +
+    '<label class="f" for="qgNo">FORMA NUMARASI (isteğe bağlı)</label><input type="text" id="qgNo" inputmode="numeric" placeholder="ör. 9">',
+    async () => {
+      const gid = $('qgGrp').value, fo = parseInt(($('qgNo').value || '').trim(), 10) || 0;
+      if (!gid) return dErr('Grup seç.');
+      if (!await setMember(gid, uid, true, fo)) return false;
+      toast(nm + ' "' + gName(gid) + '" grubuna eklendi');
+      viewPlayers(); return true;
+    }, 'Gruba ekle');
+}
+async function approveUser(uid) {
+  const sel = document.querySelector('[data-apg="' + uid + '"]'), gid = sel ? sel.value : '';
+  const { error } = await sb.from('profiles').update({ approved: true }).eq('id', uid);
+  if (error) { toast('Hata: ' + errTR(error)); return; }
+  if (gid) {
+    const ok = await setMember(gid, uid, true, 0);
+    toast(ok ? 'Onaylandı ve "' + gName(gid) + '" grubuna eklendi' : 'Onaylandı (gruba eklenemedi)');
+  } else toast('Onaylandı');
+  viewPlayers();
+}
+async function approveAllPending() {
+  const pend = PL_ST.ps.filter(p => !p.approved); if (!pend.length) return;
+  let okN = 0;
+  for (const p of pend) {
+    const sel = document.querySelector('[data-apg="' + p.id + '"]'), gid = sel ? sel.value : '';
+    const { error } = await sb.from('profiles').update({ approved: true }).eq('id', p.id);
+    if (!error) { okN++; if (gid) await setMember(gid, p.id, true, 0); }
+  }
+  toast(okN + ' kullanıcı onaylandı');
+  viewPlayers();
+}
 async function viewPlayers() {
   shell('pl', '<div class="empty">Yükleniyor…</div>');
   const { data: ps, error } = await sb.from('profiles').select('*').order('created_at', { ascending: true });
   if (error) { $('main').innerHTML = '<div class="card">Hata: ' + esc(errTR(error)) + '</div>'; return; }
-  const pend = ps.filter(p => !p.approved), ok = ps.filter(p => p.approved);
+  const pend = ps.filter(p => !p.approved);
   pendingCount = pend.length;
   await loadGroups();
   const UG = {};
+  const tasks = [sb.rpc('activity_summary').then(r => r, () => ({ error: true }))];
   if (GR_OK && GR.length) {
-    const [{ data: gm }, { data: gc }] = await Promise.all([sb.from('group_members').select('group_id,user_id'), sb.from('group_coaches').select('group_id,user_id')]);
-    (gm || []).forEach(x => { (UG[x.user_id] = UG[x.user_id] || []).push(gName(x.group_id)); });
-    (gc || []).forEach(x => { (UG[x.user_id] = UG[x.user_id] || []).push(gName(x.group_id) + ' (antrenör)'); });
+    tasks.push(sb.from('group_members').select('group_id,user_id,forma'), sb.from('group_coaches').select('group_id,user_id'));
   }
-  shell('pl', miniHero('TVF ANALYSIS · YÖNETİM', 'Oyuncular', ok.length + ' onaylı kullanıcı · ' + pend.length + ' onay bekleyen') + '<div class="card"><h2>Onay bekleyenler<span>' + pend.length + '</span></h2>' + (pend.length ? '<div class="scroll"><table class="t"><tr><th>Ad soyad</th><th>E-posta</th><th>Kayıt</th><th></th></tr>' +
-    pend.map(p => '<tr><td><b>' + esc(p.full_name) + '</b></td><td>' + esc(p.email) + '</td><td>' + esc(fdate((p.created_at || '').slice(0, 10))) + '</td>' +
-      '<td style="text-align:right;white-space:nowrap"><button class="btn sm red" data-ap="' + p.id + '">Onayla</button> <button class="btn sm ghost" data-pw="' + p.id + '" data-pwn="' + esc(p.full_name || p.email) + '">Şifre ver</button> <button class="btn sm ghost" data-del="' + p.id + '">Reddet</button></td></tr>').join('') +
-    '</table></div>' : '<div class="empty">Onay bekleyen yok. Oyuncular siteye girip "Kayıt ol" dediklerinde burada görünür.</div>') + '</div>' +
-    '<div class="card"><h2>Kullanıcılar<span>' + ok.length + '</span></h2><div class="mut" style="margin-bottom:8px">Antrenör yaptığın kişi sadece <b>Gruplar</b> sayfasında atadığın grupları görür ve yönetir. Oyuncu onaylama, şifre verme ve grup açma sadece yöneticidedir.</div>' +
-    '<div class="scroll"><table class="t"><tr><th>Ad soyad</th><th>E-posta</th><th>Rol</th><th>Gruplar</th><th></th></tr>' +
-    ok.map(p => '<tr><td><b>' + esc(p.full_name) + '</b></td><td>' + esc(p.email) + '</td><td>' + (p.role === 'admin' ? '<span class="role">YÖNETİCİ</span>' : p.role === 'coach' ? '<span class="role" style="background:var(--navy)">ANTRENÖR</span>' : 'Oyuncu') + '</td>' +
-      '<td>' + esc((UG[p.id] || []).join(', ')) + '</td>' +
-      '<td style="text-align:right;white-space:nowrap">' + (p.id === ME.p.id ? '<span class="mut">sen</span>' : p.role === 'admin' ? '' :
-        '<button class="btn sm ghost" data-role="' + p.id + '|' + (p.role === 'coach' ? 'player' : 'coach') + '">' + (p.role === 'coach' ? 'Oyuncu yap' : 'Antrenör yap') + '</button> ' +
-        '<button class="btn sm ghost" data-pw="' + p.id + '" data-pwn="' + esc(p.full_name || p.email) + '">Şifre ver</button> ' +
-        '<button class="btn sm ghost" data-unap="' + p.id + '">Onayı kaldır</button>') + '</td></tr>').join('') + '</table></div></div>');
+  const res = await Promise.all(tasks);
+  const actR = res[0], act = {};
+  const hasAct = !!(actR && !actR.error && Array.isArray(actR.data));
+  if (hasAct) actR.data.forEach(r => { if (r.last_seen) act[r.user_id] = r.last_seen; });
+  if (GR_OK && GR.length) {
+    const gm = (res[1] && res[1].data) || [], gc = (res[2] && res[2].data) || [];
+    gm.forEach(x => { (UG[x.user_id] = UG[x.user_id] || []).push({ gid: x.group_id, name: gName(x.group_id), forma: x.forma || 0, coach: false }); });
+    gc.forEach(x => { (UG[x.user_id] = UG[x.user_id] || []).push({ gid: x.group_id, name: gName(x.group_id), forma: 0, coach: true }); });
+  }
+  if (PL_ST.grp && PL_ST.grp !== '-' && !GR.some(g => g.id === PL_ST.grp)) PL_ST.grp = '';
+  PL_ST.ps = ps || []; PL_ST.UG = UG; PL_ST.act = act; PL_ST.hasAct = hasAct;
+  renderPlayers();
 }
 async function updProfile(id, patch, msg) {
   const { error } = await sb.from('profiles').update(patch).eq('id', id);
@@ -4459,7 +4772,7 @@ document.addEventListener('click', async e => {
   const a = t.closest('[data-act]');
   if (a) {
     const act = a.getAttribute('data-act');
-    if (act === 'logout') { closeDlg(); stopTracking(); stopClip(); history.replaceState(null, '', location.pathname); [MC, RC, PD].forEach(o => { for (const k in o) delete o[k]; }); HOME_DATA = null; HT = []; AN.t = []; TMS = null; TMS_OK = true; TCUR = null; PMS = null; RS = []; SP = { src: '', off: {} }; idbClear(); ODEV_N = 0; BASKET = []; try { localStorage.removeItem('mv_last'); } catch (x) {} if ($('bkbar')) $('bkbar').remove(); await sb.auth.signOut(); return; }
+    if (act === 'logout') { closeDlg(); stopTracking(); stopClip(); history.replaceState(null, '', location.pathname); [MC, RC, PD].forEach(o => { for (const k in o) delete o[k]; }); HOME_DATA = null; HT = []; AN.t = []; TMS = null; TMS_OK = true; TCUR = null; PMS = null; RS = []; SP = { src: '', off: {} }; PL_ST = { ps: [], UG: {}, act: {}, hasAct: false, q: '', role: '', grp: '', sort: 'name' }; idbClear(); ODEV_N = 0; BASKET = []; try { localStorage.removeItem('mv_last'); } catch (x) {} if ($('bkbar')) $('bkbar').remove(); await sb.auth.signOut(); return; }
     if (act === 'menu') { openMenu(); return; }
     if (act === 'install') { installApp(); return; }
     if (act === 'share') { shareClip(); return; }
@@ -4484,6 +4797,10 @@ document.addEventListener('click', async e => {
     if (act === 'tmerge') { openTMergeDialog(); return; }
     if (act === 'rrsave') { a.disabled = true; try { await saveRepRule(); } finally { if (a.isConnected) a.disabled = false; } return; }
     if (act === 'rrdel') { const r = RR.find(x => x.group_id === RAU.gid && (x.team_key === RAU.tkey || resolveRuleTeamKey(x) === RAU.tkey)); if (!r) return; if (a.dataset.sure !== '1') { a.dataset.sure = '1'; a.textContent = 'Emin misin? Evet, kaldır'; a.classList.add('red'); return; } delRepRule(r); return; }
+    if (act === 'apall') {
+      if (a.dataset.sure !== '1') { a.dataset.sure = '1'; a.textContent = 'Emin misin? Evet, onayla'; a.classList.add('red'); return; }
+      a.disabled = true; try { await approveAllPending(); } finally { if (a.isConnected) a.disabled = false; } return;
+    }
     if (act === 'home') { location.hash = '#'; route(); return; }
     if (act === 'pickdvw') { $('fDvw').click(); return; }
     if (act === 'cancelnew') { NEW = null; $('main').firstElementChild.outerHTML = newMatchCard(); return; }
@@ -4580,8 +4897,24 @@ document.addEventListener('click', async e => {
   if (t.closest('[data-rrall]') || t.closest('[data-rrnone]')) { const on = !!t.closest('[data-rrall]'); RAU.sel = new Set(on ? teamMatchesOf(RAU.tkey).map(m => m.id) : []); renderRepRules(); return; }
   const rre = t.closest('[data-rre]'); if (rre) { const r = RR[+rre.getAttribute('data-rre')]; if (r) { RAU.gid = r.group_id; RAU.tkey = resolveRuleTeamKey(r); RAU.sel = null; renderRepRules(); window.scrollTo(0, 0); } return; }
   const rrd = t.closest('[data-rrd]'); if (rrd) { const r = RR[+rrd.getAttribute('data-rrd')]; if (!r) return; if (rrd.dataset.sure !== '1') { rrd.dataset.sure = '1'; rrd.textContent = 'Emin misin?'; rrd.classList.add('red'); return; } delRepRule(r); return; }
-  const ap = t.closest('[data-ap]'); if (ap) { updProfile(ap.getAttribute('data-ap'), { approved: true }, 'Onaylandı'); return; }
-  const un = t.closest('[data-unap]'); if (un) { updProfile(un.getAttribute('data-unap'), { approved: false }, 'Onay kaldırıldı'); return; }
+  const plr = t.closest('[data-plr]'); if (plr) { PL_ST.role = plr.getAttribute('data-plr'); renderPlayers(); return; }
+  const plg = t.closest('[data-plg]'); if (plg) { PL_ST.grp = plg.getAttribute('data-plg'); renderPlayers(); return; }
+  const plk = t.closest('[data-plkpi]');
+  if (plk) {
+    const k = plk.getAttribute('data-plkpi');
+    if (k === 'all') { PL_ST.role = ''; PL_ST.grp = ''; PL_ST.q = ''; }
+    else if (k === 'nogrp') { PL_ST.role = 'player'; PL_ST.grp = '-'; }
+    else { PL_ST.role = k; PL_ST.grp = ''; }
+    renderPlayers(); return;
+  }
+  const plj = t.closest('[data-pljump]'); if (plj) { const el = $('plPend'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+  const pladd = t.closest('[data-pladdg]'); if (pladd) { openQuickGroupDialog(pladd.getAttribute('data-pladdg')); return; }
+  const ap = t.closest('[data-ap]'); if (ap) { ap.disabled = true; try { await approveUser(ap.getAttribute('data-ap')); } finally { if (ap.isConnected) ap.disabled = false; } return; }
+  const un = t.closest('[data-unap]');
+  if (un) {
+    if (un.dataset.sure !== '1') { un.dataset.sure = '1'; un.textContent = 'Emin misin?'; un.classList.add('red'); return; }
+    updProfile(un.getAttribute('data-unap'), { approved: false }, 'Onay kaldırıldı'); return;
+  }
   const rl = t.closest('[data-role]'); if (rl) { const [id, role] = rl.getAttribute('data-role').split('|'); updProfile(id, { role }, role === 'coach' ? 'Antrenör yapıldı' : 'Oyuncu yapıldı'); return; }
   const dl = t.closest('[data-del]');
   if (dl) {
@@ -4625,6 +4958,7 @@ document.addEventListener('change', async e => {
   const t = e.target;
   if (t.id === 'fDvw' && t.files[0]) { pickDvw(t.files[0]); t.value = ''; return; }
   if (t.id === 'nTeam' && NEW) { NEW.team = t.value; return; }
+  if (t.id === 'plSort') { PL_ST.sort = t.value; renderPlayersTable(); return; }
   if (t.id === 'oG') { fillMembers(t.value); return; }
   if (t.name === 'oW') { $('oP').style.display = t.value === 'sel' ? '' : 'none'; return; }
   if (t.hasAttribute('data-spm')) { const id = t.getAttribute('data-spm'); if (t.checked) delete SP.off[id]; else SP.off[id] = true; renderSeasonPlayer(); return; }
@@ -4677,6 +5011,9 @@ document.addEventListener('change', async e => {
   else if (t.id === 'pre' || t.id === 'post') { PREF[t.id] = Math.max(t.id === 'pre' ? 0 : 1, Math.min(20, parseInt(t.value, 10) || 0)); t.value = PREF[t.id]; lsSet('mv_pref', PREF); renderList(); hl(); }
   else if (t.id === 'auto') { PREF.auto = t.checked; lsSet('mv_pref', PREF); }
   else if (t.id === 'loop') { PREF.loop = t.checked; lsSet('mv_pref', PREF); }
+});
+document.addEventListener('input', e => {
+  if (e.target && e.target.id === 'plSearch') { PL_ST.q = e.target.value; renderPlayersTable(); }
 });
 document.addEventListener('toggle', e => { if (e.target.id === 'adv') { PREF.adv = e.target.open; lsSet('mv_pref', PREF); } }, true);
 document.addEventListener('keydown', e => {
