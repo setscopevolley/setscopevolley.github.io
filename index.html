@@ -2482,15 +2482,19 @@ const gName = id => { const g = GR.find(x => x.id === id); return g ? g.name : '
 let MG_OK = true, MG_BY_M = {}, MG_BY_G = {}, MG_LOADED = false;
 async function loadMatchGroups() {
   if (!GR_OK) { MG_OK = false; MG_BY_M = {}; MG_BY_G = {}; MG_LOADED = true; return false; }
-  const { data, error } = await sb.from('match_groups').select('match_id,group_id');
-  if (error) { MG_OK = false; MG_BY_M = {}; MG_BY_G = {}; MG_LOADED = true; return false; }
-  MG_OK = true; MG_LOADED = true; MG_BY_M = {}; MG_BY_G = {};
-  (data || []).forEach(r => {
-    if (!r.match_id || !r.group_id) return;
-    (MG_BY_M[r.match_id] = MG_BY_M[r.match_id] || new Set()).add(r.group_id);
-    (MG_BY_G[r.group_id] = MG_BY_G[r.group_id] || new Set()).add(r.match_id);
-  });
-  return true;
+  try {
+    const { data, error } = await sb.from('match_groups').select('match_id,group_id');
+    if (error) { MG_OK = false; MG_BY_M = {}; MG_BY_G = {}; MG_LOADED = true; return false; }
+    MG_OK = true; MG_LOADED = true; MG_BY_M = {}; MG_BY_G = {};
+    (data || []).forEach(r => {
+      if (!r.match_id || !r.group_id) return;
+      (MG_BY_M[r.match_id] = MG_BY_M[r.match_id] || new Set()).add(r.group_id);
+      (MG_BY_G[r.group_id] = MG_BY_G[r.group_id] || new Set()).add(r.match_id);
+    });
+    return true;
+  } catch (e) {
+    MG_OK = false; MG_BY_M = {}; MG_BY_G = {}; MG_LOADED = true; return false;
+  }
 }
 function matchGroupIds(m) {
   if (!m) return [];
@@ -2757,7 +2761,7 @@ async function viewGroups() {
       '<span class="rk-pill">' + GR.length + ' GRUP · ÇOKLU ÜYELİK DESTEKLİ</span></div>' + newBar + '</div>' + cardsHtml + '</div>' + leg;
 }
 
-let GD_ST = { id: '', g: null, players: [], G: {}, roster: {}, q: '', filt: 'all', msAll: [], gms: [], mt: '', mf: 'all', mq: '', rr: [], rrErr: false, coaches: [], C: new Set() };
+let GD_ST = { id: '', g: null, players: [], G: {}, roster: {}, q: '', filt: 'all', msAll: [], msErr: '', gms: [], mt: '', mf: 'all', mq: '', rr: [], rrErr: false, coaches: [], C: new Set() };
 function gdMemberCount() { return GD_ST.players.filter(p => !!GD_ST.G[p.id]).length; }
 function gdSyncGms() { GD_ST.gms = (GD_ST.msAll || []).filter(m => matchInGroup(m, GD_ST.id)); }
 function gdUpdateCounters() {
@@ -2845,6 +2849,7 @@ function gdMatchBulkHTML(shown) {
 }
 function gdMatchesTableHTML(shown) {
   const gid = GD_ST.id, all = GD_ST.msAll || [];
+  if (GD_ST.msErr) return '<div class="err" style="padding:10px 12px;border-radius:10px;background:#FEF2F4;border:1px solid #F9CFD7">Maçlar yüklenemedi: ' + esc(GD_ST.msErr) + '</div>';
   if (!all.length) return '<div class="empty">Sistemde henüz maç yok.</div>';
   if (!shown.length) return '<div class="empty">Bu filtreye uyan maç bulunamadı. <button type="button" class="pl-btn" style="margin-left:8px" data-gdmf="all" data-gdmt="">Filtreyi temizle</button></div>';
   const rows = shown.map(m => {
@@ -3005,6 +3010,7 @@ async function viewGroup(id) {
   ];
   const [psR, gmR, msR, rrR, gcR] = await Promise.all(tasks);
   const ps = (psR && psR.data) || [], gm = (gmR && gmR.data) || [], ms = (msR && msR.data) || [];
+  const msErr = (msR && msR.error) ? errTR(msR.error) : '';
   setTeamIndex(titleItems(ms));
   const G = {}; gm.forEach(x => { G[x.user_id] = x; });
   const gms = ms.filter(m => matchInGroup(m, id));
@@ -3013,7 +3019,7 @@ async function viewGroup(id) {
   const players = ps.filter(p => p.role === 'player');
   const coaches = ps.filter(p => p.role === 'coach').sort((a, b) => fmtPersonName(a.full_name, a.email).localeCompare(fmtPersonName(b.full_name, b.email), 'tr'));
   const C = new Set(((gcR && gcR.data) || []).map(x => x.user_id));
-  GD_ST = { id, g, players, G, roster, q: '', filt: 'all', msAll: ms, gms, mt: '', mf: 'all', mq: '', rr: (rrR && rrR.data) || [], rrErr: !!(rrR && rrR.error), coaches, C };
+  GD_ST = { id, g, players, G, roster, q: '', filt: 'all', msAll: ms, msErr, gms, mt: '', mf: 'all', mq: '', rr: (rrR && rrR.data) || [], rrErr: !!(rrR && rrR.error), coaches, C };
   renderGroupDetail();
 }
 async function setMember(gid, uid, on, forma) {
