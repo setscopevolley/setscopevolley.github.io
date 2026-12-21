@@ -3,7 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Servis Karşılama Analizi</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&family=Outfit:wght@800&display=swap" rel="stylesheet">
+<title>Servis Karşılama Analizi · SetScope Volley</title>
 <style>
 :root{
   --navy:#0F172A;--navy2:#16223C;--red:#E11D48;--red2:#C8102E;--pink:#F7CDD4;
@@ -431,7 +434,7 @@ tr.st .zd-rt{background:#fff;border-color:#CBD5E1}
 </head>
 <body>
 <div class="toolbar">
-  <div class="brand"><i></i>KARŞILAMA ANALİZİ</div>
+  <div class="brand"><svg width="26" height="26" viewBox="0 0 240 240" aria-hidden="true"><rect x="16" y="16" width="208" height="208" rx="54" fill="#0B1222" stroke="rgba(255,255,255,0.22)" stroke-width="6"/><path d="M 120,40 A 80,80 0 0 1 200,120" fill="none" stroke="#F43F5E" stroke-width="10" stroke-linecap="round"/><path d="M 120,200 A 80,80 0 0 1 40,120" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/><g transform="translate(120,120) skewX(-11) scale(1.08) translate(-52,-32)"><path d="M46,0 L10,0 L0,10 L0,28 L10,38 L34,38 L34,52 L2,52 L0,64 L38,64 L48,54 L48,36 L38,26 L14,26 L14,12 L44,12 Z" fill="#fff"/><path d="M102,0 L66,0 L56,10 L56,28 L66,38 L90,38 L90,52 L58,52 L56,64 L94,64 L104,54 L104,36 L94,26 L70,26 L70,12 L100,12 Z" fill="#F43F5E"/></g></svg><span style="font-family:'Outfit',sans-serif;font-weight:800;font-size:16px;letter-spacing:-.02em">Set<em style="font-style:normal;color:#F43F5E">Scope</em></span><span style="background:linear-gradient(135deg,#F43F5E,#BE123C);color:#fff;font-family:'Montserrat',sans-serif;font-weight:800;font-size:8px;letter-spacing:.16em;padding:3px 6px;border-radius:5px">VOLLEY</span></div>
   <button class="btn red" data-act="files">+ Maç ekle (.dvw)</button>
   <button class="btn" data-act="folder">Klasör seç</button>
   <span class="tl" style="margin-left:8px">TAKIM</span>
@@ -1176,7 +1179,7 @@ function trendSection(c, cur) {
 function heroHTML(c, cur, g) {
   var title = cur
     ? ('#' + cur.f + (cur.name ? ' ' + cur.name : '') + ' — Servis Karşılama Analizi')
-    : ((S.team || 'TVF Spor Lisesi') + ' — Servis Karşılama Analizi');
+    : ((S.team || 'SetScope Volley') + ' — Servis Karşılama Analizi');
   var meta = 'Maç dosyası yüklenmedi';
   var kpis = '', f1 = '–', f1c = 'pos', f2 = '0 ACE (=)';
   if (c && g) {
@@ -1206,7 +1209,7 @@ function heroHTML(c, cur, g) {
       '<div class="kh-fl f1"><b class="' + f1c + '">' + f1 + '</b><span>GENEL VERİMLİLİK</span></div>' +
       '<div class="kh-fl f2"><b>' + f2 + '</b><span>RAKİP SERVİS SAYISI</span></div></div>' +
     '<div class="kh-in">' +
-      '<div class="kh-top"><span class="kh-pill"><i></i>TVF ANALYSIS · KARŞILAMA MERKEZİ</span><span class="kh-meta">' + esc(meta) + '</span></div>' +
+      '<div class="kh-top"><span class="kh-pill"><i></i>SETSCOPE VOLLEY · KARŞILAMA MERKEZİ</span><span class="kh-meta">' + esc(meta) + '</span></div>' +
       '<h1>' + esc(title) + '</h1>' + kpis +
     '</div></div>';
 }

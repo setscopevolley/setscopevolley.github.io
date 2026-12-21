@@ -10,11 +10,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="TVF ANALYSIS">
+<meta name="apple-mobile-web-app-title" content="SetScope Volley">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>TVF ANALYSIS</title>
+<title>SetScope Volley</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Inter:wght@400;500;600;700&family=Montserrat:wght@800&family=Outfit:wght@800&display=swap" rel="stylesheet">
 <style>
 :root{--navy:#1C2230;--red:#C8102E;--pink:#F7CDD4;--gbg:#F2F4F7;--txt:#374151;--mut:#6B7280;--lt:#C9CED6;--dk:#374151;--line:#E4E7EC;--sel:#FBE7EA;--ok:#15803D}
 *{box-sizing:border-box;min-width:0}
@@ -72,9 +72,11 @@ body.lgm{background-color:#EDF0F5;background-image:radial-gradient(circle at 22%
   .lga-m{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;font-family:"Inter","Segoe UI",-apple-system,BlinkMacSystemFont,sans-serif}
   .lga-ml{display:flex;flex-direction:column;gap:8px;position:relative;z-index:1}
   .lga-mbr{display:flex;align-items:center;gap:10px}
-  .lga-mbr svg{width:34px;height:34px;flex:none}
-  .lga-mbr b{display:block;font-size:17.5px;font-weight:800;letter-spacing:.01em;color:#fff;line-height:1.15}
-  .lga-mbr span{display:block;font-size:12px;color:#B8C4D8;margin-top:2px}
+  .lga-mbr svg{width:38px;height:38px;flex:none}
+  .lga-mbr b{display:inline-flex;align-items:center;font-family:"Outfit","Inter",sans-serif;font-size:18px;font-weight:800;letter-spacing:-.02em;color:#fff;line-height:1.1}
+  .lga-mbr b em{font-style:normal;color:#F43F5E}
+  .lga-mbr b i{font-style:normal;margin-left:7px;background:linear-gradient(135deg,#F43F5E,#BE123C);color:#fff;font-family:"Montserrat","Inter",sans-serif;font-weight:800;font-size:8px;letter-spacing:.16em;padding:2.5px 6px;border-radius:5px;line-height:1.1}
+  .lga-mbr span{display:block;font-size:12px;color:#B8C4D8;margin-top:3px}
   .lga-mic{display:flex;align-items:center;gap:6px;padding-left:2px}
   .lga-mic i{width:28px;height:28px;border-radius:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);display:inline-flex;align-items:center;justify-content:center;font-style:normal}
   .lga-mic i svg{width:14px;height:14px;fill:none;stroke:#E2E8F0;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
@@ -101,11 +103,12 @@ a{color:inherit}
 .top{background:linear-gradient(90deg,#0D1425 0%,#141E36 55%,#1A172D 100%);color:#fff;position:sticky;top:0;z-index:40;box-shadow:0 6px 22px rgba(9,15,30,.28);border-bottom:1px solid rgba(255,255,255,.08)}
 .top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1.5px;background:linear-gradient(90deg,transparent 0%,rgba(217,22,54,.65) 18%,rgba(255,255,255,.14) 60%,transparent 100%);pointer-events:none}
 .top-in{max-width:1440px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:10px 22px;font-family:"Inter","Segoe UI",-apple-system,BlinkMacSystemFont,sans-serif}
-.brand{display:inline-flex;align-items:center;gap:10px;white-space:nowrap;cursor:pointer;margin-right:10px}
-.brand svg{width:32px;height:32px;flex:none}
-.brand-t{display:flex;flex-direction:column;line-height:1.1}
-.brand-t b{font-size:15.5px;font-weight:800;letter-spacing:.03em;color:#fff}
-.brand-t small{font-size:9px;font-weight:600;letter-spacing:.12em;color:#8899B4;margin-top:2px}
+.brand{display:inline-flex;align-items:center;gap:10px;white-space:nowrap;cursor:pointer;margin-right:12px}
+.brand svg{width:34px;height:34px;flex:none}
+.brand-t{display:inline-flex;align-items:center;gap:8px;line-height:1}
+.brand-t b{font-family:"Outfit","Inter",sans-serif;font-size:18.5px;font-weight:800;letter-spacing:-.02em;color:#fff}
+.brand-t b em{font-style:normal;color:#F43F5E}
+.brand-t small{display:inline-flex;align-items:center;background:linear-gradient(135deg,#F43F5E 0%,#BE123C 100%);color:#fff;font-family:"Montserrat","Inter",sans-serif;font-size:8.5px;font-weight:800;letter-spacing:.18em;padding:3.5px 7px;border-radius:6px;line-height:1;box-shadow:0 4px 12px rgba(225,29,72,.35)}
 .nav{display:flex;align-items:center;gap:4px}
 .nav a{display:inline-flex;align-items:center;gap:7px;color:#CBD5E1;text-decoration:none;padding:7px 12px;border-radius:10px;font-weight:500;font-size:13.5px;border:1px solid transparent;transition:background .16s,color .16s,border-color .16s}
 .nav a .ic{width:16px;height:16px;stroke-width:1.85;opacity:.75}
@@ -1716,7 +1719,7 @@ const norm = s => (s || '')
 let LANG = (() => { try { const v = localStorage.getItem('mv_lang'); return v === 'en' || v === '"en"' ? 'en' : 'tr'; } catch (e) { return 'tr'; } })();
 const I18N = {
   // giriş
-  'Maç video · klip · rapor': 'Match video · clips · reports', 'TVF Spor Lisesi — Maç video, klip, rapor': 'TVF Sports High School — match video, clips, reports',
+  'Maç video · klip · rapor': 'Match video · clips · reports', 'SetScope Volley — Maç video, klip, rapor': 'SetScope Volley — match video, clips, reports',
   'Giriş': 'Sign in', 'Kayıt ol': 'Sign up', 'E-POSTA': 'EMAIL', 'ŞİFRE': 'PASSWORD', 'Giriş yap': 'Sign in', 'Şifremi unuttum': 'Forgot password',
   'Antrenörüne haber ver, sana yeni bir geçici şifre versin. O şifreyle girdikten sonra sağ üstteki': 'Ask your coach for a temporary password. After signing in with it, use the',
   'Şifre': 'Password', 'düğmesinden kendi şifreni belirleyebilirsin.': 'button at the top right to set your own password.',
@@ -1737,9 +1740,9 @@ const I18N = {
   '1) Bu sayfayı': '1) Open this page in', "'da aç.": '.', "'de aç.": '.', '2) Sağ üstteki': '2) Tap the', 'menüsüne dokun.': 'menu at the top right.', '3)': '3) Choose',
   'Uygulamayı yükle': 'Install app', 'ya da': 'or', 'Ana ekrana ekle': 'Add to Home screen', "'yi seç.": '.', '2) Alttaki': '2) Tap the', 'Paylaş': 'Share',
   'düğmesine dokun (kare ve yukarı ok).': 'button (square with an up arrow).', 'Ana Ekrana Ekle': 'Add to Home Screen',
-  'Ana ekrandaki TVF ikonundan uygulama gibi tam ekran açılır.': 'It opens full screen like an app from the TVF icon on your home screen.',
+  'Ana ekrandaki SetScope ikonundan uygulama gibi tam ekran açılır.': 'It opens full screen like an app from the SetScope icon on your home screen.',
   // ana sayfa
-  'TVF ANALYSIS · MAÇ & VİDEO MERKEZİ': 'TVF ANALYSIS · MATCH & VIDEO CENTER', 'Maç video · klip · istatistik raporu': 'Match video · clips · statistics report',
+  'SETSCOPE VOLLEY · MAÇ & VİDEO MERKEZİ': 'SETSCOPE VOLLEY · MATCH & VIDEO CENTER', 'Maç video · klip · istatistik raporu': 'Match video · clips · statistics report',
   'Maç': 'Matches', 'Video': 'Videos', 'Takım': 'Teams', 'Profilim & İstatistikler →': 'My profile & stats →', 'TAKIM': 'TEAM', 'Tümü': 'All', 'Takım filtresi': 'Team filter',
   'video yok': 'no video', 'Diğer maçlar': 'Other matches',
   'Henüz sana açılmış maç yok. Antrenör maç paylaştığında burada görünecek.': 'No matches have been shared with you yet. They will appear here when your coach shares them.',
@@ -1771,7 +1774,7 @@ const I18N = {
   'pozitif (# +)  •': 'positive (# +)  •', 'mükemmel (#)  •': 'excellent (#)  •', 'ilk 6': 'starting 6', 'ilk 6 pasör': 'starting setter', 'Oyuna sonradan girdi': 'Came on as a substitute',
   'Rapor oluşturulamadı:': 'Could not create the report:',
   // ödevler
-  'TVF ANALYSIS · KLİP ÖDEVLERİ': 'TVF ANALYSIS · CLIP ASSIGNMENTS', 'yeni': 'new', 'devam ediyor': 'in progress', '✓ tamamlandı': '✓ completed', '← Ödevler': '← Assignments',
+  'SETSCOPE VOLLEY · KLİP ÖDEVLERİ': 'SETSCOPE VOLLEY · CLIP ASSIGNMENTS', 'yeni': 'new', 'devam ediyor': 'in progress', '✓ tamamlandı': '✓ completed', '← Ödevler': '← Assignments',
   'Antrenör notu:': "Coach's note:", 'klip izlendi': 'clips watched', 'izlendi': 'watched', 'Ödevi tamamladın 👏': 'Assignment completed 👏', 'Bu ödevde klip yok.': 'This assignment has no clips.',
   'Bu ödevde klip yok': 'This assignment has no clips', 'Ödev bulunamadı ya da bu ödev sana ait değil.': 'Assignment not found, or it is not yours.', 'Ödevlere dön': 'Back to assignments',
   'Henüz ödevin yok. Antrenörün klip ödevi gönderdiğinde burada görünecek.': 'You have no assignments yet. They will appear here when your coach sends you clips.',
@@ -1791,7 +1794,7 @@ const I18N = {
   'Henüz istatistik yok. Maç oynadıkça burada sezon özeti oluşacak.': 'No statistics yet. Your season summary will build up here as you play.',
   'Maçlarda forma numarası eşleşmedi.': 'Your jersey number did not match in the matches.', 'Antrenörünün grupta forma numaranı girmesi gerekiyor.': 'Your coach needs to enter your jersey number in the group.',
   // sezon raporu
-  'TAKIM VERİMİ': 'TEAM EFFICIENCY', 'SEZON TOPLAMI': 'SEASON TOTAL', 'TVF ANALYSIS · İSTATİSTİK MERKEZİ': 'TVF ANALYSIS · STATS CENTER', 'Bütün Takımlar — Sezon Raporu': 'All Teams — Season Report', 'Bütün Takımlar': 'All Teams', 'Hoş geldin': 'Welcome',
+  'TAKIM VERİMİ': 'TEAM EFFICIENCY', 'SEZON TOPLAMI': 'SEASON TOTAL', 'SETSCOPE VOLLEY · İSTATİSTİK MERKEZİ': 'SETSCOPE VOLLEY · STATS CENTER', 'Bütün Takımlar — Sezon Raporu': 'All Teams — Season Report', 'Bütün Takımlar': 'All Teams', 'Hoş geldin': 'Welcome',
   'GALİBİYET – MAĞL.': 'WINS – LOSSES', 'SET SKORU': 'SET SCORE', 'ATAK SAYI %': 'ATTACK KILL %', 'KARŞILAMA POZ %': 'RECEPTION POS %', 'ACE / BLOK': 'ACE / BLOCK',
   'tümü': 'all', 'hiçbiri': 'none', 'EN SKORER': 'TOP SCORER', 'EN YÜKSEK ATAK %': 'BEST ATTACK %', 'KARŞILAMA LİDERİ': 'RECEPTION LEADER', 'SERVİS & BLOK': 'SERVE & BLOCK',
   'MAÇ SONUÇLARI': 'MATCH RESULTS', 'Sezon Oyuncu İstatistikleri': 'Season Player Statistics', '← Tüm sütunları görmek için tabloyu sola kaydır →': '← Scroll the table sideways to see all columns →',
@@ -1803,7 +1806,7 @@ const I18N = {
     'excellent (#)  •  Players merged by name (same player even if the jersey number changes).  •  Rotation difference and points after reception: total of the selected matches.',
   'Maç seç.': 'Select a match.', 'Bu takımın henüz maçı yok.': 'This team has no matches yet.', 'Sezon raporu': 'Season report',
   'Henüz sana açılmış bir sezon raporu yok. Antrenörün izin verdiğinde burada görünecek.': 'No season report has been shared with you yet. It will appear here once your coach gives permission.',
-  'Tüm gruplar': 'All groups', 'TVF ANALYSIS · SEZON RAPORU': 'TVF ANALYSIS · SEASON REPORT'
+  'Tüm gruplar': 'All groups', 'SETSCOPE VOLLEY · SEZON RAPORU': 'SETSCOPE VOLLEY · SEASON REPORT'
 };
 const pl = (n, a, b) => (+n === 1 ? a : b);
 const I18N_RX = [
@@ -1969,7 +1972,7 @@ async function boot(session) {
   } catch (e) { app.innerHTML = '<div class="wrap"><div class="card"><b>Hata:</b> ' + esc(errTR(e)) + '</div></div>'; }
   finally { booting = false; if (queued) { const q = queued; queued = null; boot(q.session); } }
 }
-const TVF_LOGO = '<svg viewBox="0 0 36 36" aria-hidden="true"><polygon points="18,2 32,10 32,26 18,34 4,26 4,10" fill="#161E33" stroke="#D91636" stroke-width="2.2"/><path d="M18 3v15M5 11l13 7M31 11l-13 7" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M8 15q5 4 5 12" stroke="#D91636" stroke-width="2.2" fill="none"/><path d="M28 15q-5 4-5 12" stroke="#fff" stroke-width="2" fill="none"/><path d="M11 7q7 5 14 0" stroke="#D91636" stroke-width="2.2" fill="none"/></svg>';
+const TVF_LOGO = '<svg viewBox="0 0 240 240" aria-hidden="true"><defs><linearGradient id="ssRed" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FF4D6D"/><stop offset="52%" stop-color="#E11D48"/><stop offset="100%" stop-color="#9F1239"/></linearGradient><linearGradient id="ssBg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#1E293B"/><stop offset="100%" stop-color="#0B1222"/></linearGradient></defs><rect x="16" y="16" width="208" height="208" rx="54" fill="url(#ssBg)" stroke="rgba(255,255,255,0.2)" stroke-width="5"/><circle cx="120" cy="120" r="82" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="3"/><path d="M 120,38 A 82,82 0 0 1 202,120" fill="none" stroke="url(#ssRed)" stroke-width="9" stroke-linecap="round"/><path d="M 120,202 A 82,82 0 0 1 38,120" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"/><circle cx="120" cy="38" r="6.5" fill="#FFFFFF"/><circle cx="202" cy="120" r="6.5" fill="#F43F5E"/><circle cx="120" cy="202" r="6.5" fill="#F43F5E"/><circle cx="38" cy="120" r="6.5" fill="#FFFFFF"/><path d="M 60,76 C 92,54 148,54 180,76" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="5" stroke-linecap="round"/><path d="M 60,164 C 92,186 148,186 180,164" fill="none" stroke="rgba(244,63,94,0.42)" stroke-width="5" stroke-linecap="round"/><g transform="translate(120,120) skewX(-11) scale(1.1) translate(-52,-32)"><path d="M46,0 L10,0 L0,10 L0,28 L10,38 L34,38 L34,52 L2,52 L0,64 L38,64 L48,54 L48,36 L38,26 L14,26 L14,12 L44,12 Z" fill="#FFFFFF"/><path d="M102,0 L66,0 L56,10 L56,28 L66,38 L90,38 L90,52 L58,52 L56,64 L94,64 L104,54 L104,36 L94,26 L70,26 L70,12 L100,12 Z" fill="url(#ssRed)"/></g></svg>';
 const LGI = {
   mail: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg>',
   lock: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/><circle cx="12" cy="16" r="1.1" fill="#64748B" stroke="none"/></svg>',
@@ -1982,8 +1985,8 @@ const LGI = {
 };
 function loginShell(right) {
   document.body.classList.add('lgm');
-  return '<div class="lg"><div class="lgc"><div class="lga" role="img" aria-label="TVF Spor Lisesi — Maç video, klip, rapor"><h1 class="sr">TVF SPOR LİSESİ</h1>' +
-    '<div class="lga-m" aria-hidden="true"><div class="lga-ml"><div class="lga-mbr">' + TVF_LOGO + '<div><b>TVF SPOR LİSESİ</b><span>Maç video · klip · rapor</span></div></div>' +
+  return '<div class="lg"><div class="lgc"><div class="lga" role="img" aria-label="SetScope Volley — Maç video, klip, rapor"><h1 class="sr">SETSCOPE VOLLEY</h1>' +
+    '<div class="lga-m" aria-hidden="true"><div class="lga-ml"><div class="lga-mbr">' + TVF_LOGO + '<div><b>Set<em>Scope</em><i>VOLLEY</i></b><span>Maç video · klip · rapor</span></div></div>' +
     '<div class="lga-mic"><i>' + LGI.play + '</i><i>' + LGI.chart + '</i><i>' + LGI.clip + '</i></div></div>' +
     '<div class="lga-mb"><img src="mikasa-3d.png" alt="" onerror="this.style.display=\'none\'"></div></div></div>' +
     '<div class="lgf"><div class="lgl">' + langBtn('lt') + '</div>' + right + '</div></div></div>';
@@ -2282,7 +2285,7 @@ function homeHero(msAll) {
         '<img class="ha-ball" src="mikasa-3d.png" alt="" onerror="this.style.display=\'none\'"></div>' +
     '</div>' +
     '<div class="ha-in"><div class="ha-left">' +
-      '<div class="ha-top"><span class="ha-pill"><i></i>TVF ANALYSIS · MAÇ &amp; VİDEO MERKEZİ</span><span class="ha-sub">Maç video · klip · istatistik raporu</span></div>' +
+      '<div class="ha-top"><span class="ha-pill"><i></i>SETSCOPE VOLLEY · MAÇ &amp; VİDEO MERKEZİ</span><span class="ha-sub">Maç video · klip · istatistik raporu</span></div>' +
       '<h2>Hoş geldin' + (nm ? ', ' + esc(nm) : '') + '</h2>' +
       '<div class="ha-kpis">' +
         '<span class="ha-kpi"><b>' + list.length + '</b> Maç</span>' +
@@ -2525,7 +2528,7 @@ function renderPlayers() {
       '<div class="sr-fl f1"><b class="' + (pend.length ? 'neg' : 'pos') + '">' + (pend.length ? pend.length + ' ONAY BEKLEYEN' : 'TÜMÜ ONAYLI') + '</b><span>' + (pend.length ? 'HIZLI AKSİYON' : 'BEKLEYEN YOK') + '</span></div>' +
       '<div class="sr-fl f2"><b>' + GR.length + ' AKTİF GRUP</b><span>' + (PL_ST.hasAct && nPl ? '%' + actPct + ' HAFTALIK AKTİFLİK' : ok.length + ' AKTİF HESAP') + '</span></div></div>' +
     '<div class="srh-in">' +
-      '<div class="srh-top"><span class="srh-pill"><i></i>TVF ANALYSIS · YÖNETİM MERKEZİ</span><span class="srh-meta">' + GR.length + ' Aktif Grup' + (latest && latest.created_at ? '  ·  Son kayıt: ' + fmtWhen(latest.created_at) : '') + '</span></div>' +
+      '<div class="srh-top"><span class="srh-pill"><i></i>SETSCOPE VOLLEY · YÖNETİM MERKEZİ</span><span class="srh-meta">' + GR.length + ' Aktif Grup' + (latest && latest.created_at ? '  ·  Son kayıt: ' + fmtWhen(latest.created_at) : '') + '</span></div>' +
       '<h1>Oyuncular &amp; Kullanıcı Yönetimi</h1>' +
       '<div class="sr-kpis pl-kpis">' +
         '<div class="sr-kpi" data-plkpi="all" title="Tüm kullanıcıları göster"><b>' + ok.length + '</b><span>TOPLAM KULLANICI</span></div>' +
@@ -2864,7 +2867,7 @@ async function viewGroups() {
       '<div class="sr-fl f1"><b class="pos">OTOMATİK ERİŞİM</b><span>GRUP MAÇLARI ÜYELERE AÇILIR</span></div>' +
       '<div class="sr-fl f2"><b>' + totMatch + ' BAĞLI MAÇ</b><span>' + (isAdmin() ? repGrpCnt + ' GRUPTA RAPOR İZNİ' : GR.length + ' AKTİF TAKIM') + '</span></div></div>' +
     '<div class="srh-in">' +
-      '<div class="srh-top"><span class="srh-pill"><i></i>TVF ANALYSIS · TAKIM &amp; GRUP MERKEZİ</span><span class="srh-meta">Oyuncu kadroları · forma numaraları · maç ve rapor yetkileri</span></div>' +
+      '<div class="srh-top"><span class="srh-pill"><i></i>SETSCOPE VOLLEY · TAKIM &amp; GRUP MERKEZİ</span><span class="srh-meta">Oyuncu kadroları · forma numaraları · maç ve rapor yetkileri</span></div>' +
       '<h1>' + (isAdmin() ? 'Gruplar &amp; Kadro Yönetimi' : 'Gruplarım &amp; Kadrolar') + '</h1>' +
       '<div class="sr-kpis">' +
         '<div class="sr-kpi"><b>' + GR.length + '</b><span>AKTİF GRUP</span></div>' +
@@ -2874,7 +2877,7 @@ async function viewGroups() {
       '</div></div></div>';
 
   const newBar = isAdmin()
-    ? '<div class="gr-new"><input type="text" id="gNew" placeholder="Yeni grup adı (ör. Milli Takım U19, TVF 1. Lig)…"><button type="button" class="pl-btn pri" style="height:38px;padding:0 16px" data-act="newgroup">+ Yeni Grup Oluştur</button></div>'
+    ? '<div class="gr-new"><input type="text" id="gNew" placeholder="Yeni grup adı (ör. Milli Takım U19, A Takım 1. Lig)…"><button type="button" class="pl-btn pri" style="height:38px;padding:0 16px" data-act="newgroup">+ Yeni Grup Oluştur</button></div>'
     : '';
 
   const cardsHtml = GR.length
@@ -3732,7 +3735,7 @@ async function shareClip() {
   const url = location.origin + location.pathname + '#mac/' + CV.M.row.id + '/klip/' + a.i;
   const text = '#' + a.f + ' ' + pname(a.f) + ' • ' + SK[a.k] + ' ' + EVL[a.e] + ' • ' + a.set + '. set ' + score(a) + ' • ' + CV.M.row.title;
   if (navigator.share && /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)) {
-    try { await navigator.share({ title: 'TVF klip', text, url }); return; } catch (e) { if (e && e.name === 'AbortError') return; }
+    try { await navigator.share({ title: 'SetScope Volley klip', text, url }); return; } catch (e) { if (e && e.name === 'AbortError') return; }
   }
   try { await navigator.clipboard.writeText(url); toast('Klip linki kopyalandı. WhatsApp\'a yapıştırıp gönderebilirsin.'); }
   catch (e) { dialog('Klip linki', '<div class="mut" style="margin-bottom:6px">Linki kopyalayıp gönder:</div><input type="text" id="shu" value="' + esc(url) + '" readonly>', () => true, 'Tamam'); }
@@ -3921,7 +3924,7 @@ function renderActivity() {
       '<div class="sr-fl f1"><b class="pos">%' + actPct + ' HAFTALIK KATILIM</b><span>' + actList.length + ' / ' + rows.length + ' OYUNCU AKTİF</span></div>' +
       '<div class="sr-fl f2"><b class="' + (pasList.length ? 'neg' : 'pos') + '">' + (pasList.length ? pasList.length + ' PASİF OYUNCU' : 'TÜMÜ AKTİF') + '</b><span>' + (pasList.length ? '7 GÜNDÜR GİRİŞ YOK' : 'HARİKA KATILIM') + '</span></div></div>' +
     '<div class="srh-in">' +
-      '<div class="srh-top"><span class="srh-pill"><i></i>TVF ANALYSIS · AKTİVİTE TAKİP</span><span class="srh-meta">' + rows.length + ' oyuncu · son 7 gün izleme süresi, klip ve rapor takibi</span></div>' +
+      '<div class="srh-top"><span class="srh-pill"><i></i>SETSCOPE VOLLEY · AKTİVİTE TAKİP</span><span class="srh-meta">' + rows.length + ' oyuncu · son 7 gün izleme süresi, klip ve rapor takibi</span></div>' +
       '<h1>Oyuncu Aktivitesi &amp; İzleme Takibi</h1>' +
       '<div class="sr-kpis pl-kpis">' +
         '<div class="sr-kpi" data-akst="act" title="Aktif oyuncuları filtrele"><b><span class="kg">' + actList.length + ' / ' + rows.length + '</span></b><span>7 GÜNDE GİREN</span></div>' +
@@ -4251,7 +4254,7 @@ function renderOdevlerCoach() {
       '<div class="sr-fl f1"><b class="pos">%' + avgPct + ' BİTİRME</b><span>GENEL TAMAMLAMA ORANI</span></div>' +
       '<div class="sr-fl f2"><b>' + totClips + ' KLİP ÖDEVİ</b><span>' + GR.length + ' GRUPTA AKTİF TAKİP</span></div></div>' +
     '<div class="srh-in">' +
-      '<div class="srh-top"><span class="srh-pill"><i></i>TVF ANALYSIS · KLİP ÖDEV MERKEZİ</span><span class="srh-meta">Oyuncu klip ödevleri · izleme yüzdesi · antrenör notları</span></div>' +
+      '<div class="srh-top"><span class="srh-pill"><i></i>SETSCOPE VOLLEY · KLİP ÖDEV MERKEZİ</span><span class="srh-meta">Oyuncu klip ödevleri · izleme yüzdesi · antrenör notları</span></div>' +
       '<h1>Ödevler &amp; İlerleme Takibi</h1>' +
       '<div class="sr-kpis">' +
         '<div class="sr-kpi"><b>' + as.length + '</b><span>TOPLAM ÖDEV</span></div>' +
@@ -4297,7 +4300,7 @@ async function viewOdevler() {
         '<img class="sr-ball" src="mikasa-3d.png" alt="" onerror="this.style.display=\'none\'">' +
         '<div class="sr-fl f1"><b class="pos">' + totD + ' / ' + totN + ' KLİP</b><span>İZLEME İLERLEMEN</span></div></div>' +
       '<div class="srh-in">' +
-        '<div class="srh-top"><span class="srh-pill"><i></i>TVF ANALYSIS · KLİP ÖDEVLERİM</span><span class="srh-meta">Antrenörün sana özel paylaştığı klip çalışmaları</span></div>' +
+        '<div class="srh-top"><span class="srh-pill"><i></i>SETSCOPE VOLLEY · KLİP ÖDEVLERİM</span><span class="srh-meta">Antrenörün sana özel paylaştığı klip çalışmaları</span></div>' +
         '<h1>Ödevlerim</h1>' +
         '<div class="sr-kpis">' +
           '<div class="sr-kpi"><b>' + rows.length + '</b><span>TOPLAM ÖDEV</span></div>' +
@@ -4511,10 +4514,10 @@ function calcFifaRatings(S, tot, sp, dg) {
   const ovr = clamp(ovrRaw, 64, 99);
 
   const tier = ovr >= 85
-    ? { key: 'elit', tag: 'TVF ELİT', pillCls: '', f1: '#FFF2B8', f2: '#E5B64C', f3: '#9A6B19', f4: '#F7D57E', b1: '#1E142C', b2: '#111C38', b3: '#2B1228', b4: '#0B1120', beam: '#E11D48', j1: '#F43F5E', j2: '#C8102E', j3: '#7F0B22', g1: 'rgba(245,200,90,.42)', g2: 'rgba(225,29,72,.28)', tbg: 'linear-gradient(135deg,#E11D48,#9F1239)', sub: '#E7C26B', ovr1: '#FFF8DC', ovr2: '#F5CF6B', ovr3: '#C7922B', line: 'rgba(245,207,107,.55)' }
+    ? { key: 'elit', tag: 'SETSCOPE ELİT', pillCls: '', f1: '#FFF2B8', f2: '#E5B64C', f3: '#9A6B19', f4: '#F7D57E', b1: '#1E142C', b2: '#111C38', b3: '#2B1228', b4: '#0B1120', beam: '#E11D48', j1: '#F43F5E', j2: '#C8102E', j3: '#7F0B22', g1: 'rgba(245,200,90,.42)', g2: 'rgba(225,29,72,.28)', tbg: 'linear-gradient(135deg,#E11D48,#9F1239)', sub: '#E7C26B', ovr1: '#FFF8DC', ovr2: '#F5CF6B', ovr3: '#C7922B', line: 'rgba(245,207,107,.55)' }
     : ovr >= 75
-      ? { key: 'altin', tag: 'TVF ALTIN', pillCls: ' gld', f1: '#FFF6CC', f2: '#EAB308', f3: '#A16207', f4: '#FDE047', b1: '#172554', b2: '#0F172A', b3: '#1E293B', b4: '#0B1120', beam: '#F59E0B', j1: '#2563EB', j2: '#1D4ED8', j3: '#1E3A8A', g1: 'rgba(250,204,21,.36)', g2: 'rgba(37,99,235,.24)', tbg: 'linear-gradient(135deg,#D97706,#92400E)', sub: '#FDE68A', ovr1: '#FFFBEB', ovr2: '#FCD34D', ovr3: '#CA8A04', line: 'rgba(250,204,21,.5)' }
-      : { key: 'gumus', tag: 'TVF GÜMÜŞ', pillCls: ' slv', f1: '#F8FAFC', f2: '#CBD5E1', f3: '#64748B', f4: '#E2E8F0', b1: '#1E293B', b2: '#0F172A', b3: '#1E293B', b4: '#0B1120', beam: '#38BDF8', j1: '#475569', j2: '#334155', j3: '#1E293B', g1: 'rgba(203,213,225,.32)', g2: 'rgba(56,189,248,.22)', tbg: 'linear-gradient(135deg,#475569,#1E293B)', sub: '#CBD5E1', ovr1: '#FFFFFF', ovr2: '#E2E8F0', ovr3: '#94A3B8', line: 'rgba(203,213,225,.48)' };
+      ? { key: 'altin', tag: 'SETSCOPE ALTIN', pillCls: ' gld', f1: '#FFF6CC', f2: '#EAB308', f3: '#A16207', f4: '#FDE047', b1: '#172554', b2: '#0F172A', b3: '#1E293B', b4: '#0B1120', beam: '#F59E0B', j1: '#2563EB', j2: '#1D4ED8', j3: '#1E3A8A', g1: 'rgba(250,204,21,.36)', g2: 'rgba(37,99,235,.24)', tbg: 'linear-gradient(135deg,#D97706,#92400E)', sub: '#FDE68A', ovr1: '#FFFBEB', ovr2: '#FCD34D', ovr3: '#CA8A04', line: 'rgba(250,204,21,.5)' }
+      : { key: 'gumus', tag: 'SETSCOPE GÜMÜŞ', pillCls: ' slv', f1: '#F8FAFC', f2: '#CBD5E1', f3: '#64748B', f4: '#E2E8F0', b1: '#1E293B', b2: '#0F172A', b3: '#1E293B', b4: '#0B1120', beam: '#38BDF8', j1: '#475569', j2: '#334155', j3: '#1E293B', g1: 'rgba(203,213,225,.32)', g2: 'rgba(56,189,248,.22)', tbg: 'linear-gradient(135deg,#475569,#1E293B)', sub: '#CBD5E1', ovr1: '#FFFFFF', ovr2: '#E2E8F0', ovr3: '#94A3B8', line: 'rgba(203,213,225,.48)' };
 
   const attrs = [
     { k: 'ATK', name: 'ATAK', v: ATK, tip: 'Atak: ' + tot.A[3] + ' / ' + tot.A[0] + ' (' + pct(tot.A[3], tot.A[0]) + ')' },
@@ -4556,7 +4559,7 @@ function playerCard(name, S, tot, sp, dg, grp, R) {
           '<div class="fut-pos">' + (ROLEK[role] || 'OYN') + '</div>' +
           '<div class="fut-sep"></div>' +
           '<svg class="fut-flag" viewBox="0 0 30 20" aria-label="TR"><rect width="30" height="20" fill="#E30A17"/><circle cx="12.5" cy="10" r="5" fill="#fff"/><circle cx="13.8" cy="10" r="4" fill="#E30A17"/><polygon points="18.5,10 20.6,10.7 19.3,9 19.3,11 20.6,9.3" fill="#fff"/></svg>' +
-          '<svg class="fut-crest" viewBox="0 0 36 36" aria-hidden="true"><polygon points="18,2 32,10 32,26 18,34 4,26 4,10" fill="#0F172A" stroke="' + t.f2 + '" stroke-width="2.2"/><path d="M18 4v14M6 11l12 7M30 11l-12 7" stroke="#E11D48" stroke-width="2.2"/></svg>' +
+          '<svg class="fut-crest" viewBox="0 0 240 240" aria-hidden="true"><rect x="16" y="16" width="208" height="208" rx="54" fill="#0B1222" stroke="' + t.f2 + '" stroke-width="10"/><path d="M 120,42 A 78,78 0 0 1 198,120" fill="none" stroke="#F43F5E" stroke-width="11" stroke-linecap="round"/><path d="M 120,198 A 78,78 0 0 1 42,120" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"/><g transform="translate(120,120) skewX(-11) scale(1.06) translate(-52,-32)"><path d="M46,0 L10,0 L0,10 L0,28 L10,38 L34,38 L34,52 L2,52 L0,64 L38,64 L48,54 L48,36 L38,26 L14,26 L14,12 L44,12 Z" fill="#fff"/><path d="M102,0 L66,0 L56,10 L56,28 L66,38 L90,38 L90,52 L58,52 L56,64 L94,64 L104,54 L104,36 L94,26 L70,26 L70,12 L100,12 Z" fill="#F43F5E"/></g></svg>' +
         '</div>' +
         '<div class="fut-art">' +
           '<span class="fut-tag">' + t.tag + '</span>' +
@@ -4578,7 +4581,7 @@ function playerCard(name, S, tot, sp, dg, grp, R) {
         '<div class="fut-mid"></div>' +
         '<div class="fut-col">' + rightCols.map(a => '<div class="fut-row" data-tip="' + esc(a.tip) + '"><b>' + a.v + '</b><span>' + a.k + '</span></div>').join('') + '</div>' +
       '</div>' +
-      '<div class="fut-bot">TVF · ' + esc(sez) + '</div>' +
+      '<div class="fut-bot">SETSCOPE · ' + esc(sez) + '</div>' +
     '</div></div></div>';
 }
 function heatCourt(acts, kind, mode, label) {
@@ -4718,7 +4721,7 @@ function renderProfile() {
   const hero = '<div class="pf-hero"><div class="pf-bg" aria-hidden="true"><div class="pf-rays"></div><div class="pf-glow"></div></div>' +
     playerCard(PROF.name, S, tot, sp, dg, grp, R) +
     '<div class="pf-right">' +
-      '<div class="pf-top"><div><span class="pf-pill"><i></i>TVF ANALYSIS · OYUNCU PERFORMANS KARTI</span>' +
+      '<div class="pf-top"><div><span class="pf-pill"><i></i>SETSCOPE VOLLEY · OYUNCU PERFORMANS KARTI</span>' +
         '<div class="pf-title">' + esc(PROF.name) + '<small>' + (S.forma ? '#' + S.forma + ' · ' : '') + ns + ' Maç · ' + sp + ' Set</small></div></div>' +
         '<div style="display:flex;align-items:center;gap:8px">' + backBtn + '<span class="pf-ovrpill' + R.tier.pillCls + '">' + R.tier.tag + ' · ' + R.ovr + ' OVR</span></div></div>' +
       '<div class="pf-kpis">' +
@@ -4814,7 +4817,7 @@ async function viewAnaliz(tab) {
   const sd = (tab === 'sezon' && sel.length) ? computeSeasonData(sel) : null;
   const heroHtml = (tab === 'karsilama' || tab === 'rakip') && P_.length
     ? '<div id="srHero"></div>'
-    : '<div id="srHero">' + (sd ? seasonHeroHTML(sd) : miniHero('TVF ANALYSIS · İSTATİSTİK', 'Analiz', 'Sezon raporu · servis karşılama · rakip analizi')) + '</div>';
+    : '<div id="srHero">' + (sd ? seasonHeroHTML(sd) : miniHero('SETSCOPE VOLLEY · İSTATİSTİK', 'Analiz', 'Sezon raporu · servis karşılama · rakip analizi')) + '</div>';
   const tabsHtml = '<div class="an-tabs" role="tablist">' + antList().map(t => '<a href="#analiz/' + t[0] + '" class="' + (t[0] === tab ? 'on' : '') + '">' + t[1] + '</a>').join('') + '</div>';
   const actsHtml = tab === 'sezon'
     ? '<div class="an-acts" id="srAct">' + seasonActionsHTML(sd) + '</div>'
@@ -4993,7 +4996,7 @@ function refreshSeasonView() {
   if (AN.tab !== 'sezon' || !AN.P || !$('anb')) return;
   const sel = AN.P.filter(x => !AN.off[x.m.id]);
   const sd = sel.length ? computeSeasonData(sel) : null;
-  if ($('srHero')) $('srHero').innerHTML = sd ? seasonHeroHTML(sd) : miniHero('TVF ANALYSIS · İSTATİSTİK', 'Analiz', 'Sezon raporu · servis karşılama · rakip analizi');
+  if ($('srHero')) $('srHero').innerHTML = sd ? seasonHeroHTML(sd) : miniHero('SETSCOPE VOLLEY · İSTATİSTİK', 'Analiz', 'Sezon raporu · servis karşılama · rakip analizi');
   if ($('srAct')) $('srAct').innerHTML = seasonActionsHTML(sd);
   $('anb').innerHTML = sd ? seasonBodyHTML(sd) : '<div class="card empty">Maç seç.</div>';
 }
@@ -5101,7 +5104,7 @@ function seasonHeroHTML(D) {
   const grpLbl = D.grpLbl || (AN.g ? gName(AN.g) : 'Tüm gruplar');
   const heading = allTeams || teamList.length > 1
     ? 'Bütün Takımlar — Sezon Raporu'
-    : (teamList[0] || 'TVF Spor Lisesi') + ' — Sezon Raporu';
+    : (teamList[0] || 'SetScope Volley') + ' — Sezon Raporu';
   const dateRange = D.ds.length ? fdate(D.ds[0]) + (D.ds.length > 1 ? ' – ' + fdate(D.ds[D.ds.length - 1]) : '') : '';
   const metaParts = [grpLbl];
   if (dateRange) metaParts.push(dateRange);
@@ -5116,7 +5119,7 @@ function seasonHeroHTML(D) {
       '<div class="sr-fl f1"><b class="' + (kk >= 0 ? 'pos' : 'neg') + '">' + (kk > 0 ? '+' + kk : kk) + ' K-K</b><span>TAKIM VERİMİ</span></div>' +
       '<div class="sr-fl f2"><b>' + tt.pts + ' SAYI</b><span>SEZON TOPLAMI</span></div></div>' +
     '<div class="srh-in">' +
-      '<div class="srh-top"><span class="srh-pill"><i></i>TVF ANALYSIS · İSTATİSTİK MERKEZİ</span><span class="srh-meta">' + esc(metaParts.join('  ·  ')) + '</span></div>' +
+      '<div class="srh-top"><span class="srh-pill"><i></i>SETSCOPE VOLLEY · İSTATİSTİK MERKEZİ</span><span class="srh-meta">' + esc(metaParts.join('  ·  ')) + '</span></div>' +
       '<h1>' + esc(heading) + '</h1>' +
       '<div class="sr-kpis">' +
         '<div class="sr-kpi"><b><span class="kg">' + D.W + '</span><em>–</em><span class="kr">' + D.L + '</span></b><span>GALİBİYET – MAĞL.</span></div>' +
@@ -5594,7 +5597,7 @@ function rakipHeroHTML(team, D, weakRot, weakRec) {
       '<svg class="sr-arc" viewBox="0 0 316 152"><path d="M 52,110 C 110,132 204,104 258,62" fill="none" stroke="rgba(255,59,102,.9)" stroke-width="2.4" stroke-linecap="round"/><path d="M 70,108 C 122,126 196,100 242,68" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1" stroke-linecap="round"/></svg>' +
       fl1 + fl2 + '</div>' +
     '<div class="srh-in">' +
-      '<div class="srh-top"><span class="srh-pill"><i></i>TVF ANALYSIS · RAKİP SCOUTING</span><span class="srh-meta">' + esc(metaParts.join('  ·  ')) + '</span></div>' +
+      '<div class="srh-top"><span class="srh-pill"><i></i>SETSCOPE VOLLEY · RAKİP SCOUTING</span><span class="srh-meta">' + esc(metaParts.join('  ·  ')) + '</span></div>' +
       '<h1>' + esc(team) + ' — Rakip Analizi</h1>' +
       '<div class="sr-kpis">' +
         '<div class="sr-kpi"><b><span class="kg">' + D.W + '</span><em>–</em><span class="kr">' + D.L + '</span></b><span>MAÇ (G – M)</span></div>' +
@@ -5636,7 +5639,7 @@ function renderRakip() {
 
   if ($('srHero')) $('srHero').innerHTML = D.sel.length
     ? rakipHeroHTML(tnm(AN.opp), D, weakRot, weakRec)
-    : miniHero('TVF ANALYSIS · RAKİP SCOUTING', tnm(AN.opp) + ' — Rakip Analizi', 'Analiz etmek için aşağıdan en az bir maç seç');
+    : miniHero('SETSCOPE VOLLEY · RAKİP SCOUTING', tnm(AN.opp) + ' — Rakip Analizi', 'Analiz etmek için aşağıdan en az bir maç seç');
 
   // Opponent selector & match filter bar
   let h = '<div class="rk-ctrl noprint"><div class="rk-ctrl-top">' +
@@ -5913,7 +5916,7 @@ function renderRepRules() {
       '<div class="sr-fl f1"><b class="pos">OTOMATİK GÜNCELLEME</b><span>YENİ MAÇLAR İZNE EKLENİR</span></div>' +
       '<div class="sr-fl f2"><b>' + rrList.length + ' AKTİF KURAL</b><span>' + grpSet.size + ' GRUPTA SEZON RAPORU</span></div></div>' +
     '<div class="srh-in">' +
-      '<div class="srh-top"><span class="srh-pill"><i></i>TVF ANALYSIS · SEZON RAPORU YETKİLERİ</span><span class="srh-meta">Hangi grubun oyuncuları hangi takımın sezon raporunu görecek</span></div>' +
+      '<div class="srh-top"><span class="srh-pill"><i></i>SETSCOPE VOLLEY · SEZON RAPORU YETKİLERİ</span><span class="srh-meta">Hangi grubun oyuncuları hangi takımın sezon raporunu görecek</span></div>' +
       '<h1>Oyunculara Sezon Raporu İzni</h1>' +
       '<div class="sr-kpis">' +
         '<div class="sr-kpi"><b>' + rrList.length + '</b><span>AKTİF İZİN</span></div>' +
@@ -6018,7 +6021,7 @@ function spSide(r) {   // raporu açılan takım bu maçta hangi tarafta?
 async function viewSeasonPlayer() {
   shell('sezon', '<div class="empty">Yükleniyor…</div>');
   await Promise.all([loadReportSources(), loadTMerge(), loadPMerge()]);
-  if (!RS.length) { shell('sezon', miniHero('TVF ANALYSIS · SEZON RAPORU', 'Sezon Raporu', '') + '<div class="card empty">Henüz sana açılmış bir sezon raporu yok. Antrenörün izin verdiğinde burada görünecek.</div>'); return; }
+  if (!RS.length) { shell('sezon', miniHero('SETSCOPE VOLLEY · SEZON RAPORU', 'Sezon Raporu', '') + '<div class="card empty">Henüz sana açılmış bir sezon raporu yok. Antrenörün izin verdiğinde burada görünecek.</div>'); return; }
   if (!RS.some(r => r.team_key === SP.src)) { SP.src = RS[0].team_key; SP.off = {}; }
   const tkey = SP.src;
   try {
@@ -6058,7 +6061,7 @@ function renderSeasonPlayer() {
     }).join('') + '</div></div>' : '';
   const panel = '<div class="an-panel noprint"><div class="an-top"><div class="an-tabs"><a class="on">Sezon raporu · ' + esc(src.team_name) + '</a></div><div class="an-acts"><button type="button" class="sr-btn-p" data-act="printrep"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7" rx="1"/></svg>Yazdır / PDF</button></div></div>' +
     (srcHtml || mch ? '<div class="an-sep"></div>' + srcHtml + mch : '') + '</div>';
-  $('main').innerHTML = '<div id="srHero">' + (sd ? seasonHeroHTML(sd) : miniHero('TVF ANALYSIS · SEZON RAPORU', src.team_name + ' — Sezon Raporu', '')) + '</div>' + panel +
+  $('main').innerHTML = '<div id="srHero">' + (sd ? seasonHeroHTML(sd) : miniHero('SETSCOPE VOLLEY · SEZON RAPORU', src.team_name + ' — Sezon Raporu', '')) + '</div>' + panel +
     '<div id="anb">' + (sd ? seasonBodyHTML(sd) : '<div class="card empty">' + (P_.length ? 'Maç seç.' : 'Bu takımın henüz maçı yok.') + '</div>') + '</div>';
 }
 
@@ -6128,7 +6131,7 @@ function shell(active, body) {
   const it = navItems(), bot = isCoach() ? ['home', 'odev', 'an', 'act'] : RS.length ? ['home', 'odev', 'sezon', 'prof'] : ['home', 'odev', 'prof'];
   const SHORT = { home: 'Maçlar', odev: 'Ödevler', an: 'Analiz', act: 'Aktivite', prof: 'Profil', sezon: 'Sezon' };
   const nm = ME.p.full_name || ME.user.email;
-  app.innerHTML = '<div class="top"><div class="top-in"><div class="brand" data-act="home">' + TVF_LOGO + '<span class="brand-t"><b>TVF ANALYSIS</b></span></div><div class="nav">' +
+  app.innerHTML = '<div class="top"><div class="top-in"><div class="brand" data-act="home">' + TVF_LOGO + '<span class="brand-t"><b>Set<em>Scope</em></b><small>VOLLEY</small></span></div><div class="nav">' +
     it.map(x => '<a href="' + x[1] + '" class="' + (active === x[0] ? 'on' : '') + '">' + ic(x[0]) + x[2] + badge(x[0]) + '</a>').join('') + '</div>' +
     '<div class="who"><span class="who-u" data-act="menu" role="button" tabindex="0" aria-label="Menüyü aç"><span class="who-av">' + esc(initialsOf(nm)) + '</span><span class="nm"><b>' + esc(nm) + '</b></span>' + (isAdmin() ? '<span class="role">YÖNETİCİ</span>' : isCoach() ? '<span class="role">ANTRENÖR</span>' : '') + '</span>' +
     langBtn() + '<button class="top-pw" data-act="mypw">' + LGI.lock + 'Şifre</button><button class="top-out" data-act="logout">Çıkış</button></div></div></div><div class="wrap" id="main">' + body + '</div>' +
@@ -6162,8 +6165,8 @@ async function installApp() {
   if (DEFER) { const e = DEFER; DEFER = null; closeDlg(); e.prompt(); try { await e.userChoice; } catch (x) {} return; }
   const ios = /iPhone|iPad|iPod/i.test(navigator.userAgent);
   dialog('Uygulamayı telefona yükle', ios
-    ? '<p style="line-height:1.6">1) Bu sayfayı <b>Safari</b>\'de aç.<br>2) Alttaki <b>Paylaş</b> düğmesine dokun (kare ve yukarı ok).<br>3) <b>Ana Ekrana Ekle</b>\'yi seç.</p><p class="mut">Ana ekrandaki TVF ikonundan uygulama gibi tam ekran açılır.</p>'
-    : '<p style="line-height:1.6">1) Bu sayfayı <b>Chrome</b>\'da aç.<br>2) Sağ üstteki <b>⋮</b> menüsüne dokun.<br>3) <b>Uygulamayı yükle</b> ya da <b>Ana ekrana ekle</b>\'yi seç.</p><p class="mut">Ana ekrandaki TVF ikonundan uygulama gibi tam ekran açılır.</p>', () => true, 'Tamam');
+    ? '<p style="line-height:1.6">1) Bu sayfayı <b>Safari</b>\'de aç.<br>2) Alttaki <b>Paylaş</b> düğmesine dokun (kare ve yukarı ok).<br>3) <b>Ana Ekrana Ekle</b>\'yi seç.</p><p class="mut">Ana ekrandaki SetScope ikonundan uygulama gibi tam ekran açılır.</p>'
+    : '<p style="line-height:1.6">1) Bu sayfayı <b>Chrome</b>\'da aç.<br>2) Sağ üstteki <b>⋮</b> menüsüne dokun.<br>3) <b>Uygulamayı yükle</b> ya da <b>Ana ekrana ekle</b>\'yi seç.</p><p class="mut">Ana ekrandaki SetScope ikonundan uygulama gibi tam ekran açılır.</p>', () => true, 'Tamam');
 }
 
 /* ---------- dialog + şifre ---------- */
@@ -6190,7 +6193,7 @@ function myPasswordDialog() {
   });
 }
 function coachPasswordDialog(id, name) {
-  const sug = 'tvf' + Math.floor(1000 + Math.random() * 9000);
+  const sug = 'ssv' + Math.floor(1000 + Math.random() * 9000);
   dialog(esc(name) + ' için yeni şifre', '<label class="f" for="npw">YENİ ŞİFRE</label><input type="text" id="npw" value="' + sug + '" autocomplete="off">' +
     '<div class="mut" style="margin-top:8px">Kaydettikten sonra bu şifreyi oyuncuya söyle. Oyuncu girişten sonra sağ üstteki <b>Şifre</b> düğmesiyle kendi şifresini belirleyebilir.</div>', async () => {
     const pw = $('npw').value.trim();

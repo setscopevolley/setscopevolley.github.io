@@ -1,17 +1,13 @@
 {
-  "name": "TVF Maç Video",
-  "short_name": "TVF Video",
-  "description": "TVF Spor Lisesi maç videoları, klipler, ödevler ve raporlar",
-  "lang": "tr",
+  "name": "SetScope Volley",
+  "short_name": "SetScope",
+  "description": "Voleybol maç video, klip ve DataVolley analiz platformu",
   "start_url": "./",
-  "scope": "./",
   "display": "standalone",
-  "orientation": "any",
-  "background_color": "#1C2230",
-  "theme_color": "#1C2230",
+  "background_color": "#0B1222",
+  "theme_color": "#0D1425",
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
   ]
 }
