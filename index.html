@@ -358,7 +358,74 @@ details.adv>div,details.adv>.two{margin-bottom:8px}
 .mini-hero .mh-st img{position:relative;z-index:1;width:78px;height:78px;object-fit:contain;filter:drop-shadow(0 6px 16px rgba(11,18,34,.6));animation:hafl 5.5s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.mini-hero .mh-st img{animation:none}}
 @keyframes hafl{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-@media (prefers-reduced-motion:reduce){.hero-add .ha-ball,.hero-add .ha-orb{animation:none}}
+@keyframes hsBreath{0%,100%{opacity:.78;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
+@keyframes hsFlow{to{stroke-dashoffset:-28}}
+@keyframes hsPulse{0%,100%{opacity:.55;transform:scale(.96)}50%{opacity:1;transform:scale(1.04)}}
+@keyframes hsBar{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.07)}}
+@keyframes hsScan{0%,100%{transform:translateY(-4px)}50%{transform:translateY(4px)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+/* Sinematik 3D hero sahneleri (Seçenek A + canlı mikro-animasyonlar) */
+.hero-add .ha-art3d{position:absolute;right:215px;top:50%;transform:translateY(-50%);width:430px;height:158px;pointer-events:none;overflow:hidden;z-index:1;border-radius:16px}
+.hero-add .ha-art3d img{width:100%;height:100%;object-fit:cover;object-position:76% 52%;animation:hafl 7.5s ease-in-out infinite;-webkit-mask-image:radial-gradient(ellipse 76% 80% at 54% 50%,#000 44%,transparent 96%);mask-image:radial-gradient(ellipse 76% 80% at 54% 50%,#000 44%,transparent 96%);filter:contrast(1.06) saturate(1.1)}
+.hero-add .ha-in{z-index:2}
+.sr-stage.art3d{right:22px;width:356px;height:168px;border-radius:16px}
+.sr-stage.art3d .sr-img3d{width:100%;height:100%;object-fit:cover;object-position:center;border-radius:16px;border:1px solid rgba(255,255,255,.18);box-shadow:0 18px 34px -12px rgba(0,0,0,.68),inset 0 0 0 1px rgba(255,255,255,.08);animation:hafl 7s ease-in-out infinite;filter:contrast(1.05) saturate(1.08)}
+.sr-stage.art3d .sr-fl{background:rgba(11,18,34,.78);border-color:rgba(255,255,255,.26)}
+.sr-stage.art3d .sr-fl.f1{left:-10px;top:8px}
+.sr-stage.art3d .sr-fl.f2{right:8px;bottom:8px}
+.sr-stage.art3d.svg3d{width:348px;height:164px;right:22px}
+.sr-stage.art3d.svg3d svg.hs-svg{width:100%;height:100%;max-height:100%;display:block;overflow:visible;filter:drop-shadow(0 14px 26px rgba(0,0,0,.55));animation:hafl 6.6s ease-in-out infinite}
+.sr-hero .srh-in{padding-right:392px}
+.sr-hero .srh-glow{animation:hsBreath 6.5s ease-in-out infinite}
+.mini-hero .mh-art3d{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:220px;height:96px;pointer-events:none;overflow:hidden;border-radius:13px;border:1px solid rgba(255,255,255,.16);box-shadow:0 12px 24px -10px rgba(0,0,0,.6)}
+.mini-hero .mh-art3d img{width:100%;height:100%;object-fit:cover;object-position:72% 50%}
+.mini-hero .mh-in{padding-right:250px}
+.hs-dash{stroke-dasharray:6 5;animation:hsFlow 2.2s linear infinite}
+.hs-bar{transform-box:fill-box;transform-origin:bottom center;animation:hsBar 4.4s ease-in-out infinite}
+.hs-bar.b2{animation-delay:-1.1s}.hs-bar.b3{animation-delay:-2.2s}.hs-bar.b4{animation-delay:-3.1s}
+.hs-pulse{transform-box:fill-box;transform-origin:center;animation:hsPulse 3.6s ease-in-out infinite}
+.hs-scan{animation:hsScan 4.8s ease-in-out infinite}
+/* Otomatik Maç Günü Posteri (videosu olmayan maç kartları) */
+.mc2 .th.poster{background:radial-gradient(circle at 22% 24%,rgba(225,29,72,.38) 0%,transparent 52%),radial-gradient(circle at 82% 76%,rgba(37,99,235,.32) 0%,transparent 54%),linear-gradient(135deg,#090F1E 0%,#121E38 52%,#1D1430 100%)}
+.mc2 .th.poster.w{background:radial-gradient(circle at 20% 24%,rgba(16,185,129,.34) 0%,transparent 52%),radial-gradient(circle at 84% 76%,rgba(56,189,248,.26) 0%,transparent 54%),linear-gradient(135deg,#081520 0%,#0F223A 54%,#12283A 100%)}
+.mc2 .th.poster.l{background:radial-gradient(circle at 22% 24%,rgba(225,29,72,.38) 0%,transparent 54%),radial-gradient(circle at 82% 78%,rgba(124,58,237,.22) 0%,transparent 54%),linear-gradient(135deg,#120B1C 0%,#1A1734 54%,#2E1126 100%)}
+.mc2 .th.poster::after{background:linear-gradient(180deg,rgba(8,13,26,.12) 0%,rgba(8,13,26,.04) 45%,rgba(8,13,26,.55) 100%)}
+.mp-grid{position:absolute;inset:0;width:100%;height:100%;opacity:.14;pointer-events:none}
+.mp-in{position:relative;z-index:2;height:100%;padding:10px 12px 9px;display:flex;flex-direction:column;justify-content:space-between;color:#fff}
+.mp-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.mp-tag{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#E2E8F0;font-size:9px;font-weight:800;letter-spacing:.07em;padding:2.5px 7px;border-radius:6px;white-space:nowrap;max-width:62%;overflow:hidden;text-overflow:ellipsis}
+.mp-tag i{width:5px;height:5px;border-radius:50%;background:#F43F5E;flex:none}
+.mc2 .th.poster.w .mp-tag i{background:#34D399}
+.mp-dt{font-size:10px;font-weight:700;color:#CBD5E1;background:rgba(8,13,26,.55);border:1px solid rgba(255,255,255,.14);padding:2px 7px;border-radius:6px;white-space:nowrap}
+.mp-mid{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;margin:auto 0}
+.mp-tm{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+.mp-sh{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:900;letter-spacing:.02em;color:#fff;box-shadow:0 8px 18px -6px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.32);border:1px solid rgba(255,255,255,.28)}
+.mp-sh.a{background:linear-gradient(135deg,#F43F5E 0%,#BE123C 100%)}
+.mp-sh.b{background:linear-gradient(135deg,#2563EB 0%,#1E3A8A 100%)}
+.mp-nm{font-size:9.5px;font-weight:700;color:#E2E8F0;text-align:center;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.02em}
+.mp-sc{text-align:center;padding:0 4px}
+.mp-sc b{display:block;font-size:21px;font-weight:900;line-height:1.02;letter-spacing:.02em;color:#fff;text-shadow:0 4px 16px rgba(0,0,0,.55)}
+.mp-sc span{display:inline-block;margin-top:3px;font-size:8.5px;font-weight:800;letter-spacing:.09em;padding:1.5px 6px;border-radius:99px;background:rgba(255,255,255,.12);color:#CBD5E1}
+.mp-sc span.w{background:rgba(16,185,129,.22);color:#6EE7B7}
+.mp-sc span.l{background:rgba(244,63,94,.24);color:#FDA4AF}
+.mp-ft{display:flex;align-items:center;justify-content:center}
+.mp-dvw{font-size:9px;font-weight:700;letter-spacing:.05em;color:#94A3B8;background:rgba(8,13,26,.55);border:1px solid rgba(255,255,255,.12);padding:2px 8px;border-radius:99px}
+/* Pozisyona özel FIFA Profil Hero temaları + Holo Shimmer */
+.pf-hero.pf-pos-wing{background:radial-gradient(circle at 18% 48%,rgba(245,158,11,.28) 0%,transparent 48%),radial-gradient(circle at 86% 20%,rgba(225,29,72,.22) 0%,transparent 46%),linear-gradient(135deg,#0B0E1A 0%,#19172C 52%,#2A1324 100%)}
+.pf-hero.pf-pos-set{background:radial-gradient(circle at 18% 48%,rgba(16,185,129,.28) 0%,transparent 50%),radial-gradient(circle at 86% 20%,rgba(45,212,191,.16) 0%,transparent 46%),linear-gradient(135deg,#07131A 0%,#0D212A 52%,#112C30 100%)}
+.pf-hero.pf-pos-mid{background:radial-gradient(circle at 18% 48%,rgba(244,63,94,.32) 0%,transparent 50%),radial-gradient(circle at 86% 20%,rgba(190,18,60,.2) 0%,transparent 46%),linear-gradient(135deg,#110812 0%,#1E0E1D 52%,#320E20 100%)}
+.pf-hero.pf-pos-lib{background:radial-gradient(circle at 18% 48%,rgba(56,189,248,.3) 0%,transparent 50%),radial-gradient(circle at 86% 20%,rgba(14,165,233,.18) 0%,transparent 46%),linear-gradient(135deg,#07101E 0%,#0E203B 52%,#112B4A 100%)}
+.fut-holo{position:absolute;inset:12px;border-radius:36px 36px 90px 90px;background:linear-gradient(var(--ga,125deg),transparent 22%,rgba(255,255,255,.12) 44%,rgba(255,244,194,.2) 50%,rgba(255,255,255,.08) 56%,transparent 76%);opacity:0;mix-blend-mode:screen;transition:opacity .22s;pointer-events:none;z-index:3}
+.fut:hover .fut-holo{opacity:1}
+/* Sayfa & kart yumuşak giriş animasyonları + saha ok akışı */
+.rk-sec,.sr-tcard,.hm-card{animation:fadeUp .32s cubic-bezier(.22,1,.36,1) both}
+.sr-ld,.ak-lcard,.gr-card,.mc2{transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .2s ease,border-color .2s ease}
+.rk-acbox svg line,.rk-scwrap svg path{transition:opacity .18s ease,filter .18s ease}
+.rk-acbox svg g[data-tip]:hover,.rk-scwrap svg g[data-tip]:hover{filter:drop-shadow(0 0 6px rgba(255,255,255,.45))}
+@media (max-width:1180px){.hero-add .ha-art3d{right:190px;width:320px;opacity:.82}}
+@media (max-width:940px){.hero-add .ha-art3d{display:none}}
+@media (max-width:760px){.sr-hero .srh-in{padding-right:0}.sr-stage.art3d,.sr-stage.art3d.svg3d{display:none}.mini-hero .mh-art3d{display:none}.mini-hero .mh-in{padding-right:0}}
+@media (prefers-reduced-motion:reduce){.hero-add .ha-ball,.hero-add .ha-orb,.hero-add .ha-art3d img,.sr-stage.art3d .sr-img3d,.sr-stage.art3d.svg3d svg.hs-svg,.sr-hero .srh-glow,.hs-dash,.hs-bar,.hs-pulse,.hs-scan,.rk-sec,.sr-tcard,.hm-card{animation:none!important}}
 .hero-add .ha-in{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .hero-add .ha-left{max-width:740px}
 .hero-add .ha-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:7px}
@@ -2259,9 +2326,196 @@ function filterByTeams(list) {
   if (!HT.length) return list;
   return list.filter(m => matchTeams(m).some(([k]) => HT.indexOf(k) >= 0));
 }
+/* ---------- Sinematik 3D Hero Sahneleri (Seçenek A) ---------- */
+function heroSvgArt(kind) {
+  if (kind === 'sezon') {
+    return '<svg class="hs-svg" viewBox="0 0 360 184" fill="none" aria-hidden="true">' +
+      '<defs>' +
+        '<radialGradient id="hsG1" cx="50%" cy="55%" r="52%"><stop offset="0%" stop-color="#F59E0B" stop-opacity=".38"/><stop offset="55%" stop-color="#E11D48" stop-opacity=".16"/><stop offset="100%" stop-color="#0B1222" stop-opacity="0"/></radialGradient>' +
+        '<linearGradient id="hsGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFF4C2"/><stop offset="42%" stop-color="#F5B82E"/><stop offset="100%" stop-color="#9A5B0A"/></linearGradient>' +
+        '<linearGradient id="hsGold2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FDE68A"/><stop offset="100%" stop-color="#B45309"/></linearGradient>' +
+        '<linearGradient id="hsB1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#34D399"/><stop offset="100%" stop-color="#065F46" stop-opacity=".28"/></linearGradient>' +
+        '<linearGradient id="hsB2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FB7185"/><stop offset="100%" stop-color="#9F1239" stop-opacity=".28"/></linearGradient>' +
+        '<linearGradient id="hsB3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FBBF24"/><stop offset="100%" stop-color="#92400E" stop-opacity=".28"/></linearGradient>' +
+        '<linearGradient id="hsB4" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#0C4A6E" stop-opacity=".28"/></linearGradient>' +
+      '</defs>' +
+      '<ellipse cx="182" cy="108" rx="158" ry="74" fill="url(#hsG1)"/>' +
+      '<ellipse cx="182" cy="152" rx="134" ry="20" fill="rgba(15,23,42,.85)" stroke="rgba(255,255,255,.16)" stroke-width="1.2"/>' +
+      '<ellipse cx="182" cy="152" rx="106" ry="12" fill="none" stroke="rgba(245,158,11,.42)" stroke-width="1" stroke-dasharray="5 5"/>' +
+      '<rect class="hs-bar" x="64" y="102" width="22" height="48" rx="5" fill="url(#hsB1)" stroke="rgba(110,231,183,.55)" stroke-width="1"/>' +
+      '<rect class="hs-bar b2" x="96" y="76" width="22" height="74" rx="5" fill="url(#hsB2)" stroke="rgba(253,164,175,.6)" stroke-width="1"/>' +
+      '<rect class="hs-bar b3" x="242" y="88" width="22" height="62" rx="5" fill="url(#hsB4)" stroke="rgba(125,211,252,.55)" stroke-width="1"/>' +
+      '<rect class="hs-bar b4" x="274" y="64" width="22" height="86" rx="5" fill="url(#hsB3)" stroke="rgba(253,224,71,.6)" stroke-width="1"/>' +
+      '<path class="hs-dash" d="M58 118 Q132 54 182 42 T304 52" stroke="rgba(253,224,71,.7)" stroke-width="1.8" stroke-linecap="round"/>' +
+      '<ellipse cx="182" cy="144" rx="40" ry="9" fill="#0F172A" stroke="url(#hsGold)" stroke-width="1.5"/>' +
+      '<rect x="164" y="128" width="36" height="16" rx="3" fill="#1E293B" stroke="url(#hsGold)" stroke-width="1.2"/>' +
+      '<path d="M174 106 L190 106 L187 128 L177 128 Z" fill="url(#hsGold2)"/>' +
+      '<path d="M148 44 C132 46 126 66 136 82 C142 90 152 92 158 88" stroke="url(#hsGold)" stroke-width="4" stroke-linecap="round"/>' +
+      '<path d="M216 44 C232 46 238 66 228 82 C222 90 212 92 206 88" stroke="url(#hsGold)" stroke-width="4" stroke-linecap="round"/>' +
+      '<path d="M148 36 L216 36 L210 80 C208 98 197 109 182 109 C167 109 156 98 154 80 Z" fill="url(#hsGold)" stroke="#FFFBEB" stroke-width="1.2"/>' +
+      '<path d="M158 42 L172 42 L169 84 C168 92 172 99 178 103 C166 101 160 92 159 80 Z" fill="rgba(255,255,255,.34)"/>' +
+      '<circle class="hs-pulse" cx="182" cy="68" r="13" fill="#0B1222" stroke="#FFFBEB" stroke-width="1.4"/>' +
+      '<path d="M182 59 L184.7 64.6 L190.8 65.5 L186.4 69.8 L187.4 75.8 L182 73 L176.6 75.8 L177.6 69.8 L173.2 65.5 L179.3 64.6 Z" fill="#FBBF24"/>' +
+    '</svg>';
+  }
+  if (kind === 'odev') {
+    return '<svg class="hs-svg" viewBox="0 0 360 184" fill="none" aria-hidden="true">' +
+      '<defs>' +
+        '<radialGradient id="hsOvG" cx="52%" cy="50%" r="52%"><stop offset="0%" stop-color="#E11D48" stop-opacity=".42"/><stop offset="55%" stop-color="#2563EB" stop-opacity=".16"/><stop offset="100%" stop-color="#0B1222" stop-opacity="0"/></radialGradient>' +
+        '<linearGradient id="hsScr" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1E293B" stop-opacity=".95"/><stop offset="100%" stop-color="#0B1222" stop-opacity=".92"/></linearGradient>' +
+        '<linearGradient id="hsPlay" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FB7185"/><stop offset="100%" stop-color="#BE123C"/></linearGradient>' +
+      '</defs>' +
+      '<ellipse cx="184" cy="96" rx="154" ry="74" fill="url(#hsOvG)"/>' +
+      '<g transform="translate(54,22) skewY(-3)">' +
+        '<rect x="0" y="0" width="238" height="134" rx="16" fill="url(#hsScr)" stroke="rgba(255,255,255,.26)" stroke-width="1.6"/>' +
+        '<rect x="10" y="10" width="218" height="90" rx="10" fill="#0A1326" stroke="rgba(56,189,248,.22)" stroke-width="1"/>' +
+        '<path d="M26 86 L74 44 L164 44 L212 86 Z" fill="rgba(225,29,72,.12)" stroke="rgba(255,255,255,.22)" stroke-width="1"/>' +
+        '<line x1="60" y1="62" x2="178" y2="62" stroke="#F43F5E" stroke-width="1.4" stroke-dasharray="4 3"/>' +
+        '<path class="hs-dash" d="M46 78 Q118 18 192 70" stroke="#FBBF24" stroke-width="2" stroke-linecap="round"/>' +
+        '<circle class="hs-pulse" cx="119" cy="55" r="24" fill="rgba(225,29,72,.22)" stroke="rgba(251,113,133,.65)" stroke-width="1.5"/>' +
+        '<circle cx="119" cy="55" r="17" fill="url(#hsPlay)" stroke="#FFF1F2" stroke-width="1.2"/>' +
+        '<polygon points="114,47 128,55 114,63" fill="#fff"/>' +
+        '<rect x="14" y="110" width="210" height="8" rx="4" fill="rgba(255,255,255,.12)"/>' +
+        '<rect x="14" y="110" width="128" height="8" rx="4" fill="url(#hsPlay)"/>' +
+        '<circle cx="72" cy="114" r="3.5" fill="#FBBF24"/><circle cx="112" cy="114" r="3.5" fill="#34D399"/><circle cx="142" cy="114" r="5" fill="#fff" stroke="#E11D48" stroke-width="2"/><circle cx="182" cy="114" r="3.5" fill="#38BDF8"/>' +
+      '</g>' +
+      '<g transform="translate(262,18)"><rect x="0" y="0" width="54" height="32" rx="9" fill="rgba(16,185,129,.22)" stroke="#34D399" stroke-width="1.2"/><path d="M16 16 L24 23 L38 10" stroke="#4ADE80" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></g>' +
+    '</svg>';
+  }
+  if (kind === 'oyuncular') {
+    return '<svg class="hs-svg" viewBox="0 0 360 184" fill="none" aria-hidden="true">' +
+      '<defs>' +
+        '<radialGradient id="hsPlG" cx="50%" cy="52%" r="52%"><stop offset="0%" stop-color="#F59E0B" stop-opacity=".35"/><stop offset="52%" stop-color="#E11D48" stop-opacity=".22"/><stop offset="100%" stop-color="#0B1222" stop-opacity="0"/></radialGradient>' +
+        '<linearGradient id="hsJr" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F43F5E"/><stop offset="55%" stop-color="#BE123C"/><stop offset="100%" stop-color="#6B0A23"/></linearGradient>' +
+        '<linearGradient id="hsSh" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFF3C4"/><stop offset="50%" stop-color="#EAB308"/><stop offset="100%" stop-color="#A16207"/></linearGradient>' +
+      '</defs>' +
+      '<ellipse cx="182" cy="96" rx="154" ry="74" fill="url(#hsPlG)"/>' +
+      '<g transform="translate(184,18) rotate(8)">' +
+        '<path d="M52 2 C66 2 78 9 96 12 C104 14 108 18 108 26 L108 108 C108 130 88 144 52 156 C16 144 -4 130 -4 108 L-4 26 C-4 18 0 14 8 12 C26 9 38 2 52 2 Z" fill="#0F172A" stroke="url(#hsSh)" stroke-width="2.4"/>' +
+        '<path d="M52 10 C64 10 75 16 90 19 C96 20 100 24 100 30 L100 104 C100 122 83 134 52 145 C21 134 4 122 4 104 L4 30 C4 24 8 20 14 19 C29 16 40 10 52 10 Z" fill="rgba(245,158,11,.1)"/>' +
+        '<rect x="18" y="34" width="24" height="8" rx="4" fill="#FDE68A"/><rect x="18" y="48" width="16" height="5" rx="2.5" fill="rgba(255,255,255,.35)"/>' +
+        '<line x1="16" y1="92" x2="88" y2="92" stroke="rgba(245,207,107,.5)" stroke-width="1.2"/>' +
+        '<rect x="20" y="102" width="26" height="6" rx="3" fill="rgba(255,255,255,.28)"/><rect x="58" y="102" width="26" height="6" rx="3" fill="rgba(255,255,255,.28)"/>' +
+        '<rect x="20" y="114" width="22" height="6" rx="3" fill="rgba(245,207,107,.4)"/><rect x="58" y="114" width="22" height="6" rx="3" fill="rgba(245,207,107,.4)"/>' +
+      '</g>' +
+      '<g transform="translate(68,16) rotate(-5)">' +
+        '<path d="M44 16 L60 11 C65 23 81 23 86 11 L102 16 L128 40 L114 62 L101 53 L101 138 C101 143 96 146 90 146 L56 146 C50 146 45 143 45 138 L45 53 L32 62 L18 40 Z" fill="url(#hsJr)" stroke="#FDE68A" stroke-width="2"/>' +
+        '<path d="M60 11 C65 23 81 23 86 11" stroke="#FFFBEB" stroke-width="2.6"/>' +
+        '<path d="M45 64 L101 50 L101 62 L45 76 Z" fill="rgba(255,255,255,.16)"/>' +
+        '<circle class="hs-pulse" cx="73" cy="96" r="18" fill="rgba(11,18,34,.38)" stroke="rgba(253,230,138,.65)" stroke-width="1.5"/>' +
+        '<path d="M73 86 L76 92.5 L83 93.4 L78 98.2 L79.2 105 L73 101.8 L66.8 105 L68 98.2 L63 93.4 L70 92.5 Z" fill="#FDE68A"/>' +
+      '</g>' +
+    '</svg>';
+  }
+  if (kind === 'gruplar') {
+    return '<svg class="hs-svg" viewBox="0 0 360 184" fill="none" aria-hidden="true">' +
+      '<defs>' +
+        '<radialGradient id="hsGrG" cx="50%" cy="54%" r="54%"><stop offset="0%" stop-color="#38BDF8" stop-opacity=".34"/><stop offset="56%" stop-color="#E11D48" stop-opacity=".2"/><stop offset="100%" stop-color="#0B1222" stop-opacity="0"/></radialGradient>' +
+        '<linearGradient id="hsCt" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#16294D"/><stop offset="100%" stop-color="#0B1325"/></linearGradient>' +
+      '</defs>' +
+      '<ellipse cx="182" cy="100" rx="158" ry="74" fill="url(#hsGrG)"/>' +
+      '<polygon points="74,48 288,48 334,154 28,154" fill="url(#hsCt)" stroke="rgba(255,255,255,.45)" stroke-width="1.8"/>' +
+      '<line x1="56" y1="92" x2="306" y2="92" stroke="rgba(255,255,255,.32)" stroke-width="1.4"/>' +
+      '<line x1="145" y1="48" x2="132" y2="154" stroke="rgba(255,255,255,.14)" stroke-width="1" stroke-dasharray="4 4"/>' +
+      '<line x1="217" y1="48" x2="230" y2="154" stroke="rgba(255,255,255,.14)" stroke-width="1" stroke-dasharray="4 4"/>' +
+      '<line x1="68" y1="44" x2="294" y2="44" stroke="#F43F5E" stroke-width="3.5" stroke-linecap="round"/>' +
+      '<line x1="68" y1="36" x2="294" y2="36" stroke="#fff" stroke-width="2" stroke-linecap="round"/>' +
+      '<path class="hs-dash" d="M112 72 L182 68 L250 72 L268 128 L182 134 L94 128 Z" stroke="#FBBF24" stroke-width="1.8" stroke-linejoin="round"/>' +
+      '<g><circle cx="112" cy="72" r="11" fill="#E11D48" stroke="#fff" stroke-width="2"/><circle cx="182" cy="68" r="11" fill="#10B981" stroke="#fff" stroke-width="2"/><circle cx="250" cy="72" r="11" fill="#2563EB" stroke="#fff" stroke-width="2"/>' +
+      '<circle cx="94" cy="128" r="11" fill="#7C3AED" stroke="#fff" stroke-width="2"/><circle cx="182" cy="134" r="11" fill="#38BDF8" stroke="#fff" stroke-width="2"/><circle class="hs-pulse" cx="268" cy="128" r="12" fill="#F59E0B" stroke="#FFFBEB" stroke-width="2.2"/></g>' +
+    '</svg>';
+  }
+  if (kind === 'aktivite') {
+    return '<svg class="hs-svg" viewBox="0 0 360 184" fill="none" aria-hidden="true">' +
+      '<defs>' +
+        '<radialGradient id="hsAkG" cx="50%" cy="50%" r="54%"><stop offset="0%" stop-color="#38BDF8" stop-opacity=".35"/><stop offset="55%" stop-color="#E11D48" stop-opacity=".22"/><stop offset="100%" stop-color="#0B1222" stop-opacity="0"/></radialGradient>' +
+        '<linearGradient id="hsRing" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F8FAFC"/><stop offset="50%" stop-color="#64748B"/><stop offset="100%" stop-color="#CBD5E1"/></linearGradient>' +
+        '<linearGradient id="hsWave" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#38BDF8"/><stop offset="48%" stop-color="#F43F5E"/><stop offset="100%" stop-color="#4ADE80"/></linearGradient>' +
+      '</defs>' +
+      '<ellipse cx="182" cy="96" rx="154" ry="74" fill="url(#hsAkG)"/>' +
+      '<rect class="hs-bar" x="48" y="114" width="12" height="36" rx="4" fill="rgba(56,189,248,.45)"/>' +
+      '<rect class="hs-bar b2" x="68" y="96" width="12" height="54" rx="4" fill="rgba(56,189,248,.65)"/>' +
+      '<rect class="hs-bar b3" x="278" y="92" width="12" height="58" rx="4" fill="rgba(244,63,94,.65)"/>' +
+      '<rect class="hs-bar b4" x="298" y="74" width="12" height="76" rx="4" fill="rgba(74,222,128,.75)"/>' +
+      '<rect x="171" y="22" width="22" height="8" rx="3" fill="url(#hsRing)"/>' +
+      '<circle cx="182" cy="94" r="56" fill="#0B1325" stroke="url(#hsRing)" stroke-width="4.5"/>' +
+      '<circle cx="182" cy="94" r="46" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="1.2" stroke-dasharray="3 6"/>' +
+      '<path d="M182 48 A46 46 0 1 1 140 112" stroke="#F43F5E" stroke-width="4.5" stroke-linecap="round"/>' +
+      '<path class="hs-dash" d="M26 106 L112 106 L130 82 L148 124 L172 60 L196 116 L216 90 L236 106 L334 106" stroke="url(#hsWave)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<circle class="hs-pulse" cx="172" cy="60" r="5" fill="#fff" stroke="#F43F5E" stroke-width="2.5"/>' +
+    '</svg>';
+  }
+  // 'izin' (Rapor İzinleri)
+  return '<svg class="hs-svg" viewBox="0 0 360 184" fill="none" aria-hidden="true">' +
+    '<defs>' +
+      '<radialGradient id="hsIzG" cx="50%" cy="50%" r="54%"><stop offset="0%" stop-color="#10B981" stop-opacity=".35"/><stop offset="52%" stop-color="#E11D48" stop-opacity=".22"/><stop offset="100%" stop-color="#0B1222" stop-opacity="0"/></radialGradient>' +
+      '<linearGradient id="hsShd" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E2E8F0"/><stop offset="48%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#10B981"/></linearGradient>' +
+      '<linearGradient id="hsKey" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFF3C4"/><stop offset="100%" stop-color="#F59E0B"/></linearGradient>' +
+    '</defs>' +
+    '<ellipse cx="182" cy="96" rx="154" ry="74" fill="url(#hsIzG)"/>' +
+    '<g transform="translate(56,34) rotate(-8)">' +
+      '<rect x="0" y="0" width="94" height="114" rx="12" fill="rgba(15,23,42,.88)" stroke="rgba(255,255,255,.22)" stroke-width="1.3"/>' +
+      '<rect x="14" y="18" width="46" height="7" rx="3.5" fill="#F43F5E"/><rect x="14" y="34" width="66" height="5" rx="2.5" fill="rgba(255,255,255,.28)"/>' +
+      '<rect x="14" y="54" width="16" height="40" rx="3" fill="rgba(56,189,248,.6)"/><rect x="38" y="44" width="16" height="50" rx="3" fill="rgba(16,185,129,.7)"/><rect x="62" y="64" width="16" height="30" rx="3" fill="rgba(244,63,94,.7)"/>' +
+    '</g>' +
+    '<g transform="translate(216,38) rotate(8)">' +
+      '<rect x="0" y="0" width="90" height="106" rx="12" fill="rgba(15,23,42,.82)" stroke="rgba(56,189,248,.32)" stroke-width="1.3"/>' +
+      '<rect x="14" y="18" width="42" height="7" rx="3.5" fill="#38BDF8"/><rect x="14" y="34" width="60" height="5" rx="2.5" fill="rgba(255,255,255,.24)"/>' +
+      '<rect x="14" y="48" width="52" height="5" rx="2.5" fill="rgba(255,255,255,.18)"/><rect x="14" y="66" width="60" height="22" rx="6" fill="rgba(16,185,129,.22)" stroke="#34D399" stroke-width="1"/>' +
+    '</g>' +
+    '<g class="hs-scan" transform="translate(124,18)">' +
+      '<path d="M58 6 L108 24 L108 72 C108 106 86 128 58 142 C30 128 8 106 8 72 L8 24 Z" fill="rgba(11,18,34,.92)" stroke="url(#hsShd)" stroke-width="2.6"/>' +
+      '<path d="M58 16 L98 30 L98 70 C98 98 80 116 58 128 C36 116 18 98 18 70 L18 30 Z" fill="rgba(16,185,129,.12)"/>' +
+      '<circle class="hs-pulse" cx="58" cy="68" r="24" fill="rgba(16,185,129,.2)" stroke="#34D399" stroke-width="1.6"/>' +
+      '<path d="M46 68 L54 76 L72 58" stroke="#4ADE80" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '</g>' +
+    '<g transform="translate(226,118) rotate(-24)">' +
+      '<circle cx="14" cy="14" r="10" fill="#0B1222" stroke="url(#hsKey)" stroke-width="3.2"/>' +
+      '<path d="M24 14 L54 14 M42 14 L42 22 M50 14 L50 20" stroke="url(#hsKey)" stroke-width="3.2" stroke-linecap="round"/>' +
+    '</g>' +
+  '</svg>';
+}
+function heroStageHTML(kind, fl1, fl2) {
+  const imgMap = { rakip: 'hero-rakip.jpg', karsilama: 'hero-karsilama.jpg', scope: 'hero-scope.jpg' };
+  const isImg = !!imgMap[kind];
+  return '<div class="sr-stage art3d' + (isImg ? '' : ' svg3d') + '" aria-hidden="true">' +
+    (isImg
+      ? '<img class="sr-img3d" src="' + imgMap[kind] + '" alt="" onerror="this.style.display=\'none\'">'
+      : heroSvgArt(kind)) +
+    (fl1 || '') + (fl2 || '') + '</div>';
+}
+function animateKpis(root) {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const el = root || $('main'); if (!el) return;
+  const nodes = el.querySelectorAll('.sr-kpi b, .ha-kpi b, .pf-kpi b, .fut-ovr');
+  nodes.forEach(b => {
+    if (b.dataset.animDone || b.children.length > 0) {
+      if (b.children.length === 1 && !b.children[0].children.length) b = b.children[0];
+      else return;
+    }
+    const raw = (b.textContent || '').trim();
+    const m = /^([+%-]?)\s*(\d+(?:[.,]\d+)?)\s*(%?)$/.exec(raw);
+    if (!m) return;
+    const pre = m[1], numStr = m[2], suf = m[3];
+    const isDec = /[.,]/.test(numStr), sep = numStr.indexOf(',') >= 0 ? ',' : '.';
+    const target = parseFloat(numStr.replace(',', '.'));
+    if (!isFinite(target) || target === 0) return;
+    b.dataset.animDone = '1';
+    const dur = 520, t0 = performance.now();
+    const step = now => {
+      const p = Math.min(1, (now - t0) / dur);
+      const ease = 1 - Math.pow(1 - p, 3);
+      const val = target * ease;
+      const fmt = isDec ? val.toFixed(1).replace('.', sep) : String(Math.round(val));
+      b.textContent = pre + fmt + suf;
+      if (p < 1) requestAnimationFrame(step); else b.textContent = raw;
+    };
+    requestAnimationFrame(step);
+  });
+}
 function miniHero(kicker, title, sub) {
-  return '<div class="mini-hero"><div class="mh-in"><div><span class="mh-k">' + esc(kicker) + '</span><h1>' + esc(title) + '</h1>' + (sub ? '<p>' + esc(sub) + '</p>' : '') + '</div></div>' +
-    '<div class="mh-st" aria-hidden="true"><img src="mikasa-3d.png" alt="" onerror="this.style.display=\'none\'"></div></div>';
+  return '<div class="mini-hero"><div class="mh-art3d" aria-hidden="true"><img src="hero-scope.jpg" alt="" onerror="this.style.display=\'none\'"></div>' +
+    '<div class="mh-in"><div><span class="mh-k">' + esc(kicker) + '</span><h1>' + esc(title) + '</h1>' + (sub ? '<p>' + esc(sub) + '</p>' : '') + '</div></div></div>';
 }
 function homeHero(msAll) {
   const list = msAll || [];
@@ -2279,10 +2533,7 @@ function homeHero(msAll) {
   return '<div class="hero-add">' +
     '<div class="ha-bg" aria-hidden="true">' +
       '<svg class="ha-lines" viewBox="0 0 1440 160" preserveAspectRatio="none"><line x1="720" y1="160" x2="960" y2="20" stroke="#fff" stroke-width="1.2"/><line x1="860" y1="160" x2="1100" y2="20" stroke="#fff" stroke-width="1.2"/><line x1="1010" y1="160" x2="1250" y2="20" stroke="#fff" stroke-width="1.2"/><line x1="680" y1="120" x2="1400" y2="120" stroke="#fff" stroke-width="1.2"/><line x1="750" y1="74" x2="1400" y2="74" stroke="#fff" stroke-width="1" stroke-dasharray="6 5"/></svg>' +
-      '<div class="ha-glow"></div>' +
-      '<div class="ha-stage"><div class="ha-ref"></div><div class="ha-ring"></div><div class="ha-ring r2"></div>' +
-        '<span class="ha-orb o1">' + LGI.play + '</span><span class="ha-orb o2">' + LGI.chart + '</span>' +
-        '<img class="ha-ball" src="mikasa-3d.png" alt="" onerror="this.style.display=\'none\'"></div>' +
+      '<div class="ha-art3d"><img src="hero-home.jpg" alt="" onerror="this.style.display=\'none\'"></div>' +
     '</div>' +
     '<div class="ha-in"><div class="ha-left">' +
       '<div class="ha-top"><span class="ha-pill"><i></i>SETSCOPE VOLLEY · MAÇ &amp; VİDEO MERKEZİ</span><span class="ha-sub">Maç video · klip · istatistik raporu</span></div>' +
@@ -2522,11 +2773,9 @@ function renderPlayers() {
   const grpOpts = GR_OK && GR.length ? '<option value="">Grup seç (isteğe bağlı)</option>' + GR.map(g => '<option value="' + g.id + '">' + esc(g.name) + '</option>').join('') : '';
   const hero = '<div class="sr-hero">' +
     '<div class="srh-bg"><svg class="srh-lines" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true"><g stroke="#fff" stroke-width="1" fill="none"><line x1="620" y1="220" x2="860" y2="28"/><line x1="770" y1="220" x2="960" y2="28"/><line x1="920" y1="220" x2="1060" y2="28"/><line x1="590" y1="168" x2="1180" y2="168"/><line x1="660" y1="120" x2="1160" y2="120" stroke-dasharray="5 5"/></g></svg><div class="srh-glow"></div></div>' +
-    '<div class="sr-stage" aria-hidden="true"><div class="sr-ring"></div><div class="sr-ring r2"></div><div class="sr-ref"></div>' +
-      '<img class="sr-ball" src="mikasa-3d.png" alt="" onerror="this.style.display=\'none\'">' +
-      '<svg class="sr-arc" viewBox="0 0 316 152"><path d="M 52,110 C 110,132 204,104 258,62" fill="none" stroke="rgba(255,59,102,.9)" stroke-width="2.4" stroke-linecap="round"/><path d="M 70,108 C 122,126 196,100 242,68" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1" stroke-linecap="round"/></svg>' +
-      '<div class="sr-fl f1"><b class="' + (pend.length ? 'neg' : 'pos') + '">' + (pend.length ? pend.length + ' ONAY BEKLEYEN' : 'TÜMÜ ONAYLI') + '</b><span>' + (pend.length ? 'HIZLI AKSİYON' : 'BEKLEYEN YOK') + '</span></div>' +
-      '<div class="sr-fl f2"><b>' + GR.length + ' AKTİF GRUP</b><span>' + (PL_ST.hasAct && nPl ? '%' + actPct + ' HAFTALIK AKTİFLİK' : ok.length + ' AKTİF HESAP') + '</span></div></div>' +
+    heroStageHTML('oyuncular',
+      '<div class="sr-fl f1"><b class="' + (pend.length ? 'neg' : 'pos') + '">' + (pend.length ? pend.length + ' ONAY BEKLEYEN' : 'TÜMÜ ONAYLI') + '</b><span>' + (pend.length ? 'HIZLI AKSİYON' : 'BEKLEYEN YOK') + '</span></div>',
+      '<div class="sr-fl f2"><b>' + GR.length + ' AKTİF GRUP</b><span>' + (PL_ST.hasAct && nPl ? '%' + actPct + ' HAFTALIK AKTİFLİK' : ok.length + ' AKTİF HESAP') + '</span></div>') +
     '<div class="srh-in">' +
       '<div class="srh-top"><span class="srh-pill"><i></i>SETSCOPE VOLLEY · YÖNETİM MERKEZİ</span><span class="srh-meta">' + GR.length + ' Aktif Grup' + (latest && latest.created_at ? '  ·  Son kayıt: ' + fmtWhen(latest.created_at) : '') + '</span></div>' +
       '<h1>Oyuncular &amp; Kullanıcı Yönetimi</h1>' +
@@ -2861,11 +3110,9 @@ async function viewGroups() {
 
   const hero = '<div class="sr-hero">' +
     '<div class="srh-bg"><svg class="srh-lines" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true"><g stroke="#fff" stroke-width="1" fill="none"><line x1="620" y1="220" x2="860" y2="28"/><line x1="770" y1="220" x2="960" y2="28"/><line x1="920" y1="220" x2="1060" y2="28"/><line x1="590" y1="168" x2="1180" y2="168"/><line x1="660" y1="120" x2="1160" y2="120" stroke-dasharray="5 5"/></g></svg><div class="srh-glow"></div></div>' +
-    '<div class="sr-stage" aria-hidden="true"><div class="sr-ring"></div><div class="sr-ring r2"></div><div class="sr-ref"></div>' +
-      '<img class="sr-ball" src="mikasa-3d.png" alt="" onerror="this.style.display=\'none\'">' +
-      '<svg class="sr-arc" viewBox="0 0 316 152"><path d="M 52,110 C 110,132 204,104 258,62" fill="none" stroke="rgba(255,59,102,.9)" stroke-width="2.4" stroke-linecap="round"/><path d="M 70,108 C 122,126 196,100 242,68" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1" stroke-linecap="round"/></svg>' +
-      '<div class="sr-fl f1"><b class="pos">OTOMATİK ERİŞİM</b><span>GRUP MAÇLARI ÜYELERE AÇILIR</span></div>' +
-      '<div class="sr-fl f2"><b>' + totMatch + ' BAĞLI MAÇ</b><span>' + (isAdmin() ? repGrpCnt + ' GRUPTA RAPOR İZNİ' : GR.length + ' AKTİF TAKIM') + '</span></div></div>' +
+    heroStageHTML('gruplar',
+      '<div class="sr-fl f1"><b class="pos">OTOMATİK ERİŞİM</b><span>GRUP MAÇLARI ÜYELERE AÇILIR</span></div>',
+      '<div class="sr-fl f2"><b>' + totMatch + ' BAĞLI MAÇ</b><span>' + (isAdmin() ? repGrpCnt + ' GRUPTA RAPOR İZNİ' : GR.length + ' AKTİF TAKIM') + '</span></div>') +
     '<div class="srh-in">' +
       '<div class="srh-top"><span class="srh-pill"><i></i>SETSCOPE VOLLEY · TAKIM &amp; GRUP MERKEZİ</span><span class="srh-meta">Oyuncu kadroları · forma numaraları · maç ve rapor yetkileri</span></div>' +
       '<h1>' + (isAdmin() ? 'Gruplar &amp; Kadro Yönetimi' : 'Gruplarım &amp; Kadrolar') + '</h1>' +
@@ -2929,6 +3176,7 @@ async function viewGroups() {
   $('main').innerHTML = hero +
     '<div class="rk-sec"><div class="rk-hd"><div class="rk-hdl"><span class="rk-num">01</span><h2>' + (isAdmin() ? 'Aktif Gruplar' : 'Gruplarım') + '</h2>' +
       '<span class="rk-pill">' + GR.length + ' GRUP · ÇOKLU ÜYELİK DESTEKLİ</span></div>' + newBar + '</div>' + cardsHtml + '</div>' + leg;
+  animateKpis();
 }
 
 let GD_ST = { id: '', g: null, players: [], G: {}, roster: {}, q: '', filt: 'all', msAll: [], msErr: '', gms: [], mt: '', mf: 'all', mq: '', rr: [], rrErr: false, coaches: [], C: new Set() };
@@ -3918,11 +4166,9 @@ function renderActivity() {
 
   const hero = '<div class="sr-hero">' +
     '<div class="srh-bg"><svg class="srh-lines" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true"><g stroke="#fff" stroke-width="1" fill="none"><line x1="620" y1="220" x2="860" y2="28"/><line x1="770" y1="220" x2="960" y2="28"/><line x1="920" y1="220" x2="1060" y2="28"/><line x1="590" y1="168" x2="1180" y2="168"/><line x1="660" y1="120" x2="1160" y2="120" stroke-dasharray="5 5"/></g></svg><div class="srh-glow"></div></div>' +
-    '<div class="sr-stage" aria-hidden="true"><div class="sr-ring"></div><div class="sr-ring r2"></div><div class="sr-ref"></div>' +
-      '<img class="sr-ball" src="mikasa-3d.png" alt="" onerror="this.style.display=\'none\'">' +
-      '<svg class="sr-arc" viewBox="0 0 316 152"><path d="M 52,110 C 110,132 204,104 258,62" fill="none" stroke="rgba(255,59,102,.9)" stroke-width="2.4" stroke-linecap="round"/><path d="M 70,108 C 122,126 196,100 242,68" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1" stroke-linecap="round"/></svg>' +
-      '<div class="sr-fl f1"><b class="pos">%' + actPct + ' HAFTALIK KATILIM</b><span>' + actList.length + ' / ' + rows.length + ' OYUNCU AKTİF</span></div>' +
-      '<div class="sr-fl f2"><b class="' + (pasList.length ? 'neg' : 'pos') + '">' + (pasList.length ? pasList.length + ' PASİF OYUNCU' : 'TÜMÜ AKTİF') + '</b><span>' + (pasList.length ? '7 GÜNDÜR GİRİŞ YOK' : 'HARİKA KATILIM') + '</span></div></div>' +
+    heroStageHTML('aktivite',
+      '<div class="sr-fl f1"><b class="pos">%' + actPct + ' HAFTALIK KATILIM</b><span>' + actList.length + ' / ' + rows.length + ' OYUNCU AKTİF</span></div>',
+      '<div class="sr-fl f2"><b class="' + (pasList.length ? 'neg' : 'pos') + '">' + (pasList.length ? pasList.length + ' PASİF OYUNCU' : 'TÜMÜ AKTİF') + '</b><span>' + (pasList.length ? '7 GÜNDÜR GİRİŞ YOK' : 'HARİKA KATILIM') + '</span></div>') +
     '<div class="srh-in">' +
       '<div class="srh-top"><span class="srh-pill"><i></i>SETSCOPE VOLLEY · AKTİVİTE TAKİP</span><span class="srh-meta">' + rows.length + ' oyuncu · son 7 gün izleme süresi, klip ve rapor takibi</span></div>' +
       '<h1>Oyuncu Aktivitesi &amp; İzleme Takibi</h1>' +
@@ -4248,11 +4494,9 @@ function renderOdevlerCoach() {
   const avgPct = totTg ? Math.round(totFin / totTg * 100) : 0;
   const hero = '<div class="sr-hero">' +
     '<div class="srh-bg"><svg class="srh-lines" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true"><g stroke="#fff" stroke-width="1" fill="none"><line x1="620" y1="220" x2="860" y2="28"/><line x1="770" y1="220" x2="960" y2="28"/><line x1="920" y1="220" x2="1060" y2="28"/><line x1="590" y1="168" x2="1180" y2="168"/><line x1="660" y1="120" x2="1160" y2="120" stroke-dasharray="5 5"/></g></svg><div class="srh-glow"></div></div>' +
-    '<div class="sr-stage" aria-hidden="true"><div class="sr-ring"></div><div class="sr-ring r2"></div><div class="sr-ref"></div>' +
-      '<img class="sr-ball" src="mikasa-3d.png" alt="" onerror="this.style.display=\'none\'">' +
-      '<svg class="sr-arc" viewBox="0 0 316 152"><path d="M 52,110 C 110,132 204,104 258,62" fill="none" stroke="rgba(255,59,102,.9)" stroke-width="2.4" stroke-linecap="round"/><path d="M 70,108 C 122,126 196,100 242,68" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1" stroke-linecap="round"/></svg>' +
-      '<div class="sr-fl f1"><b class="pos">%' + avgPct + ' BİTİRME</b><span>GENEL TAMAMLAMA ORANI</span></div>' +
-      '<div class="sr-fl f2"><b>' + totClips + ' KLİP ÖDEVİ</b><span>' + GR.length + ' GRUPTA AKTİF TAKİP</span></div></div>' +
+    heroStageHTML('odev',
+      '<div class="sr-fl f1"><b class="pos">%' + avgPct + ' BİTİRME</b><span>GENEL TAMAMLAMA ORANI</span></div>',
+      '<div class="sr-fl f2"><b>' + totClips + ' KLİP ÖDEVİ</b><span>' + GR.length + ' GRUPTA AKTİF TAKİP</span></div>') +
     '<div class="srh-in">' +
       '<div class="srh-top"><span class="srh-pill"><i></i>SETSCOPE VOLLEY · KLİP ÖDEV MERKEZİ</span><span class="srh-meta">Oyuncu klip ödevleri · izleme yüzdesi · antrenör notları</span></div>' +
       '<h1>Ödevler &amp; İlerleme Takibi</h1>' +
@@ -4281,6 +4525,7 @@ function renderOdevlerCoach() {
           '<button type="button" data-odst="fin" class="' + (OD_ST.st === 'fin' ? 'on' : '') + '">Tamamlanan<small>' + finCnt + '</small></button>' +
         '</div></div>' +
       '<div id="odBody">' + odTableHTML() + '</div></div>';
+  animateKpis();
 }
 async function viewOdevler() {
   shell('odev', '<div class="empty">Yükleniyor…</div>');
@@ -4296,9 +4541,8 @@ async function viewOdevler() {
     const finN = rows.length - ODEV_N, totD = rows.reduce((s, r) => s + r.d, 0), totN = rows.reduce((s, r) => s + r.n, 0);
     const pHero = '<div class="sr-hero">' +
       '<div class="srh-bg"><svg class="srh-lines" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true"><g stroke="#fff" stroke-width="1" fill="none"><line x1="620" y1="220" x2="860" y2="28"/><line x1="770" y1="220" x2="960" y2="28"/><line x1="920" y1="220" x2="1060" y2="28"/><line x1="590" y1="168" x2="1180" y2="168"/></g></svg><div class="srh-glow"></div></div>' +
-      '<div class="sr-stage" aria-hidden="true"><div class="sr-ring"></div><div class="sr-ring r2"></div><div class="sr-ref"></div>' +
-        '<img class="sr-ball" src="mikasa-3d.png" alt="" onerror="this.style.display=\'none\'">' +
-        '<div class="sr-fl f1"><b class="pos">' + totD + ' / ' + totN + ' KLİP</b><span>İZLEME İLERLEMEN</span></div></div>' +
+      heroStageHTML('odev',
+        '<div class="sr-fl f1"><b class="pos">' + totD + ' / ' + totN + ' KLİP</b><span>İZLEME İLERLEMEN</span></div>', '') +
       '<div class="srh-in">' +
         '<div class="srh-top"><span class="srh-pill"><i></i>SETSCOPE VOLLEY · KLİP ÖDEVLERİM</span><span class="srh-meta">Antrenörün sana özel paylaştığı klip çalışmaları</span></div>' +
         '<h1>Ödevlerim</h1>' +
@@ -4321,6 +4565,7 @@ async function viewOdevler() {
           (r.a.note ? '<div class="od-cnote" translate="no"><b>Antrenör Notu:</b> ' + esc(r.a.note) + '</div>' : '') +
           '<div class="od-cft"><div><span class="od-pb' + (fin ? '' : r.d ? ' b' : ' r') + '" style="width:120px"><i style="width:' + pctV + '%"></i></span><span class="mut" style="font-size:11.5px;margin-left:7px">' + r.d + ' / ' + r.n + ' klip izlendi</span></div>' + cta + '</div></div>';
       }).join('') + '</div>' : '<div class="empty">Henüz ödevin yok. Antrenörün klip ödevi gönderdiğinde burada görünecek.</div>') + '</div>';
+    animateKpis();
     return;
   }
   const gids = [...new Set(as.map(a => a.group_id))];
@@ -4513,11 +4758,48 @@ function calcFifaRatings(S, tot, sp, dg) {
   else ovrRaw = ATK * 0.28 + KRS * 0.24 + SYI * 0.20 + SRV * 0.10 + BLK * 0.08 + DEF * 0.10;
   const ovr = clamp(ovrRaw, 64, 99);
 
-  const tier = ovr >= 85
-    ? { key: 'elit', tag: 'SETSCOPE ELİT', pillCls: '', f1: '#FFF2B8', f2: '#E5B64C', f3: '#9A6B19', f4: '#F7D57E', b1: '#1E142C', b2: '#111C38', b3: '#2B1228', b4: '#0B1120', beam: '#E11D48', j1: '#F43F5E', j2: '#C8102E', j3: '#7F0B22', g1: 'rgba(245,200,90,.42)', g2: 'rgba(225,29,72,.28)', tbg: 'linear-gradient(135deg,#E11D48,#9F1239)', sub: '#E7C26B', ovr1: '#FFF8DC', ovr2: '#F5CF6B', ovr3: '#C7922B', line: 'rgba(245,207,107,.55)' }
-    : ovr >= 75
-      ? { key: 'altin', tag: 'SETSCOPE ALTIN', pillCls: ' gld', f1: '#FFF6CC', f2: '#EAB308', f3: '#A16207', f4: '#FDE047', b1: '#172554', b2: '#0F172A', b3: '#1E293B', b4: '#0B1120', beam: '#F59E0B', j1: '#2563EB', j2: '#1D4ED8', j3: '#1E3A8A', g1: 'rgba(250,204,21,.36)', g2: 'rgba(37,99,235,.24)', tbg: 'linear-gradient(135deg,#D97706,#92400E)', sub: '#FDE68A', ovr1: '#FFFBEB', ovr2: '#FCD34D', ovr3: '#CA8A04', line: 'rgba(250,204,21,.5)' }
-      : { key: 'gumus', tag: 'SETSCOPE GÜMÜŞ', pillCls: ' slv', f1: '#F8FAFC', f2: '#CBD5E1', f3: '#64748B', f4: '#E2E8F0', b1: '#1E293B', b2: '#0F172A', b3: '#1E293B', b4: '#0B1120', beam: '#38BDF8', j1: '#475569', j2: '#334155', j3: '#1E293B', g1: 'rgba(203,213,225,.32)', g2: 'rgba(56,189,248,.22)', tbg: 'linear-gradient(135deg,#475569,#1E293B)', sub: '#CBD5E1', ovr1: '#FFFFFF', ovr2: '#E2E8F0', ovr3: '#94A3B8', line: 'rgba(203,213,225,.48)' };
+  // 4 Pozisyona Özel FIFA Oyuncu Kartı Temaları (Smaçör/Çapraz · Pasör · Orta · Libero)
+  const tierLbl = ovr >= 85 ? 'ELİT' : ovr >= 75 ? 'ALTIN' : 'GÜMÜŞ';
+  const pillCls = ovr >= 85 ? '' : ovr >= 75 ? ' gld' : ' slv';
+  let tier;
+  if (role === 1) {
+    // Libero — Buz Mavisi & Platin Savunma
+    tier = { key: 'lib', heroCls: 'pf-pos-lib', tag: 'LİBERO · ' + tierLbl, pillCls,
+      f1: '#F0F9FF', f2: '#38BDF8', f3: '#0369A1', f4: '#BAE6FD',
+      b1: '#0A223D', b2: '#0B162C', b3: '#102C4A', b4: '#070F1E',
+      beam: '#38BDF8', j1: '#0EA5E9', j2: '#0284C7', j3: '#0C4A6E',
+      g1: 'rgba(56,189,248,.44)', g2: 'rgba(14,165,233,.28)',
+      tbg: 'linear-gradient(135deg,#0284C7,#0369A1)', sub: '#BAE6FD',
+      ovr1: '#FFFFFF', ovr2: '#7DD3FC', ovr3: '#0284C7', line: 'rgba(125,211,252,.55)' };
+  } else if (role === 5) {
+    // Pasör — Zümrüt Yeşili & Strateji Işığı
+    tier = { key: 'set', heroCls: 'pf-pos-set', tag: 'PASÖR · ' + tierLbl, pillCls,
+      f1: '#ECFDF5', f2: '#34D399', f3: '#047857', f4: '#A7F3D0',
+      b1: '#082627', b2: '#0B1B2A', b3: '#0D2F2C', b4: '#06121A',
+      beam: '#10B981', j1: '#10B981', j2: '#059669', j3: '#065F46',
+      g1: 'rgba(16,185,129,.44)', g2: 'rgba(52,211,153,.26)',
+      tbg: 'linear-gradient(135deg,#059669,#047857)', sub: '#A7F3D0',
+      ovr1: '#FFFFFF', ovr2: '#6EE7B7', ovr3: '#059669', line: 'rgba(110,231,183,.55)' };
+  } else if (role === 4) {
+    // Orta Oyuncu — Koyu Obsidyen & Kızıl Duvar
+    tier = { key: 'mid', heroCls: 'pf-pos-mid', tag: 'ORTA · ' + tierLbl, pillCls,
+      f1: '#FFF1F2', f2: '#FB7185', f3: '#9F1239', f4: '#FECDD3',
+      b1: '#2A0B18', b2: '#141022', b3: '#380E1E', b4: '#0A0B14',
+      beam: '#F43F5E', j1: '#E11D48', j2: '#9F1239', j3: '#4C0519',
+      g1: 'rgba(244,63,94,.46)', g2: 'rgba(190,18,60,.3)',
+      tbg: 'linear-gradient(135deg,#E11D48,#881337)', sub: '#FDA4AF',
+      ovr1: '#FFF1F2', ovr2: '#FDA4AF', ovr3: '#E11D48', line: 'rgba(251,113,133,.55)' };
+  } else {
+    // Smaçör & Pasör Çaprazı — Sıcak Altın & Kırmızı Parıltı
+    const pName = role === 3 ? 'ÇAPRAZ' : 'SMAÇÖR';
+    tier = { key: 'wing', heroCls: 'pf-pos-wing', tag: pName + ' · ' + tierLbl, pillCls,
+      f1: '#FFF2B8', f2: '#E5B64C', f3: '#9A6B19', f4: '#F7D57E',
+      b1: '#241428', b2: '#111C38', b3: '#311226', b4: '#0B1120',
+      beam: '#E11D48', j1: '#F43F5E', j2: '#C8102E', j3: '#7F0B22',
+      g1: 'rgba(245,200,90,.44)', g2: 'rgba(225,29,72,.3)',
+      tbg: 'linear-gradient(135deg,#E11D48,#9F1239)', sub: '#FDE68A',
+      ovr1: '#FFF8DC', ovr2: '#F5CF6B', ovr3: '#C7922B', line: 'rgba(245,207,107,.55)' };
+  }
 
   const attrs = [
     { k: 'ATK', name: 'ATAK', v: ATK, tip: 'Atak: ' + tot.A[3] + ' / ' + tot.A[0] + ' (' + pct(tot.A[3], tot.A[0]) + ')' },
@@ -4551,7 +4833,7 @@ function playerCard(name, S, tot, sp, dg, grp, R) {
       '<polygon points="22,120 240,36 240,95 22,180" fill="url(#sh_' + uid + ')"/>' +
       '<path d="M96 28 L96 172" stroke="' + t.f2 + '" stroke-opacity="0.18" stroke-width="1"/>' +
     '</svg>' +
-    '<div class="fut-glare"></div>' +
+    '<div class="fut-glare"></div><div class="fut-holo"></div>' +
     '<div class="fut-in">' +
       '<div class="fut-top">' +
         '<div class="fut-left">' +
@@ -4683,10 +4965,12 @@ function initFutTilt() {
   card.onmousemove = e => {
     const r = card.getBoundingClientRect();
     const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-    const rx = (0.5 - y) * 14, ry = (x - 0.5) * 18;
-    card.style.transform = 'rotateX(' + rx.toFixed(1) + 'deg) rotateY(' + ry.toFixed(1) + 'deg) scale(1.03)';
+    const rx = (0.5 - y) * 16, ry = (x - 0.5) * 20;
+    const ang = Math.round(95 + x * 70);
+    card.style.transform = 'rotateX(' + rx.toFixed(1) + 'deg) rotateY(' + ry.toFixed(1) + 'deg) scale(1.035)';
     card.style.setProperty('--gx', Math.round(x * 100) + '%');
     card.style.setProperty('--gy', Math.round(y * 100) + '%');
+    card.style.setProperty('--ga', ang + 'deg');
   };
   card.onmouseleave = () => { card.style.transform = ''; };
 }
@@ -4718,7 +5002,7 @@ function renderProfile() {
   const R = calcFifaRatings(S, tot, sp, dg);
   const h3note = 'Altta bizim saha, üstte rakip saha. Her ok bir top; rengi sonucu gösterir. Renk düğmelerine basıp gizleyebilir, oka tıklayıp o anın klibini açabilirsin.';
 
-  const hero = '<div class="pf-hero"><div class="pf-bg" aria-hidden="true"><div class="pf-rays"></div><div class="pf-glow"></div></div>' +
+  const hero = '<div class="pf-hero ' + (R.tier.heroCls || '') + '"><div class="pf-bg" aria-hidden="true"><div class="pf-rays"></div><div class="pf-glow"></div></div>' +
     playerCard(PROF.name, S, tot, sp, dg, grp, R) +
     '<div class="pf-right">' +
       '<div class="pf-top"><div><span class="pf-pill"><i></i>SETSCOPE VOLLEY · OYUNCU PERFORMANS KARTI</span>' +
@@ -4745,6 +5029,7 @@ function renderProfile() {
       rows.slice().reverse().map(r => '<tr class="click" data-go="#mac/' + r.m.id + '/rapor"><td class="no" style="color:var(--mut);font-weight:400;width:78px">' + esc(fdate(r.m.match_date)) + '</td><td class="nm">' + esc(r.opp) + ' <span class="od-bdg ' + (r.win ? 'g' : 'r') + '" style="margin-left:5px">' + r.res + '</span></td><td>' + r.sp + '</td>' + dvCells(r.s) + '</tr>').join('') +
       '<tr class="tot"><td colspan="2">Toplam (' + ns + ' maç)</td><td>' + sp + '</td>' + dvCells(tot) + '</tr></tbody></table></div><div class="mut" style="margin-top:8px">Satıra tıklayınca o maçın resmi raporu açılır.</div></div>';
   initFutTilt();
+  animateKpis();
 }
 
 /* ---------- analiz (sadece yönetici ve antrenör) ---------- */
@@ -4843,7 +5128,7 @@ async function viewAnaliz(tab) {
   if (tab === 'rakip') { $('main').innerHTML = heroHtml + panelHtml + '<div id="anb"></div>'; renderRakip(); return; }
   $('main').innerHTML = heroHtml + panelHtml + '<div id="anb"></div>';
   if (!sel.length) { $('anb').innerHTML = '<div class="card empty">Maç seç.</div>'; return; }
-  if (tab === 'sezon') $('anb').innerHTML = seasonBodyHTML(sd);
+  if (tab === 'sezon') { $('anb').innerHTML = seasonBodyHTML(sd); animateKpis(); }
   else kaMount($('anb'), sel.map(x => x.m), analizTeamName(sel));
 }
 function mostTeam(ms) { const c = {}; ms.forEach(m => { c[m.team_name] = (c[m.team_name] || 0) + 1; }); return Object.keys(c).sort((a, b) => c[b] - c[a])[0] || ''; }
@@ -4859,7 +5144,7 @@ function kaTeamMap() {
   return map;
 }
 function kaMount(el, ms, team) {
-  el.innerHTML = '<div class="kaw"><iframe id="kaf" title="Servis karşılama analizi" src="analiz.html?gomulu=1&v=6"></iframe></div>';
+  el.innerHTML = '<div class="kaw"><iframe id="kaf" title="Servis karşılama analizi" src="analiz.html?gomulu=1&v=7"></iframe></div>';
   const fr = $('kaf');
   const tmap = kaTeamMap();
   fr.onload = async () => {
@@ -5113,11 +5398,9 @@ function seasonHeroHTML(D) {
   const recP = tt.R[0] ? '%' + Math.round(tt.R[2] / tt.R[0] * 100) : '–';
   return '<div class="sr-hero">' +
     '<div class="srh-bg"><svg class="srh-lines" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true"><g stroke="#fff" stroke-width="1" fill="none"><line x1="620" y1="220" x2="860" y2="28"/><line x1="770" y1="220" x2="960" y2="28"/><line x1="920" y1="220" x2="1060" y2="28"/><line x1="590" y1="168" x2="1180" y2="168"/><line x1="660" y1="120" x2="1160" y2="120" stroke-dasharray="5 5"/></g></svg><div class="srh-glow"></div></div>' +
-    '<div class="sr-stage" aria-hidden="true"><div class="sr-ring"></div><div class="sr-ring r2"></div><div class="sr-ref"></div>' +
-      '<img class="sr-ball" src="mikasa-3d.png" alt="" onerror="this.style.display=\'none\'">' +
-      '<svg class="sr-arc" viewBox="0 0 316 152"><path d="M 52,110 C 110,132 204,104 258,62" fill="none" stroke="rgba(255,59,102,.9)" stroke-width="2.4" stroke-linecap="round"/><path d="M 70,108 C 122,126 196,100 242,68" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1" stroke-linecap="round"/></svg>' +
-      '<div class="sr-fl f1"><b class="' + (kk >= 0 ? 'pos' : 'neg') + '">' + (kk > 0 ? '+' + kk : kk) + ' K-K</b><span>TAKIM VERİMİ</span></div>' +
-      '<div class="sr-fl f2"><b>' + tt.pts + ' SAYI</b><span>SEZON TOPLAMI</span></div></div>' +
+    heroStageHTML('sezon',
+      '<div class="sr-fl f1"><b class="' + (kk >= 0 ? 'pos' : 'neg') + '">' + (kk > 0 ? '+' + kk : kk) + ' K-K</b><span>TAKIM VERİMİ</span></div>',
+      '<div class="sr-fl f2"><b>' + tt.pts + ' SAYI</b><span>SEZON TOPLAMI</span></div>') +
     '<div class="srh-in">' +
       '<div class="srh-top"><span class="srh-pill"><i></i>SETSCOPE VOLLEY · İSTATİSTİK MERKEZİ</span><span class="srh-meta">' + esc(metaParts.join('  ·  ')) + '</span></div>' +
       '<h1>' + esc(heading) + '</h1>' +
@@ -5592,10 +5875,7 @@ function rakipHeroHTML(team, D, weakRot, weakRec) {
     : '<div class="sr-fl f2"><b>' + nA + ' ATAK</b><span>TOPLAM HÜCUM</span></div>';
   return '<div class="sr-hero">' +
     '<div class="srh-bg"><svg class="srh-lines" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true"><g stroke="#fff" stroke-width="1" fill="none"><line x1="620" y1="220" x2="860" y2="28"/><line x1="770" y1="220" x2="960" y2="28"/><line x1="920" y1="220" x2="1060" y2="28"/><line x1="590" y1="168" x2="1180" y2="168"/><line x1="660" y1="120" x2="1160" y2="120" stroke-dasharray="5 5"/></g></svg><div class="srh-glow"></div></div>' +
-    '<div class="sr-stage" aria-hidden="true"><div class="sr-ring"></div><div class="sr-ring r2"></div><div class="sr-ref"></div>' +
-      '<img class="sr-ball" src="mikasa-3d.png" alt="" onerror="this.style.display=\'none\'">' +
-      '<svg class="sr-arc" viewBox="0 0 316 152"><path d="M 52,110 C 110,132 204,104 258,62" fill="none" stroke="rgba(255,59,102,.9)" stroke-width="2.4" stroke-linecap="round"/><path d="M 70,108 C 122,126 196,100 242,68" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1" stroke-linecap="round"/></svg>' +
-      fl1 + fl2 + '</div>' +
+    heroStageHTML('rakip', fl1, fl2) +
     '<div class="srh-in">' +
       '<div class="srh-top"><span class="srh-pill"><i></i>SETSCOPE VOLLEY · RAKİP SCOUTING</span><span class="srh-meta">' + esc(metaParts.join('  ·  ')) + '</span></div>' +
       '<h1>' + esc(team) + ' — Rakip Analizi</h1>' +
@@ -5856,6 +6136,7 @@ function renderRakip() {
   h += '<div class="sr-lgd"><b>Side-Out %</b> karşılama rallisi kazanma  •  <b>Break Point %</b> servis rallisi kazanma  •  <b>Pasör Dağılımı</b> voleybol sahası + P1–P6 matrisi  •  <b>Atak &amp; Servis Yönleri</b> ok haritası (ısı haritası kullanılmaz)  •  <b style="color:#059669">Yeşil ≥ %55</b>  •  <b style="color:#B45309">Sarı %40–54</b>  •  <b style="color:#C8102E">Kırmızı &lt; %40</b></div>';
 
   $('anb').innerHTML = h;
+  animateKpis();
 }
 
 /* ---------- yönetici: oyunculara sezon raporu izni (takım takım + maç maç) ---------- */
@@ -5910,11 +6191,9 @@ function renderRepRules() {
   const mSet = new Set(); rrList.forEach(r => (r.match_ids || []).forEach(x => mSet.add(x)));
   const hero = '<div class="sr-hero">' +
     '<div class="srh-bg"><svg class="srh-lines" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true"><g stroke="#fff" stroke-width="1" fill="none"><line x1="620" y1="220" x2="860" y2="28"/><line x1="770" y1="220" x2="960" y2="28"/><line x1="920" y1="220" x2="1060" y2="28"/><line x1="590" y1="168" x2="1180" y2="168"/><line x1="660" y1="120" x2="1160" y2="120" stroke-dasharray="5 5"/></g></svg><div class="srh-glow"></div></div>' +
-    '<div class="sr-stage" aria-hidden="true"><div class="sr-ring"></div><div class="sr-ring r2"></div><div class="sr-ref"></div>' +
-      '<img class="sr-ball" src="mikasa-3d.png" alt="" onerror="this.style.display=\'none\'">' +
-      '<svg class="sr-arc" viewBox="0 0 316 152"><path d="M 52,110 C 110,132 204,104 258,62" fill="none" stroke="rgba(255,59,102,.9)" stroke-width="2.4" stroke-linecap="round"/><path d="M 70,108 C 122,126 196,100 242,68" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1" stroke-linecap="round"/></svg>' +
-      '<div class="sr-fl f1"><b class="pos">OTOMATİK GÜNCELLEME</b><span>YENİ MAÇLAR İZNE EKLENİR</span></div>' +
-      '<div class="sr-fl f2"><b>' + rrList.length + ' AKTİF KURAL</b><span>' + grpSet.size + ' GRUPTA SEZON RAPORU</span></div></div>' +
+    heroStageHTML('izin',
+      '<div class="sr-fl f1"><b class="pos">OTOMATİK GÜNCELLEME</b><span>YENİ MAÇLAR İZNE EKLENİR</span></div>',
+      '<div class="sr-fl f2"><b>' + rrList.length + ' AKTİF KURAL</b><span>' + grpSet.size + ' GRUPTA SEZON RAPORU</span></div>') +
     '<div class="srh-in">' +
       '<div class="srh-top"><span class="srh-pill"><i></i>SETSCOPE VOLLEY · SEZON RAPORU YETKİLERİ</span><span class="srh-meta">Hangi grubun oyuncuları hangi takımın sezon raporunu görecek</span></div>' +
       '<h1>Oyunculara Sezon Raporu İzni</h1>' +
@@ -5970,6 +6249,7 @@ function renderRepRules() {
     '<div class="sr-lgd" style="text-align:left;margin-top:12px"><b style="color:#0F172A">Nasıl çalışır?</b> İzin verilen grubun oyuncuları üst menüde <b>Sezon Raporu</b> sekmesini görür ve yalnızca seçtiğin takım ve maçların sezon istatistiklerine ulaşır.</div>';
 
   $('main').innerHTML = hero + tabs + '<div class="rr-grid">' + leftCard + '<div>' + rightCards + '</div></div>';
+  animateKpis();
 }
 async function saveRepRule() {
   const e = TCUR && TCUR.byKey[RAU.tkey]; if (!e) return;
@@ -6063,18 +6343,48 @@ function renderSeasonPlayer() {
     (srcHtml || mch ? '<div class="an-sep"></div>' + srcHtml + mch : '') + '</div>';
   $('main').innerHTML = '<div id="srHero">' + (sd ? seasonHeroHTML(sd) : miniHero('SETSCOPE VOLLEY · SEZON RAPORU', src.team_name + ' — Sezon Raporu', '')) + '</div>' + panel +
     '<div id="anb">' + (sd ? seasonBodyHTML(sd) : '<div class="card empty">' + (P_.length ? 'Maç seç.' : 'Bu takımın henüz maçı yok.') + '</div>') + '</div>';
+  animateKpis();
 }
 
 /* ---------- maç kartları ---------- */
+function teamMono(name) {
+  const clean = String(name || '').replace(/[^\p{L}\p{N}\s]/gu, ' ').trim();
+  if (!clean) return 'VS';
+  const w = clean.split(/\s+/).filter(Boolean);
+  if (w[0].length >= 2 && w[0].length <= 3 && w[0] === w[0].toLocaleUpperCase('tr-TR')) return w[0];
+  if (w.length >= 2) return (w[0][0] + w[1][0]).toLocaleUpperCase('tr-TR');
+  return w[0].slice(0, 2).toLocaleUpperCase('tr-TR');
+}
 function matchCard(m, o) {
   o = o || {};
-  const sc = (m.score || '').split(/[–-]/).map(x => parseInt(x, 10)), ok = sc.length === 2 && !isNaN(sc[0]) && !isNaN(sc[1]), win = ok && sc[0] > sc[1];
+  const sc = (m.score || '').split(/[–-]/).map(x => parseInt(x, 10)), ok = sc.length === 2 && !isNaN(sc[0]) && !isNaN(sc[1]), win = ok && sc[0] > sc[1], loss = ok && sc[0] < sc[1];
   const sets = (m.sets || '').split(/\s+/).filter(x => /^\d+-\d+$/.test(x));
   const yt = m.youtube_id ? encodeURIComponent(m.youtube_id) : '';
   const dt = fdate(m.match_date);
-  return '<div class="mc2" data-go="#mac/' + m.id + '/klip"><div class="th' + (yt ? '' : ' nov') + '"' + (yt ? ' style="background-image:url(https://i.ytimg.com/vi/' + yt + '/mqdefault.jpg)"' : '') + '>' +
-    (dt ? '<span class="dt">' + esc(dt) + '</span>' : '') + (yt ? '<span class="pl" aria-hidden="true"><i>▶</i></span>' : '<span class="nv"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="13" height="12" rx="2"/><path d="M15 10l6-3v10l-6-3M2 2l20 20"/></svg>video yok</span>') +
-    (ok ? '<span class="rs ' + (win ? 'w' : 'l') + '">' + sc[0] + '–' + sc[1] + '</span>' : '') + '</div>' +
+  let thumbHtml = '';
+  if (yt) {
+    thumbHtml = '<div class="th" style="background-image:url(https://i.ytimg.com/vi/' + yt + '/mqdefault.jpg)">' +
+      (dt ? '<span class="dt">' + esc(dt) + '</span>' : '') + '<span class="pl" aria-hidden="true"><i>▶</i></span>' +
+      (ok ? '<span class="rs ' + (win ? 'w' : 'l') + '">' + sc[0] + '–' + sc[1] + '</span>' : '') + '</div>';
+  } else {
+    const parts = titleParts(m);
+    const t1 = parts[0] || m.team_name || 'EV', t2 = parts[1] || 'RAKİP';
+    const gns = matchGroupNames(m), tagLbl = gns.length ? gns[0] : 'SETSCOPE · MAÇ POSTERİ';
+    const resCls = win ? ' w' : loss ? ' l' : '';
+    const resTxt = win ? 'GALİBİYET' : loss ? 'MAĞLUBİYET' : 'MAÇ RAPORU';
+    thumbHtml = '<div class="th poster' + resCls + '">' +
+      '<svg class="mp-grid" viewBox="0 0 320 180" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="90" x2="320" y2="90" stroke="#fff" stroke-width="1" stroke-dasharray="4 4"/><line x1="160" y1="0" x2="160" y2="180" stroke="#fff" stroke-width="1"/><circle cx="160" cy="90" r="46" fill="none" stroke="#fff" stroke-width="1"/></svg>' +
+      '<div class="mp-in">' +
+        '<div class="mp-top"><span class="mp-tag"><i></i>' + esc(tagLbl) + '</span>' + (dt ? '<span class="mp-dt">' + esc(dt) + '</span>' : '') + '</div>' +
+        '<div class="mp-mid">' +
+          '<div class="mp-tm"><span class="mp-sh a">' + esc(teamMono(t1)) + '</span><span class="mp-nm">' + esc(t1) + '</span></div>' +
+          '<div class="mp-sc"><b>' + (ok ? sc[0] + ' – ' + sc[1] : 'VS') + '</b><span class="' + (win ? 'w' : loss ? 'l' : '') + '">' + resTxt + '</span></div>' +
+          '<div class="mp-tm"><span class="mp-sh b">' + esc(teamMono(t2)) + '</span><span class="mp-nm">' + esc(t2) + '</span></div>' +
+        '</div>' +
+        '<div class="mp-ft"><span class="mp-dvw">📊 .DVW RAPOR &amp; ANALİZ HAZIR</span></div>' +
+      '</div></div>';
+  }
+  return '<div class="mc2" data-go="#mac/' + m.id + '/klip">' + thumbHtml +
     '<div class="bd"><div class="tt">' + esc(m.title) + '</div>' +
     (sets.length ? '<div class="ss">' + sets.map(s => { const q = s.split('-').map(Number); return '<span class="' + (q[0] > q[1] ? 'w' : 'l') + '">' + q[0] + '-' + q[1] + '</span>'; }).join('') + '</div>' : '') +
     (o.foot || '') + '</div></div>';
@@ -6138,6 +6448,7 @@ function shell(active, body) {
     '<nav class="bn">' + bot.map(k => { const x = it.find(y => y[0] === k); return '<a href="' + x[1] + '" class="' + (active === k ? 'on' : '') + '">' + ic(k) + '<span>' + SHORT[k] + '</span>' + badge(k) + '</a>'; }).join('') +
     '<button data-act="menu" class="' + (['grp', 'pl', 'act'].indexOf(active) >= 0 && bot.indexOf(active) < 0 ? 'on' : '') + '">' + ic('menu') + '<span>Menü</span>' + (isAdmin() && pendingCount ? '<span class="badge">' + pendingCount + '</span>' : '') + '</button></nav>';
   renderBk();
+  animateKpis();
 }
 const standalone = () => (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
 let DEFER = null;
