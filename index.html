@@ -2,6 +2,8 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
+<!-- İçerik güvenliği (CSP): sayfa sadece bu adreslerle konuşabilir. Yeni bir dış servis eklenirse adresi buraya da yazılmalı. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js https://www.youtube.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://i.ytimg.com; connect-src 'self' https://pdbwbmdaxoqjlwilbqcg.supabase.co wss://pdbwbmdaxoqjlwilbqcg.supabase.co; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0D1425">
@@ -1751,7 +1753,8 @@ table.pl-tbl tbody tr.pl-warn td{background:#FFFDF5}
   .who span.nm{display:none}
 }
 </style>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<!-- Sürüm ve bütünlük (integrity) sabit: dosya değiştirilirse tarayıcı çalıştırmaz. Sürüm yükseltilecekse src, integrity ve yukarıdaki CSP satırı birlikte değişmeli. -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 </head>
 <body>
 <div id="app"><div class="empty">Yükleniyor…</div></div>
@@ -6503,8 +6506,14 @@ function myPasswordDialog() {
     toast('Şifren değiştirildi'); return true;
   });
 }
+/* tahmin edilemeyen geçici şifre: 12 karakter (ör. k7mw-3xqd-p9hn); karışan 0/o, 1/l/i harfleri kullanılmaz */
+function randomPassword() {
+  const abc = 'abcdefghjkmnpqrstuvwxyz23456789', max = 256 - 256 % abc.length, out = [];
+  while (out.length < 12) for (const b of crypto.getRandomValues(new Uint8Array(24))) if (b < max && out.length < 12) out.push(abc[b % abc.length]);
+  return out.join('').replace(/(.{4})(?=.)/g, '$1-');
+}
 function coachPasswordDialog(id, name) {
-  const sug = 'ssv' + Math.floor(1000 + Math.random() * 9000);
+  const sug = randomPassword();
   dialog(esc(name) + ' için yeni şifre', '<label class="f" for="npw">YENİ ŞİFRE</label><input type="text" id="npw" value="' + sug + '" autocomplete="off">' +
     '<div class="mut" style="margin-top:8px">Kaydettikten sonra bu şifreyi oyuncuya söyle. Oyuncu girişten sonra sağ üstteki <b>Şifre</b> düğmesiyle kendi şifresini belirleyebilir.</div>', async () => {
     const pw = $('npw').value.trim();
