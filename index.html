@@ -254,7 +254,7 @@ tr.click{cursor:pointer}
 /* ---------- DataVolley tarzı maç raporu ---------- */
 .dvr{background:#fff;padding:14px 16px;box-shadow:0 1px 3px rgba(0,0,0,.1);font-size:13px;color:#1f2937}
 .dvh{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:12px}
-.dvl .lg{font-size:20px;font-weight:700;color:var(--navy)}
+.dvl .lg{display:block;min-height:0;padding:0;font-size:20px;font-weight:700;color:var(--navy)}
 .dvl .ph{color:var(--mut);margin-bottom:6px}
 .dvl .ti{font-size:15px;font-weight:700;border-top:1px solid #333;padding-top:6px;margin:6px 0}
 .inf td{padding:2px 10px 2px 0;font-size:12.5px}
@@ -937,7 +937,7 @@ table.sr-dv tr.ss .kk.p{color:#059669}table.sr-dv tr.ss .kk.n{color:#DC2626}
 .sr-card-hd span{font-size:10px;font-weight:700;letter-spacing:.06em;color:#FDA4AF;flex:none}
 .sr-card-hd.opp span{color:#CBD5E1}
 .sr-card-hd.mid .ml{font-size:11px;font-weight:700;color:#4ADE80;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sr-card-hd.mid .mc{font-size:12.5px;font-weight:700;color:#fff;flex:none;text-align:center}
+.sr-card-hd.mid .mc{background:none;border:0;box-shadow:none;cursor:default;font-size:12.5px;font-weight:700;color:#fff;flex:none;text-align:center}
 .sr-card-hd.mid .mr{font-size:11px;font-weight:700;color:#FDA4AF;flex:1;min-width:0;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sr-card-bd{padding:14px 16px 16px;display:flex;flex-direction:column;flex:1}
 .sr-rot-row{display:grid;grid-template-columns:38px 1fr 2px 1fr 44px;align-items:center;gap:4px;height:28px}
@@ -3946,7 +3946,12 @@ function renderNow() {
 function hl() {
   const el = $('list'); if (!el) return;
   el.querySelectorAll('.it.on').forEach(x => x.classList.remove('on'));
-  const it = el.querySelector('.it[data-i="' + CV.cur + '"]'); if (it) { it.classList.add('on'); it.scrollIntoView({ block: 'nearest' }); }
+  const it = el.querySelector('.it[data-i="' + CV.cur + '"]'); if (!it) return;
+  it.classList.add('on');
+  /* yalnızca liste kutusu kayar; scrollIntoView telefonda bütün sayfayı kaydırıp videoyu ekrandan çıkarıyordu */
+  const a = it.getBoundingClientRect(), b = el.getBoundingClientRect();
+  if (a.top < b.top) el.scrollTop += a.top - b.top;
+  else if (a.bottom > b.bottom) el.scrollTop += a.bottom - b.bottom;
 }
 function playClip(i) {
   if (!CV || !CV.list.length) return;
@@ -4817,7 +4822,7 @@ function calcFifaRatings(S, tot, sp, dg) {
 function playerCard(name, S, tot, sp, dg, grp, R) {
   R = R || calcFifaRatings(S, tot, sp, dg);
   const t = R.tier, role = R.role, dispName = fmtPersonName(name || S.dvName || '', 'Oyuncu');
-  const yr = new Date().getFullYear(), sez = (yr % 100 - 1) + '/' + (yr % 100);
+  const dt = new Date(), yr = dt.getFullYear() - (dt.getMonth() < 6 ? 1 : 0), sez = String(yr % 100).padStart(2, '0') + '/' + String((yr + 1) % 100).padStart(2, '0'); /* sezon temmuzda değişir */
   const uid = 'fut' + (S.forma || 0);
   const leftCols = R.attrs.slice(0, 3), rightCols = R.attrs.slice(3, 6);
   const stStyle = '--fglow1:' + t.g1 + ';--fglow2:' + t.g2 + ';--ftagbg:' + t.tbg + ';--fsub:' + t.sub + ';--fovr1:' + t.ovr1 + ';--fovr2:' + t.ovr2 + ';--fovr3:' + t.ovr3 + ';--fline:' + t.line;
