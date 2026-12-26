@@ -433,6 +433,11 @@ tr.st .zd-rt{background:#fff;border-color:#CBD5E1}
   .pblk-hd{padding:8px 12px}
   .pblk-bd{padding:8px 10px;gap:6px}
 }
+/* ===== Yeni 3D çizim (26.12.2026) ===== */
+.kh-stage{width:480px;height:100%;top:0;transform:none;right:2px}.kh-stage .kh-img3d{object-fit:contain;border:0;border-radius:0;box-shadow:none;filter:none;animation:none;transform:translateX(-30px)}.kh-stage .kh-fl{animation:none}.kh-stage .kh-fl.f1{left:-36px;top:14px}.kh-stage .kh-fl.f2{right:16px;bottom:14px}
+@media screen and (min-width:761px){.ka-hero{min-height:206px;display:flex;align-items:center}.ka-hero .kh-in{flex:1}}
+@media screen and (min-width:901px) and (max-width:1180px){.kh-stage{width:392px}.kh-stage .kh-img3d{transform:none}.kh-stage .kh-fl.f1{left:-6px}}
+@media screen and (max-width:760px){.kh-stage{display:block;position:relative;width:auto;height:158px;right:auto;margin:-12px -10px 6px}.kh-stage .kh-fl{display:none}.kh-stage .kh-img3d{transform:none}}
 </style>
 </head>
 <body>
@@ -899,7 +904,7 @@ function setTable(recs) {
 /* ---------- saha çizimi (VNL 3 saha: 1'den / 6'dan / 5'ten atılan servisler) ---------- */
 var ZPOS = { '4': [0, 0], '3': [1, 0], '2': [2, 0], '7': [0, 1], '8': [1, 1], '9': [2, 1], '5': [0, 2], '6': [1, 2], '1': [2, 2] };
 var SX = { '1': 65, '6': 210, '5': 355 };
-var OCOL = { g: '#16A34A', n: '#2563EB', o: '#D97706', r: '#DC2626' };
+var OCOL = { g: '#2EE59D', n: '#7CC4FF', o: '#FFB020', r: '#FF4D6D' };
 var OLAB = [['g', 'Pozitif (# +)'], ['n', 'Orta (!)'], ['o', 'Kötü (− /)'], ['r', 'Hata / Ace (=)']];
 function sgrp(s) { return (s === '1' || s === '9') ? '1' : (s === '5' || s === '7') ? '5' : s === '6' ? '6' : null; }
 function recBand(ev) { return (ev === '#' || ev === '+') ? 'g' : ev === '!' ? 'n' : ev === '=' ? 'r' : 'o'; }
@@ -920,17 +925,17 @@ function courtSVG(sub, key) {
   var glowX = key === '1' ? 95 : key === '6' ? 240 : 385;
 
   var s = '<svg viewBox="0 0 480 738" role="img" aria-label="' + key + ' bölgesinden atılan servisler"><defs>' +
-    '<linearGradient id="' + id + 't" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#EFE0C6"/><stop offset="35%" stop-color="#F6EBDA"/><stop offset="50%" stop-color="#F9F1E4"/><stop offset="65%" stop-color="#F6EBDA"/><stop offset="100%" stop-color="#EEDEC2"/></linearGradient>' +
+    '<linearGradient id="' + id + 't" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0F1A39"/><stop offset="35%" stop-color="#18295C"/><stop offset="50%" stop-color="#1C3170"/><stop offset="65%" stop-color="#18295C"/><stop offset="100%" stop-color="#0F1A39"/></linearGradient>' +
     '<radialGradient id="' + id + 'gl"><stop offset="0%" stop-color="#FF3B66" stop-opacity=".55"/><stop offset="100%" stop-color="#FF3B66" stop-opacity="0"/></radialGradient>' +
     ['g', 'n', 'o', 'r'].map(function (b) {
       return '<marker id="' + id + b + '" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto"><path d="M0,1 L9.5,5 L0,9 z" fill="' + OCOL[b] + '"/></marker>';
     }).join('') +
     ['g', 'y', 'r'].map(function (b) {
-      var col = b === 'g' ? '#16A34A' : b === 'y' ? '#D97706' : '#DC2626';
+      var col = b === 'g' ? '#22C98A' : b === 'y' ? '#F59E0B' : '#F43F5E';
       return '<marker id="' + id + 'z' + b + '" viewBox="0 0 12 12" refX="8.5" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,1 L11,6 L0,11 z" fill="' + col + '"/></marker>';
     }).join('') + '</defs>';
 
-  s += '<rect x="6" y="6" width="468" height="726" rx="14" fill="#142342" stroke="#2A406E" stroke-width="1.5"/>';
+  s += '<rect x="6" y="6" width="468" height="726" rx="14" fill="#0A1226" stroke="#26365F" stroke-width="1.5"/>';
   s += '<circle cx="' + glowX + '" cy="28" r="32" fill="url(#' + id + 'gl)"/>';
   ['1', '6', '5'].forEach(function (g) {
     var on = g === key, cx = 30 + SX[g];
@@ -941,15 +946,15 @@ function courtSVG(sub, key) {
   var X0 = 30, Y0 = 52, CW = 420, CH = 660;
   s += '<g transform="translate(' + X0 + ',' + Y0 + ')">';
   s += '<rect x="0" y="0" width="' + CW + '" height="' + CH + '" rx="4" fill="url(#' + id + 't)"/>';
-  s += '<rect x="0" y="220" width="' + CW + '" height="220" fill="rgba(217,119,6,.08)"/>';
-  s += '<path d="M140 0V660M280 0V660M0 110H420M0 550H420" stroke="rgba(30,41,59,.24)" stroke-width="1" stroke-dasharray="5 5"/>';
-  s += '<path d="M0 220H420M0 440H420" stroke="#fff" stroke-width="2.6"/>' +
-    '<rect x="0" y="0" width="' + CW + '" height="' + CH + '" fill="none" stroke="#fff" stroke-width="3.4"/>';
+  s += '<rect x="0" y="220" width="' + CW + '" height="220" fill="rgba(59,130,246,.16)"/>';
+  s += '<path d="M140 0V660M280 0V660M0 110H420M0 550H420" stroke="rgba(203,213,225,.32)" stroke-width="1" stroke-dasharray="5 5"/>';
+  s += '<path d="M0 220H420M0 440H420" style="filter:drop-shadow(0 0 3px rgba(255,46,85,.95))" stroke="#FF2E55" stroke-width="2.4"/>' +
+    '<rect x="0" y="0" width="' + CW + '" height="' + CH + '" fill="none" style="filter:drop-shadow(0 0 3px rgba(255,46,85,.95))" stroke="#FF2E55" stroke-width="3"/>';
   [['1',10,18],['6',150,18],['5',290,18],['9',10,128],['8',150,128],['7',290,128],['2',10,238],['3',150,238],['4',290,238]].forEach(function (z) {
-    s += '<text x="' + z[1] + '" y="' + z[2] + '" font-size="14" font-weight="700" fill="rgba(30,41,59,.24)">' + z[0] + '</text>';
+    s += '<text x="' + z[1] + '" y="' + z[2] + '" font-size="14" font-weight="700" fill="rgba(203,213,225,.32)">' + z[0] + '</text>';
   });
   [['4',10,352],['3',150,352],['2',290,352],['7',10,462],['8',150,462],['9',290,462],['5',10,572],['6',150,572],['1',290,572]].forEach(function (z) {
-    s += '<text x="' + z[1] + '" y="' + z[2] + '" font-size="16" font-weight="700" fill="rgba(30,41,59,.44)">' + z[0] + '</text>';
+    s += '<text x="' + z[1] + '" y="' + z[2] + '" font-size="16" font-weight="700" fill="rgba(226,232,240,.6)">' + z[0] + '</text>';
   });
 
   var badges = '';
@@ -964,7 +969,7 @@ function courtSVG(sub, key) {
       var c = cells[z], zp = ZPOS[z];
       var cx = zp[0] * 140 + 70, cy = 330 + zp[1] * 110 + 55;
       var ratio = c.p / c.n, b = band(ratio);
-      var col = b === 'g' ? '#16A34A' : b === 'y' ? '#D97706' : '#DC2626';
+      var col = b === 'g' ? '#22C98A' : b === 'y' ? '#F59E0B' : '#F43F5E';
       var bg = b === 'g' ? '#ECFDF5' : b === 'y' ? '#FFFBEB' : '#FEF2F4';
       var bdCol = b === 'g' ? '#86EFAC' : b === 'y' ? '#FCD34D' : '#FDA4AF';
       var sw = 3 + (maxc ? 7 * (c.n / maxc) : 0);
@@ -972,7 +977,7 @@ function courtSVG(sub, key) {
       var mx = (sx + ex) / 2 + (sx - ex) * 0.06, my = (sy + ey) / 2 - 16;
       var tip = 'Bölge ' + key + ' → Bölge ' + z + ': ' + c.n + ' servis • POS ' + P(ratio) + (c.a ? ' • ' + c.a + ' ace' : '');
       s += '<g><title>' + esc(tip) + '</title>' +
-        '<path d="M' + sx + ',' + sy + ' Q' + mx.toFixed(1) + ',' + my.toFixed(1) + ' ' + ex + ',' + ey + '" fill="none" stroke="#fff" stroke-width="' + (sw + 2.4).toFixed(1) + '" stroke-linecap="round" opacity=".55"/>' +
+        '<path d="M' + sx + ',' + sy + ' Q' + mx.toFixed(1) + ',' + my.toFixed(1) + ' ' + ex + ',' + ey + '" fill="none" stroke="#0A1226" stroke-width="' + (sw + 2.4).toFixed(1) + '" stroke-linecap="round" opacity=".55"/>' +
         '<path d="M' + sx + ',' + sy + ' Q' + mx.toFixed(1) + ',' + my.toFixed(1) + ' ' + ex + ',' + ey + '" fill="none" stroke="' + col + '" stroke-width="' + sw.toFixed(1) + '" stroke-linecap="round" opacity=".92" marker-end="url(#' + id + 'z' + b + ')"/></g>';
       badges += '<g><title>' + esc(tip) + '</title>' +
         '<rect x="' + (cx - 46) + '" y="' + (cy - 22) + '" width="92" height="54" rx="12" fill="rgba(15,23,42,.9)" stroke="rgba(255,255,255,.28)" stroke-width="1.4"/>' +
@@ -1010,7 +1015,7 @@ function courtSVG(sub, key) {
     '<circle cx="436" cy="330" r="7" fill="#0F172A" stroke="#D91636" stroke-width="2.4"/>';
   s += badges + '</g>';
 
-  if (!vis.length) s += '<text x="240" y="545" text-anchor="middle" font-size="15" font-weight="700" fill="rgba(15,23,42,.48)">Bu filtrede servis yok</text>';
+  if (!vis.length) s += '<text x="240" y="545" text-anchor="middle" font-size="15" font-weight="700" fill="rgba(226,232,240,.7)">Bu filtrede servis yok</text>';
   if (nz) s += '<text x="240" y="726" text-anchor="middle" font-size="11" fill="#94A3B8">zonu kodlanmamış: ' + nz + '</text>';
   return s + '</svg>';
 }
@@ -1207,7 +1212,7 @@ function heroHTML(c, cur, g) {
   return '<div class="ka-hero">' +
     '<div class="kh-bg"><svg class="kh-lines" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true"><g stroke="#fff" stroke-width="1" fill="none"><line x1="620" y1="220" x2="860" y2="24"/><line x1="770" y1="220" x2="960" y2="24"/><line x1="920" y1="220" x2="1060" y2="24"/><line x1="590" y1="168" x2="1180" y2="168"/><line x1="660" y1="120" x2="1160" y2="120" stroke-dasharray="5 5"/></g></svg><div class="kh-glow"></div></div>' +
     '<div class="kh-stage" aria-hidden="true">' +
-      '<img class="kh-img3d" src="hero-karsilama.jpg" alt="" onerror="this.style.display=\'none\'">' +
+      '<img class="kh-img3d" src="y-karsilama.webp" alt="" onerror="this.style.display=\'none\'">' +
       '<div class="kh-fl f1"><b class="' + f1c + '">' + f1 + '</b><span>GENEL VERİMLİLİK</span></div>' +
       '<div class="kh-fl f2"><b>' + f2 + '</b><span>RAKİP SERVİS SAYISI</span></div></div>' +
     '<div class="kh-in">' +
